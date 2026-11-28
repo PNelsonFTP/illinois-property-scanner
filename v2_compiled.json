@@ -32,8 +32,8 @@
     "photo_url": "https://ap.rdcpix.com/c78e31677d57428a00707ce7a01831e5l-m1713882629s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -58,10 +58,6 @@
     "parcel_search_url": "https://www.google.com/search?q=81+Lillian+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 339200
-      },
-      {
         "t": "20261027-205237",
         "v": 339200
       },
@@ -87,15 +83,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 332240
+      },
+      {
+        "t": "20261124-140037",
         "v": 332240
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 253
-      },
-      {
         "t": "20261027-205237",
         "v": 253
       },
@@ -122,6 +118,10 @@
       {
         "t": "20261122-142251",
         "v": 289
+      },
+      {
+        "t": "20261124-140037",
+        "v": 295
       }
     ],
     "id": 1,
@@ -164,8 +164,8 @@
     "photo_url": "https://ap.rdcpix.com/ad55a430c4c456adef6f57acb76fb8e2l-m375148707s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -190,10 +190,6 @@
     "parcel_search_url": "https://www.google.com/search?q=495+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 525000
-      },
-      {
         "t": "20261027-205237",
         "v": 550000
       },
@@ -219,15 +215,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 550000
+      },
+      {
+        "t": "20261124-140037",
         "v": 550000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 61
-      },
-      {
         "t": "20261027-205237",
         "v": 100
       },
@@ -253,6 +249,10 @@
       },
       {
         "t": "20261122-142251",
+        "v": 100
+      },
+      {
+        "t": "20261124-140037",
         "v": 100
       }
     ],
@@ -294,8 +294,8 @@
     "photo_url": "https://ap.rdcpix.com/affb2f86420275398f76812b183f9371l-m4042609298s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -338,6 +338,10 @@
       {
         "t": "20261122-142251",
         "v": 485000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 485000
       }
     ],
     "dom_history": [
@@ -359,6 +363,10 @@
       },
       {
         "t": "20261122-142251",
+        "v": 386
+      },
+      {
+        "t": "20261124-140037",
         "v": 386
       }
     ],
@@ -400,8 +408,8 @@
     "photo_url": "https://ap.rdcpix.com/082368fa30ce21e41af89e018ed16ab2l-m3364412851s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -432,10 +440,6 @@
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 12
-      },
-      {
         "t": "20261027-205237",
         "v": 12
       },
@@ -461,6 +465,10 @@
       },
       {
         "t": "20261122-142251",
+        "v": 12
+      },
+      {
+        "t": "20261124-140037",
         "v": 12
       }
     ],
@@ -502,8 +510,8 @@
     "photo_url": "https://ap.rdcpix.com/e087e17ef7c135b85b2524b02a1d3438l-m2816301527s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -528,10 +536,6 @@
     "parcel_search_url": "https://www.google.com/search?q=213+N+Main+St+Sandwich+IL+60548+DeKalb+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 289000
-      },
-      {
         "t": "20261027-205237",
         "v": 289000
       },
@@ -557,15 +561,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 289000
+      },
+      {
+        "t": "20261124-140037",
         "v": 289000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 806
-      },
-      {
         "t": "20261027-205237",
         "v": 806
       },
@@ -591,6 +595,10 @@
       },
       {
         "t": "20261122-142251",
+        "v": 806
+      },
+      {
+        "t": "20261124-140037",
         "v": 806
       }
     ],
@@ -602,126 +610,126 @@
     "stale_hours": 0.0
   },
   {
-    "address": "281 Fox Chase Dr N",
-    "city": "Oswego",
+    "address": "852 Timber Oak Ln",
+    "city": "Yorkville",
     "state": "IL",
-    "zip": "60543",
+    "zip": "60560",
     "county": "Kendall",
-    "nearest_target": "Oswego",
+    "nearest_target": "Yorkville",
     "property_type": "SFH",
-    "list_price": 449000,
-    "original_list_price": 500000.0,
+    "list_price": 599000,
+    "original_list_price": 629455.0,
     "price_reductions": 1,
-    "total_reduced": 51000.0,
-    "price_per_sqft": 169.5,
+    "total_reduced": 30455.0,
+    "price_per_sqft": 266.22,
     "assessed_value": null,
-    "dom": 476,
-    "beds": 4,
-    "baths": 3.0,
-    "sqft": 2649,
-    "lot_size": "10,123 sq ft",
-    "acres": 0.2323921028466483,
-    "year_built": 1995,
+    "dom": 436,
+    "beds": 3,
+    "baths": 2.0,
+    "sqft": 2250,
+    "lot_size": "12,197 sq ft",
+    "acres": 0.28000459136822775,
+    "year_built": 2025,
     "distress_types": [
       "high-dom",
       "price-reduced"
     ],
     "distress_score": 4,
     "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/281-Fox-Chase-Dr-N_Oswego_IL_60543_M78027-15989",
-    "photo_url": "https://ap.rdcpix.com/e6e0eaca9e0e681d38e969930f6eee9fl-m279312849s.jpg",
+    "listing_url": "https://www.realtor.com/realestateandhomes-detail/852-Timber-Oak-Ln_Yorkville_IL_60560_M82472-83978",
+    "photo_url": "https://ap.rdcpix.com/ac51226e06313f14df111b7ed1f8d95el-m593821351s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
     "needs_review": false,
-    "notes": "",
+    "notes": "Unique opportunity to move right in to one of our semi custom ranch style homes out at Timber Ridge Estates. This Hillside Ranch has a beautiful front porch that looks out to the preservation area across the street with no neighbor directly in front and woods at the back offering privacy all around. The cathedral ceilings greet you at the foyer and great room. A dry bar for entertaining adjacent to the kitchen and great room along with the 10 foot center island allows for every day living and ready for the holidays. Upgrades galore, including the ultra bath with a freestanding bathtub! The basement features 9 foot ceilings along with ample crawlspace for storage. Ready for immediate occupancy! ***Additional builder incentive available for a closing within 45 days of purchase. Hurry in before this home is sold!",
     "all_sources": [],
     "all_urls": [],
-    "property_id": "7802715989",
-    "listing_id": "2999074513",
-    "lat": 41.69588,
-    "lon": -88.365129,
+    "property_id": "8247283978",
+    "listing_id": "2994562109",
+    "lat": 41.634829,
+    "lon": -88.437488,
     "waterfront": false,
-    "hoa_fee": null,
+    "hoa_fee": 41.67,
     "manufactured": false,
     "lot_rent_monthly": null,
-    "subdivision": "Oswego",
-    "list_date": "2026-07-31T01:20:21Z",
-    "google_url": "https://www.google.com/search?q=281+Fox+Chase+Dr+N+Oswego+IL+60543+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/281+Fox+Chase+Dr+N+Oswego+IL+60543_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=281+Fox+Chase+Dr+N+Oswego+IL+60543",
-    "assessor_url": "https://www.google.com/search?q=281+Fox+Chase+Dr+N+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=281+Fox+Chase+Dr+N+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
+    "subdivision": "Timber Ridge Estates",
+    "list_date": "2026-04-27T20:01:49Z",
+    "google_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+for+sale",
+    "zillow_url": "https://www.zillow.com/homes/852+Timber+Oak+Ln+Yorkville+IL+60560_rb/",
+    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=852+Timber+Oak+Ln+Yorkville+IL+60560",
+    "assessor_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
+    "parcel_search_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261019-122412",
-        "v": 450000
-      },
-      {
-        "t": "20261025-130914",
-        "v": 449000
-      },
-      {
         "t": "20261027-205237",
-        "v": 449000
+        "v": 599000
       },
       {
         "t": "20261030-143005",
-        "v": 449000
+        "v": 599000
       },
       {
         "t": "20261102-113851",
-        "v": 449000
+        "v": 599000
       },
       {
         "t": "20261105-183344",
-        "v": 449000
+        "v": 599000
+      },
+      {
+        "t": "20261114-141413",
+        "v": 599000
       },
       {
         "t": "20261118-011158",
-        "v": 449000
+        "v": 599000
       },
       {
         "t": "20261122-142251",
-        "v": 449000
+        "v": 599000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 599000
       }
     ],
     "dom_history": [
       {
-        "t": "20261019-122412",
-        "v": 436
-      },
-      {
-        "t": "20261025-130914",
-        "v": 447
-      },
-      {
         "t": "20261027-205237",
-        "v": 447
+        "v": 387
       },
       {
         "t": "20261030-143005",
-        "v": 447
+        "v": 387
       },
       {
         "t": "20261102-113851",
-        "v": 447
+        "v": 387
       },
       {
         "t": "20261105-183344",
-        "v": 447
+        "v": 387
+      },
+      {
+        "t": "20261114-141413",
+        "v": 387
       },
       {
         "t": "20261118-011158",
-        "v": 469
+        "v": 387
       },
       {
         "t": "20261122-142251",
-        "v": 475
+        "v": 387
+      },
+      {
+        "t": "20261124-140037",
+        "v": 387
       }
     ],
     "id": 6,
@@ -762,8 +770,8 @@
     "photo_url": "https://ap.rdcpix.com/25755feb09b9ad4f6a2a9bc742f62c1cl-m634409081s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -788,10 +796,6 @@
     "parcel_search_url": "https://www.google.com/search?q=407+S+Ottawa+St+Earlville+IL+60518+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20260927-171614",
-        "v": 155000
-      },
-      {
         "t": "20261001-105328",
         "v": 155000
       },
@@ -817,15 +821,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 149000
+      },
+      {
+        "t": "20261124-140037",
         "v": 149000
       }
     ],
     "dom_history": [
       {
-        "t": "20260927-171614",
-        "v": 349
-      },
-      {
         "t": "20261001-105328",
         "v": 350
       },
@@ -851,140 +855,14 @@
       },
       {
         "t": "20261122-142251",
+        "v": 407
+      },
+      {
+        "t": "20261124-140037",
         "v": 407
       }
     ],
     "id": 7,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "852 Timber Oak Ln",
-    "city": "Yorkville",
-    "state": "IL",
-    "zip": "60560",
-    "county": "Kendall",
-    "nearest_target": "Yorkville",
-    "property_type": "SFH",
-    "list_price": 599000,
-    "original_list_price": 629455.0,
-    "price_reductions": 1,
-    "total_reduced": 30455.0,
-    "price_per_sqft": 266.22,
-    "assessed_value": null,
-    "dom": 387,
-    "beds": 3,
-    "baths": 2.0,
-    "sqft": 2250,
-    "lot_size": "12,197 sq ft",
-    "acres": 0.28000459136822775,
-    "year_built": 2025,
-    "distress_types": [
-      "high-dom",
-      "price-reduced"
-    ],
-    "distress_score": 4,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/852-Timber-Oak-Ln_Yorkville_IL_60560_M82472-83978",
-    "photo_url": "https://ap.rdcpix.com/ac51226e06313f14df111b7ed1f8d95el-m1984332817s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Unique opportunity to move right in to one of our semi custom ranch style homes out at Timber Ridge Estates. This Hillside Ranch has a beautiful front porch that looks out to the preservation area across the street with no neighbor directly in front and woods at the back offering privacy all around. The cathedral ceilings greet you at the foyer and great room. A dry bar for entertaining adjacent to the kitchen and great room along with the 10 foot center island allows for every day living and ready for the holidays. Upgrades galore, including the ultra bath with a freestanding bathtub! The basement features 9 foot ceilings along with ample crawlspace for storage. Ready for immediate occupancy! ***Additional builder incentive available for a closing within 45 days of purchase. Hurry in before this home is sold!",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "8247283978",
-    "listing_id": "2994562109",
-    "lat": 41.634829,
-    "lon": -88.437488,
-    "waterfront": false,
-    "hoa_fee": 41.67,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Timber Ridge Estates",
-    "list_date": "2026-04-27T20:01:49.000000Z",
-    "google_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/852+Timber+Oak+Ln+Yorkville+IL+60560_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=852+Timber+Oak+Ln+Yorkville+IL+60560",
-    "assessor_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
-    "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 599000
-      },
-      {
-        "t": "20261027-205237",
-        "v": 599000
-      },
-      {
-        "t": "20261030-143005",
-        "v": 599000
-      },
-      {
-        "t": "20261102-113851",
-        "v": 599000
-      },
-      {
-        "t": "20261105-183344",
-        "v": 599000
-      },
-      {
-        "t": "20261114-141413",
-        "v": 599000
-      },
-      {
-        "t": "20261118-011158",
-        "v": 599000
-      },
-      {
-        "t": "20261122-142251",
-        "v": 599000
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 387
-      },
-      {
-        "t": "20261027-205237",
-        "v": 387
-      },
-      {
-        "t": "20261030-143005",
-        "v": 387
-      },
-      {
-        "t": "20261102-113851",
-        "v": 387
-      },
-      {
-        "t": "20261105-183344",
-        "v": 387
-      },
-      {
-        "t": "20261114-141413",
-        "v": 387
-      },
-      {
-        "t": "20261118-011158",
-        "v": 387
-      },
-      {
-        "t": "20261122-142251",
-        "v": 387
-      }
-    ],
-    "id": 8,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1022,8 +900,8 @@
     "photo_url": "https://ap.rdcpix.com/4b7855a79d217520ff8c6eb2128720cdl-m3981164665s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1048,10 +926,6 @@
     "parcel_search_url": "https://www.google.com/search?q=770+Dartmouth+Ln+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 630900
-      },
-      {
         "t": "20261027-205237",
         "v": 630900
       },
@@ -1077,15 +951,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 630900
+      },
+      {
+        "t": "20261124-140037",
         "v": 630900
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 371
-      },
-      {
         "t": "20261027-205237",
         "v": 371
       },
@@ -1112,9 +986,13 @@
       {
         "t": "20261122-142251",
         "v": 371
+      },
+      {
+        "t": "20261124-140037",
+        "v": 371
       }
     ],
-    "id": 9,
+    "id": 8,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1152,8 +1030,8 @@
     "photo_url": "https://ap.rdcpix.com/a28bfe4478f58ca8166f4ed1a4ef5ff5l-m449118687s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1178,10 +1056,6 @@
     "parcel_search_url": "https://www.google.com/search?q=4141+E+2603rd+Rd+Sheridan+IL+60551+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 1408950
-      },
-      {
         "t": "20261027-205237",
         "v": 1408950
       },
@@ -1207,15 +1081,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 1408950
+      },
+      {
+        "t": "20261124-140037",
         "v": 1408950
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 359
-      },
-      {
         "t": "20261027-205237",
         "v": 359
       },
@@ -1242,9 +1116,13 @@
       {
         "t": "20261122-142251",
         "v": 359
+      },
+      {
+        "t": "20261124-140037",
+        "v": 359
       }
     ],
-    "id": 10,
+    "id": 9,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1283,8 +1161,8 @@
     "photo_url": "https://ap.rdcpix.com/6cf18703d70bdfd59289e32b2541ca71l-m692558025s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1309,10 +1187,6 @@
     "parcel_search_url": null,
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 62000
-      },
-      {
         "t": "20261027-205237",
         "v": 62000
       },
@@ -1338,15 +1212,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 62000
+      },
+      {
+        "t": "20261124-140037",
         "v": 62000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 118
-      },
-      {
         "t": "20261027-205237",
         "v": 118
       },
@@ -1373,9 +1247,13 @@
       {
         "t": "20261122-142251",
         "v": 118
+      },
+      {
+        "t": "20261124-140037",
+        "v": 118
       }
     ],
-    "id": 11,
+    "id": 10,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1414,8 +1292,8 @@
     "photo_url": "https://ap.rdcpix.com/df3bf1940697fffc8c5acc6834a62d41l-m1303188023s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1439,10 +1317,6 @@
     "assessor_url": "https://www.google.com/search?q=2677+Pecos+Cir+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=2677+Pecos+Cir+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 420000
-      },
       {
         "t": "20261027-205237",
         "v": 420000
@@ -1470,13 +1344,13 @@
       {
         "t": "20261122-142251",
         "v": 410000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 410000
       }
     ],
     "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 75
-      },
       {
         "t": "20261027-205237",
         "v": 75
@@ -1504,9 +1378,13 @@
       {
         "t": "20261122-142251",
         "v": 98
+      },
+      {
+        "t": "20261124-140037",
+        "v": 98
       }
     ],
-    "id": 12,
+    "id": 11,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1546,8 +1424,8 @@
     "photo_url": "https://ap.rdcpix.com/6d5fe643f7d3872aff1e80a23b18e646l-m1601706232s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1572,10 +1450,6 @@
     "parcel_search_url": "https://www.google.com/search?q=402+Gloria+Ln+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261011-122041",
-        "v": 319000
-      },
-      {
         "t": "20261012-111353",
         "v": 319000
       },
@@ -1601,15 +1475,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 299000
+      },
+      {
+        "t": "20261124-140037",
         "v": 299000
       }
     ],
     "dom_history": [
       {
-        "t": "20261011-122041",
-        "v": 9
-      },
-      {
         "t": "20261012-111353",
         "v": 9
       },
@@ -1636,9 +1510,13 @@
       {
         "t": "20261122-142251",
         "v": 52
+      },
+      {
+        "t": "20261124-140037",
+        "v": 52
       }
     ],
-    "id": 13,
+    "id": 12,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1677,8 +1555,8 @@
     "photo_url": "https://ap.rdcpix.com/68c178a31c059c5a6a7d5ba319c339a5l-m1621988807s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1725,6 +1603,10 @@
       {
         "t": "20261122-142251",
         "v": 539000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 539000
       }
     ],
     "dom_history": [
@@ -1751,9 +1633,13 @@
       {
         "t": "20261122-142251",
         "v": 22
+      },
+      {
+        "t": "20261124-140037",
+        "v": 22
       }
     ],
-    "id": 14,
+    "id": 13,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1774,7 +1660,7 @@
     "total_reduced": 25000.0,
     "price_per_sqft": 274.22,
     "assessed_value": null,
-    "dom": 230,
+    "dom": 232,
     "beds": 3,
     "baths": 1.5,
     "sqft": 1218,
@@ -1791,8 +1677,8 @@
     "photo_url": "https://ap.rdcpix.com/7b8a1baf9afcd263c816226eee5a4328l-m3253035431s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1817,10 +1703,6 @@
     "parcel_search_url": "https://www.google.com/search?q=2530+Shauna+Dr+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 334000
-      },
-      {
         "t": "20261027-205237",
         "v": 334000
       },
@@ -1846,15 +1728,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 334000
+      },
+      {
+        "t": "20261124-140037",
         "v": 334000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 197
-      },
-      {
         "t": "20261027-205237",
         "v": 197
       },
@@ -1881,9 +1763,13 @@
       {
         "t": "20261122-142251",
         "v": 197
+      },
+      {
+        "t": "20261124-140037",
+        "v": 230
       }
     ],
-    "id": 15,
+    "id": 14,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -1921,8 +1807,8 @@
     "photo_url": "https://ap.rdcpix.com/be5e6fa2d774791a3ca3521b879b70a5l-m4147716709s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1947,10 +1833,6 @@
     "parcel_search_url": "https://www.google.com/search?q=504+Stilson+St+Earlville+IL+60518+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 250000
-      },
-      {
         "t": "20261027-205237",
         "v": 250000
       },
@@ -1976,15 +1858,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 250000
+      },
+      {
+        "t": "20261124-140037",
         "v": 250000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 198
-      },
-      {
         "t": "20261027-205237",
         "v": 198
       },
@@ -2011,9 +1893,13 @@
       {
         "t": "20261122-142251",
         "v": 198
+      },
+      {
+        "t": "20261124-140037",
+        "v": 198
       }
     ],
-    "id": 16,
+    "id": 15,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -2051,8 +1937,8 @@
     "photo_url": "https://ap.rdcpix.com/bb6ac9ddffb7533e2c10d678b6187c41l-m1969264817s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2077,10 +1963,6 @@
     "parcel_search_url": "https://www.google.com/search?q=739+Bonaventure+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20260724-220519",
-        "v": 520000
-      },
-      {
         "t": "20260727-212129",
         "v": 520000
       },
@@ -2106,15 +1988,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 499000
+      },
+      {
+        "t": "20261124-140037",
         "v": 499000
       }
     ],
     "dom_history": [
       {
-        "t": "20260724-220519",
-        "v": 66
-      },
-      {
         "t": "20260727-212129",
         "v": 66
       },
@@ -2141,9 +2023,13 @@
       {
         "t": "20261122-142251",
         "v": 187
+      },
+      {
+        "t": "20261124-140037",
+        "v": 187
       }
     ],
-    "id": 17,
+    "id": 16,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -2181,8 +2067,8 @@
     "photo_url": "https://ap.rdcpix.com/7089cdb5b6bfb8abe3f69582903ab548l-m1117285513s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2206,10 +2092,6 @@
     "assessor_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 630000
-      },
       {
         "t": "20261027-205237",
         "v": 630000
@@ -2237,13 +2119,13 @@
       {
         "t": "20261122-142251",
         "v": 630000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 630000
       }
     ],
     "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 116
-      },
       {
         "t": "20261027-205237",
         "v": 116
@@ -2271,132 +2153,13 @@
       {
         "t": "20261122-142251",
         "v": 144
+      },
+      {
+        "t": "20261124-140037",
+        "v": 148
       }
     ],
-    "id": 18,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "131 Springbrook Trl S",
-    "city": "Oswego",
-    "state": "IL",
-    "zip": "60543",
-    "county": "Kendall",
-    "nearest_target": "Oswego",
-    "property_type": "Townhome",
-    "list_price": 265000,
-    "original_list_price": 275000.0,
-    "price_reductions": 1,
-    "total_reduced": 10000.0,
-    "price_per_sqft": 158.49,
-    "assessed_value": null,
-    "dom": 110,
-    "beds": 2,
-    "baths": 2.5,
-    "sqft": 1672,
-    "lot_size": "",
-    "acres": null,
-    "year_built": 2005,
-    "distress_types": [
-      "high-dom",
-      "motivated",
-      "price-reduced"
-    ],
-    "distress_score": 3,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/131-Springbrook-Trl-S_Oswego_IL_60543_M71187-73626",
-    "photo_url": "https://ap.rdcpix.com/c4437db1239a3e2aa9ec6a7a716457e5l-m2107060s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Springbrook Townhomes' largest floor plan! This updated Oswego townhome offers 2 bedrooms, 2.5 baths, an oversized loft, and an attached 2-car garage. At the asking price, the seller may consider converting part of the loft into a third bedroom or providing a credit toward the work, subject to agreed terms and required approvals. Fresh paint, brand-new carpeting, updated lighting, and wood-laminate flooring complement the open layout. The kitchen features extended cabinetry, generous counter space, a breakfast bar, pantry, and newer stainless steel appliances, opening to spacious living and dining areas. The primary suite includes a private bath and walk-in closet. A second bedroom, full hall bath, and second-floor laundry complete the upper level. Lawn care and snow removal included in HOA. Not located in a flood zone. Great School District, minutes from shopping, dining, parks, trails, and major roadways. Motivated seller. Schedule your showing today!",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "7118773626",
-    "listing_id": "3000174138",
-    "lat": 41.709773,
-    "lon": -88.30978,
-    "waterfront": false,
-    "hoa_fee": 315.0,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Springbrook Townhomes",
-    "list_date": "2026-08-28T17:19:48.000000Z",
-    "google_url": "https://www.google.com/search?q=131+Springbrook+Trl+S+Oswego+IL+60543+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/131+Springbrook+Trl+S+Oswego+IL+60543_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=131+Springbrook+Trl+S+Oswego+IL+60543",
-    "assessor_url": "https://www.google.com/search?q=131+Springbrook+Trl+S+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=131+Springbrook+Trl+S+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 268990
-      },
-      {
-        "t": "20261027-205237",
-        "v": 268990
-      },
-      {
-        "t": "20261030-143005",
-        "v": 268990
-      },
-      {
-        "t": "20261102-113851",
-        "v": 268990
-      },
-      {
-        "t": "20261114-141413",
-        "v": 265000
-      },
-      {
-        "t": "20261118-011158",
-        "v": 265000
-      },
-      {
-        "t": "20261122-142251",
-        "v": 265000
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 91
-      },
-      {
-        "t": "20261027-205237",
-        "v": 91
-      },
-      {
-        "t": "20261030-143005",
-        "v": 95
-      },
-      {
-        "t": "20261102-113851",
-        "v": 95
-      },
-      {
-        "t": "20261114-141413",
-        "v": 110
-      },
-      {
-        "t": "20261118-011158",
-        "v": 110
-      },
-      {
-        "t": "20261122-142251",
-        "v": 110
-      }
-    ],
-    "id": 19,
+    "id": 17,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -2434,8 +2197,8 @@
     "photo_url": "https://ap.rdcpix.com/2192d931c195cfd5b3c686fadb24c3cfl-m3616612065s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2459,10 +2222,6 @@
     "assessor_url": "https://www.google.com/search?q=2347+N+45th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=2347+N+45th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 625000
-      },
       {
         "t": "20261027-205237",
         "v": 625000
@@ -2490,13 +2249,13 @@
       {
         "t": "20261122-142251",
         "v": 599000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 599000
       }
     ],
     "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 32
-      },
       {
         "t": "20261027-205237",
         "v": 32
@@ -2524,9 +2283,13 @@
       {
         "t": "20261122-142251",
         "v": 72
+      },
+      {
+        "t": "20261124-140037",
+        "v": 72
       }
     ],
-    "id": 20,
+    "id": 18,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -2547,7 +2310,7 @@
     "total_reduced": 90000.0,
     "price_per_sqft": 144.0,
     "assessed_value": null,
-    "dom": 60,
+    "dom": 61,
     "beds": 4,
     "baths": 2.5,
     "sqft": 2500,
@@ -2564,8 +2327,8 @@
     "photo_url": "https://ap.rdcpix.com/ab104dab68308230e9506d4a4aa73dd9l-m3426394428s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2612,6 +2375,10 @@
       {
         "t": "20261122-142251",
         "v": 360000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 360000
       }
     ],
     "dom_history": [
@@ -2638,9 +2405,13 @@
       {
         "t": "20261122-142251",
         "v": 56
+      },
+      {
+        "t": "20261124-140037",
+        "v": 60
       }
     ],
-    "id": 21,
+    "id": 19,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -2678,8 +2449,8 @@
     "photo_url": "https://ap.rdcpix.com/6ba61151c6e1733d602eeab4c122b50fl-m455437413s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2703,10 +2474,6 @@
     "assessor_url": "https://www.google.com/search?q=2000+Light+Dr+Unit+211+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=2000+Light+Dr+Unit+211+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 144900
-      },
       {
         "t": "20261027-205237",
         "v": 144900
@@ -2734,13 +2501,13 @@
       {
         "t": "20261122-142251",
         "v": 141900
+      },
+      {
+        "t": "20261124-140037",
+        "v": 141900
       }
     ],
     "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 20
-      },
       {
         "t": "20261027-205237",
         "v": 20
@@ -2768,9 +2535,143 @@
       {
         "t": "20261122-142251",
         "v": 47
+      },
+      {
+        "t": "20261124-140037",
+        "v": 53
       }
     ],
-    "id": 22,
+    "id": 20,
+    "reverify_note": "reverify active (Active)",
+    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
+    "consensus": "active",
+    "consensus_note": "single-source verified",
+    "stale_hours": 0.0
+  },
+  {
+    "address": "1677 Trowbridge Ct Apt A",
+    "city": "Wheaton",
+    "state": "IL",
+    "zip": "60189",
+    "county": "DuPage",
+    "nearest_target": "Wheaton",
+    "property_type": "Condo",
+    "list_price": 249900,
+    "original_list_price": 259900.0,
+    "price_reductions": 1,
+    "total_reduced": 10000.0,
+    "price_per_sqft": 258.16,
+    "assessed_value": null,
+    "dom": 37,
+    "beds": 2,
+    "baths": 2.0,
+    "sqft": 968,
+    "lot_size": "",
+    "acres": null,
+    "year_built": 1974,
+    "distress_types": [
+      "price-reduced",
+      "vacant"
+    ],
+    "distress_score": 3,
+    "listing_source": "Realtor.com",
+    "listing_url": "https://www.realtor.com/realestateandhomes-detail/1677-Trowbridge-Ct-Apt-A_Wheaton_IL_60189_M79309-72491",
+    "photo_url": "https://ap.rdcpix.com/9229330e0ba25a340e8e3a9c3e0c9498l-m4059904119s.jpg",
+    "status": "Active",
+    "mls_status": "Active",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
+    "verification_source": "realtor.com-reverified",
+    "verification_note": "reverify active (Active)",
+    "is_stale": false,
+    "needs_review": false,
+    "notes": "BEAUTIFUL UNIT AT A VERY ATTRACTIVE PRICE-SEE IT BEFORE IT GOES ! (ALSO FOR RENT ) COME SEE THIS newly painted, corner & culdesac location, modern 2nd floor condo unit which is now available for the new owners or renters. Enter into a foyer with a coat closet. Go up to the second floor and you will see the beautiful, fully applianced kitchen with an extra large countertop, large eating area and the patio doors that lead to a roomy balcony overlooking a grassy area. The big living room is great for entertaining with a full hall bath around the corner. The Master BR has a large walk in closet & an ensuite full remodeled bath, and the second BR is across from the hall bath. The whole unit has newly installed, modern & maintenance free, waterproof upgraded plank vinyl flooring. The attached garage has built in shelving, and there is an outside space for a second car. The unit is next to a convenient guest parking. Walk to the clubhouse & pool next door, watch nature & sunsets by the pond next to the playground & enjoy the full amenities the neighborhood has to offer. NOTE: Assessments are significantly lower compared to neighboring areas and this is close to schools, highways, stores & restaurants",
+    "all_sources": [],
+    "all_urls": [],
+    "property_id": "7930972491",
+    "listing_id": "3002000604",
+    "lat": 41.843549,
+    "lon": -88.090403,
+    "waterfront": false,
+    "hoa_fee": 359.0,
+    "manufactured": false,
+    "lot_rent_monthly": null,
+    "subdivision": "Wheaton",
+    "list_date": "2026-10-20T16:13:31.000000Z",
+    "google_url": "https://www.google.com/search?q=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189+for+sale",
+    "zillow_url": "https://www.zillow.com/homes/1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189_rb/",
+    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189",
+    "assessor_url": "https://www.google.com/search?q=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
+    "parcel_search_url": "https://www.google.com/search?q=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
+    "price_history": [
+      {
+        "t": "20261027-205237",
+        "v": 259900
+      },
+      {
+        "t": "20261030-143005",
+        "v": 259900
+      },
+      {
+        "t": "20261102-113851",
+        "v": 259900
+      },
+      {
+        "t": "20261105-183344",
+        "v": 259900
+      },
+      {
+        "t": "20261114-141413",
+        "v": 259900
+      },
+      {
+        "t": "20261118-011158",
+        "v": 259900
+      },
+      {
+        "t": "20261122-142251",
+        "v": 259900
+      },
+      {
+        "t": "20261124-140037",
+        "v": 259900
+      }
+    ],
+    "dom_history": [
+      {
+        "t": "20261027-205237",
+        "v": 8
+      },
+      {
+        "t": "20261030-143005",
+        "v": 8
+      },
+      {
+        "t": "20261102-113851",
+        "v": 8
+      },
+      {
+        "t": "20261105-183344",
+        "v": 8
+      },
+      {
+        "t": "20261114-141413",
+        "v": 8
+      },
+      {
+        "t": "20261118-011158",
+        "v": 8
+      },
+      {
+        "t": "20261122-142251",
+        "v": 8
+      },
+      {
+        "t": "20261124-140037",
+        "v": 8
+      }
+    ],
+    "id": 21,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -2808,8 +2709,8 @@
     "photo_url": "https://ap.rdcpix.com/2968e238cde4740db834d0fd86811721l-m694950217s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2834,10 +2735,6 @@
     "parcel_search_url": "https://www.google.com/search?q=8539+E+Highpoint+Rd+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 775000
-      },
-      {
         "t": "20261027-205237",
         "v": 775000
       },
@@ -2863,15 +2760,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 775000
+      },
+      {
+        "t": "20261124-140037",
         "v": 775000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 174
-      },
-      {
         "t": "20261027-205237",
         "v": 174
       },
@@ -2898,9 +2795,13 @@
       {
         "t": "20261122-142251",
         "v": 174
+      },
+      {
+        "t": "20261124-140037",
+        "v": 174
       }
     ],
-    "id": 23,
+    "id": 22,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -2938,8 +2839,8 @@
     "photo_url": "https://ap.rdcpix.com/690030433a2430aec8ee287d9e941d08l-m616752257s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2964,10 +2865,6 @@
     "parcel_search_url": "https://www.google.com/search?q=116+W+Union+St+Earlville+IL+60518+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 151900
-      },
-      {
         "t": "20261027-205237",
         "v": 151900
       },
@@ -2993,15 +2890,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 151900
+      },
+      {
+        "t": "20261124-140037",
         "v": 151900
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 140
-      },
-      {
         "t": "20261027-205237",
         "v": 152
       },
@@ -3028,9 +2925,13 @@
       {
         "t": "20261122-142251",
         "v": 152
+      },
+      {
+        "t": "20261124-140037",
+        "v": 152
       }
     ],
-    "id": 24,
+    "id": 23,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -3068,8 +2969,8 @@
     "photo_url": "https://ap.rdcpix.com/424b721657ae63652f5a2438ae954b08l-m1112363831s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3094,10 +2995,6 @@
     "parcel_search_url": "https://www.google.com/search?q=421+E+Church+St+Sandwich+IL+60548+DeKalb+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 365000
-      },
-      {
         "t": "20261027-205237",
         "v": 365000
       },
@@ -3123,15 +3020,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 365000
+      },
+      {
+        "t": "20261124-140037",
         "v": 365000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 148
-      },
-      {
         "t": "20261027-205237",
         "v": 148
       },
@@ -3158,9 +3055,13 @@
       {
         "t": "20261122-142251",
         "v": 148
+      },
+      {
+        "t": "20261124-140037",
+        "v": 148
       }
     ],
-    "id": 25,
+    "id": 24,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -3198,8 +3099,8 @@
     "photo_url": "https://ap.rdcpix.com/2c29deaf2b1dd650690c559dbaf0d09fl-m3400503782s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3224,10 +3125,6 @@
     "parcel_search_url": "https://www.google.com/search?q=210+S+Ben+St+Plano+IL+60545+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 349000
-      },
-      {
         "t": "20261027-205237",
         "v": 349000
       },
@@ -3253,15 +3150,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 349000
+      },
+      {
+        "t": "20261124-140037",
         "v": 349000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 138
-      },
-      {
         "t": "20261027-205237",
         "v": 138
       },
@@ -3288,9 +3185,13 @@
       {
         "t": "20261122-142251",
         "v": 147
+      },
+      {
+        "t": "20261124-140037",
+        "v": 147
       }
     ],
-    "id": 26,
+    "id": 25,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -3328,8 +3229,8 @@
     "photo_url": "https://ap.rdcpix.com/c59ba0cc6ac88f589d35025e82dbb781l-m2895004926s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3354,10 +3255,6 @@
     "parcel_search_url": "https://www.google.com/search?q=472+Arboretum+Way+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 625000
-      },
-      {
         "t": "20261027-205237",
         "v": 625000
       },
@@ -3383,15 +3280,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 625000
+      },
+      {
+        "t": "20261124-140037",
         "v": 625000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 117
-      },
-      {
         "t": "20261027-205237",
         "v": 117
       },
@@ -3418,9 +3315,13 @@
       {
         "t": "20261122-142251",
         "v": 138
+      },
+      {
+        "t": "20261124-140037",
+        "v": 138
       }
     ],
-    "id": 27,
+    "id": 26,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -3458,8 +3359,8 @@
     "photo_url": "https://ap.rdcpix.com/b3e402c624cea1e1f27ff2d9f3257d3cl-m977406296s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3484,10 +3385,6 @@
     "parcel_search_url": "https://www.google.com/search?q=1575+Creek+Rd+Plano+IL+60545+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 678988
-      },
-      {
         "t": "20261027-205237",
         "v": 678988
       },
@@ -3513,15 +3410,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 678988
+      },
+      {
+        "t": "20261124-140037",
         "v": 678988
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 122
-      },
-      {
         "t": "20261027-205237",
         "v": 122
       },
@@ -3548,9 +3445,13 @@
       {
         "t": "20261122-142251",
         "v": 122
+      },
+      {
+        "t": "20261124-140037",
+        "v": 122
       }
     ],
-    "id": 28,
+    "id": 27,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -3588,8 +3489,8 @@
     "photo_url": "https://ap.rdcpix.com/652641fe33beaeaf1899a7f7d5358b15l-m2491806985s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3613,10 +3514,6 @@
     "assessor_url": "https://www.google.com/search?q=2887+McMurtrie+Way+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=2887+McMurtrie+Way+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261013-122851",
-        "v": 448490
-      },
       {
         "t": "20261025-130914",
         "v": 424490
@@ -3644,13 +3541,13 @@
       {
         "t": "20261122-142251",
         "v": 469290
+      },
+      {
+        "t": "20261124-140037",
+        "v": 459290
       }
     ],
     "dom_history": [
-      {
-        "t": "20261013-122851",
-        "v": 76
-      },
       {
         "t": "20261025-130914",
         "v": 85
@@ -3678,9 +3575,13 @@
       {
         "t": "20261122-142251",
         "v": 116
+      },
+      {
+        "t": "20261124-140037",
+        "v": 118
       }
     ],
-    "id": 29,
+    "id": 28,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -3718,8 +3619,8 @@
     "photo_url": "https://ap.rdcpix.com/0d3c787579970193b11c6c16f871a28cl-m2457854770s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3770,6 +3671,10 @@
       {
         "t": "20261122-142251",
         "v": 77000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 77000
       }
     ],
     "dom_history": [
@@ -3800,139 +3705,13 @@
       {
         "t": "20261122-142251",
         "v": 112
+      },
+      {
+        "t": "20261124-140037",
+        "v": 112
       }
     ],
-    "id": 30,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "404 Cascade Ln Unit 404",
-    "city": "Oswego",
-    "state": "IL",
-    "zip": "60543",
-    "county": "Kendall",
-    "nearest_target": "Oswego",
-    "property_type": "Condo",
-    "list_price": 295000,
-    "original_list_price": 315000.0,
-    "price_reductions": 1,
-    "total_reduced": 20000.0,
-    "price_per_sqft": 190.45,
-    "assessed_value": null,
-    "dom": 110,
-    "beds": 2,
-    "baths": 2.0,
-    "sqft": 1549,
-    "lot_size": "",
-    "acres": null,
-    "year_built": 1996,
-    "distress_types": [
-      "high-dom",
-      "price-reduced"
-    ],
-    "distress_score": 2,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/404-Cascade-Ln_Oswego_IL_60543_M84960-93482",
-    "photo_url": "https://ap.rdcpix.com/b71da90026e6f6d320cba3ddafa69933l-m1774163876s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Desirable location. Sunny & bright 1st floor unit offers a welcoming open large living room and dining room combo with a gas fireplace and sliding door entrance to the private patio. Stainless Steel appliances in an open eat in kitchen with nice counter space, back splash and plenty of cabinet space for storage, and You will love the newly installed manufactured wood floor. Huge Master suite with private ensuite, vanity, and a huge walk in closet. The second bedroom also has the manufactured wood floor, and has a full wall closet by a complete hallway bath. There is a separate bright and spacious den, great for a conversation, relaxing and reading. This unit offers an attached 2 car garage with opener, plus redone driveway 8/20. A/C & Furnace replaced '22, HW '11, exterior siding and shutters redone in '23. Stove & microwave replaced '23. Close to Fox Bend Golf Club, Chesterfield Park, Oswego Commons and Rt 34 for all your shopping needs. This serene subdivision is a great place to call home. Realtors, do not let this opportunity slip away. Please bring your clients and it's easy to show. Nice patio next to the Livingroom to relax and enjoy the sun and nice breeze.",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "8496093482",
-    "listing_id": "2997796296",
-    "lat": 41.696637,
-    "lon": -88.323177,
-    "waterfront": false,
-    "hoa_fee": 293.0,
-    "manufactured": true,
-    "lot_rent_monthly": null,
-    "subdivision": "Winding Waters",
-    "list_date": "2026-06-28T20:37:01.000000Z",
-    "google_url": "https://www.google.com/search?q=404+Cascade+Ln+Unit+404+Oswego+IL+60543+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/404+Cascade+Ln+Unit+404+Oswego+IL+60543_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=404+Cascade+Ln+Unit+404+Oswego+IL+60543",
-    "assessor_url": "https://www.google.com/search?q=404+Cascade+Ln+Unit+404+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=404+Cascade+Ln+Unit+404+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 295000
-      },
-      {
-        "t": "20261027-205237",
-        "v": 295000
-      },
-      {
-        "t": "20261030-143005",
-        "v": 295000
-      },
-      {
-        "t": "20261102-113851",
-        "v": 295000
-      },
-      {
-        "t": "20261105-183344",
-        "v": 295000
-      },
-      {
-        "t": "20261114-141413",
-        "v": 295000
-      },
-      {
-        "t": "20261118-011158",
-        "v": 295000
-      },
-      {
-        "t": "20261122-142251",
-        "v": 295000
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 110
-      },
-      {
-        "t": "20261027-205237",
-        "v": 110
-      },
-      {
-        "t": "20261030-143005",
-        "v": 110
-      },
-      {
-        "t": "20261102-113851",
-        "v": 110
-      },
-      {
-        "t": "20261105-183344",
-        "v": 110
-      },
-      {
-        "t": "20261114-141413",
-        "v": 110
-      },
-      {
-        "t": "20261118-011158",
-        "v": 110
-      },
-      {
-        "t": "20261122-142251",
-        "v": 110
-      }
-    ],
-    "id": 31,
+    "id": 29,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -3970,8 +3749,8 @@
     "photo_url": "https://ap.rdcpix.com/06ffc7a663717b5863600fcf9fdf63aal-m77791237s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3996,10 +3775,6 @@
     "parcel_search_url": "https://www.google.com/search?q=1302+Pineridge+Dr+Unit+2+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 449990
-      },
-      {
         "t": "20261027-205237",
         "v": 449990
       },
@@ -4025,15 +3800,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 449990
+      },
+      {
+        "t": "20261124-140037",
         "v": 449990
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 110
-      },
-      {
         "t": "20261027-205237",
         "v": 110
       },
@@ -4060,9 +3835,13 @@
       {
         "t": "20261122-142251",
         "v": 110
+      },
+      {
+        "t": "20261124-140037",
+        "v": 110
       }
     ],
-    "id": 32,
+    "id": 30,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -4100,8 +3879,8 @@
     "photo_url": "https://ap.rdcpix.com/8337e8efc5f5fafed5603c5c534de2dal-m1155302979s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4126,10 +3905,6 @@
     "parcel_search_url": "https://www.google.com/search?q=1300+Pineridge+Dr+Unit+1+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 419990
-      },
-      {
         "t": "20261027-205237",
         "v": 419990
       },
@@ -4155,15 +3930,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 419990
+      },
+      {
+        "t": "20261124-140037",
         "v": 419990
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 110
-      },
-      {
         "t": "20261027-205237",
         "v": 110
       },
@@ -4190,9 +3965,77 @@
       {
         "t": "20261122-142251",
         "v": 110
+      },
+      {
+        "t": "20261124-140037",
+        "v": 110
       }
     ],
-    "id": 33,
+    "id": 31,
+    "reverify_note": "reverify active (Active)",
+    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
+    "consensus": "active",
+    "consensus_note": "single-source verified",
+    "stale_hours": 0.0
+  },
+  {
+    "address": "363 Dee Ct",
+    "city": "Somonauk",
+    "state": "IL",
+    "zip": "60552",
+    "county": "LaSalle",
+    "nearest_target": "Lake Holiday",
+    "property_type": "SFH",
+    "list_price": 335000,
+    "original_list_price": 369900.0,
+    "price_reductions": 1,
+    "total_reduced": 34900.0,
+    "price_per_sqft": 201.81,
+    "assessed_value": null,
+    "dom": 109,
+    "beds": 3,
+    "baths": 3.5,
+    "sqft": 1660,
+    "lot_size": "15,028 sq ft",
+    "acres": 0.34499540863177225,
+    "year_built": 1997,
+    "distress_types": [
+      "high-dom",
+      "price-reduced"
+    ],
+    "distress_score": 2,
+    "listing_source": "Realtor.com",
+    "listing_url": "https://www.realtor.com/realestateandhomes-detail/363-Dee-Ct_Somonauk_IL_60552_M89252-26400",
+    "photo_url": "https://ap.rdcpix.com/c30396391addf46d740034e4f4dbfda8l-m792859036s.jpg",
+    "status": "Active",
+    "mls_status": "Active",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
+    "verification_source": "realtor.com-reverified",
+    "verification_note": "reverify active (Active)",
+    "is_stale": false,
+    "needs_review": false,
+    "notes": "Welcome home! This inviting two-story offers 4 bedrooms, 3.1 bathrooms, and an abundance of natural light throughout. Thoughtfully designed for both comfortable everyday living and entertaining, the home features spacious living areas and a finished basement providing additional space for a recreation room, home office, or guests. Recent updates include new carpet throughout the upstairs stairway and bedrooms and a new kitchen sink faucet. Step outside and enjoy the beautiful new deck, the perfect setting for morning coffee, relaxing evenings, or entertaining family and friends. Situated on a quiet cul-de-sac near the lake, this home offers a wonderful combination of space, comfort, and location. With its bright interior, finished basement, recent updates, and inviting outdoor space, this home is ready to welcome its next owners!",
+    "all_sources": [],
+    "all_urls": [],
+    "property_id": "8925226400",
+    "listing_id": "2999576445",
+    "lat": 41.618664,
+    "lon": -88.683972,
+    "waterfront": true,
+    "hoa_fee": 85.75,
+    "manufactured": false,
+    "lot_rent_monthly": null,
+    "subdivision": "Lake Holiday",
+    "list_date": "2026-08-12T11:10:30.000000Z",
+    "google_url": "https://www.google.com/search?q=363+Dee+Ct+Somonauk+IL+60552+for+sale",
+    "zillow_url": "https://www.zillow.com/homes/363+Dee+Ct+Somonauk+IL+60552_rb/",
+    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=363+Dee+Ct+Somonauk+IL+60552",
+    "assessor_url": "https://www.google.com/search?q=363+Dee+Ct+Somonauk+IL+60552+LaSalle+County+IL+assessor+parcel",
+    "parcel_search_url": "https://www.google.com/search?q=363+Dee+Ct+Somonauk+IL+60552+LaSalle+County+IL+assessor+parcel",
+    "price_history": [],
+    "dom_history": [],
+    "id": 32,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -4230,8 +4073,8 @@
     "photo_url": "https://ap.rdcpix.com/bbd73fd5823deda785081664e5761a0fl-m4244878860s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4282,6 +4125,10 @@
       {
         "t": "20261122-142251",
         "v": 590000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 590000
       }
     ],
     "dom_history": [
@@ -4312,9 +4159,13 @@
       {
         "t": "20261122-142251",
         "v": 108
+      },
+      {
+        "t": "20261124-140037",
+        "v": 108
       }
     ],
-    "id": 34,
+    "id": 33,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -4352,8 +4203,8 @@
     "photo_url": "https://ap.rdcpix.com/dcd23d925ebf6182927797360078580cl-m288181636s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4377,10 +4228,6 @@
     "assessor_url": "https://www.google.com/search?q=116+Cardinal+Ln+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=116+Cardinal+Ln+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261017-114425",
-        "v": 76500
-      },
       {
         "t": "20261019-122412",
         "v": 76500
@@ -4408,13 +4255,13 @@
       {
         "t": "20261122-142251",
         "v": 76500
+      },
+      {
+        "t": "20261124-140037",
+        "v": 76500
       }
     ],
     "dom_history": [
-      {
-        "t": "20261017-114425",
-        "v": 71
-      },
       {
         "t": "20261019-122412",
         "v": 71
@@ -4442,99 +4289,13 @@
       {
         "t": "20261122-142251",
         "v": 107
+      },
+      {
+        "t": "20261124-140037",
+        "v": 107
       }
     ],
-    "id": 35,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "212 Mondovi Dr",
-    "city": "Oswego",
-    "state": "IL",
-    "zip": "60543",
-    "county": "Kendall",
-    "nearest_target": "Oswego",
-    "property_type": "SFH",
-    "list_price": 474500,
-    "original_list_price": 524900.0,
-    "price_reductions": 1,
-    "total_reduced": 50400.0,
-    "price_per_sqft": 140.68,
-    "assessed_value": null,
-    "dom": 104,
-    "beds": 5,
-    "baths": 4.0,
-    "sqft": 3373,
-    "lot_size": "9,583 sq ft",
-    "acres": 0.21999540863177228,
-    "year_built": 1994,
-    "distress_types": [
-      "high-dom",
-      "price-reduced"
-    ],
-    "distress_score": 2,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/212-Mondovi-Dr_Oswego_IL_60543_M84064-31625",
-    "photo_url": "https://ap.rdcpix.com/1c2937a9e1267f6fdbe1c1633baf1678l-m2602775985s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Welcome to Victoria Meadows, one of Oswego's most desirable communities! This spacious and versatile home offers an incredible amount of living space with 6 bedrooms and 4 full baths, making it perfect for large families, multi-generational living, or anyone seeking room to grow. ****\"Solar is owned and electric is usually under $34.00 per month.\"**** The main level features a first-floor bedroom and full bath equipped with accessibility features, including a roll-in shower with grab bars and an expanded doorway with adjustable hinges. The dramatic two-story living and dining room creates an open, airy atmosphere filled with natural light. The heart of the home is the expansive kitchen featuring a center island, pantry closets, abundant cabinet space, and a large eating area that opens seamlessly to the family room. Sliding glass doors lead to a large deck and screened gazebo overlooking beautiful open green space, providing a peaceful setting for entertaining or relaxing outdoors. Conveniently located on the first floor are the laundry room and direct access to the heated three-car garage. Upstairs you'll find four generously sized bedrooms, including a spacious primary suite featuring dual vanities, a whirlpool tub, separate shower, and an oversized walk-in closet. The finished basement is ideal for related living, extended family, or entertaining, complete with a recreation room, dry bar, full second kitchen, full bath, and additional living space. Located on a quiet cul-de-sac within highly acclaimed Oswego School District 308, this home is just minutes from Old Post Elementary School, neighborhood parks, shopping, dining, and all the amenities that downtown Oswego has to offer. The home will feature fresh paint and new flooring, providing the next owner with an updated, move-in-ready opportunity. With its flexible floor plan, accessibility features, finished basement, and outstanding location, this exceptional Victoria Meadows home offers tremendous value and e",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "8406431625",
-    "listing_id": "2997168085",
-    "lat": 41.704981,
-    "lon": -88.321291,
-    "waterfront": false,
-    "hoa_fee": null,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Victoria Meadows",
-    "list_date": "2026-08-03T01:27:56Z",
-    "google_url": "https://www.google.com/search?q=212+Mondovi+Dr+Oswego+IL+60543+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/212+Mondovi+Dr+Oswego+IL+60543_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=212+Mondovi+Dr+Oswego+IL+60543",
-    "assessor_url": "https://www.google.com/search?q=212+Mondovi+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=212+Mondovi+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "price_history": [
-      {
-        "t": "20261114-141413",
-        "v": 474500
-      },
-      {
-        "t": "20261118-011158",
-        "v": 474500
-      },
-      {
-        "t": "20261122-142251",
-        "v": 474500
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261114-141413",
-        "v": 104
-      },
-      {
-        "t": "20261118-011158",
-        "v": 104
-      },
-      {
-        "t": "20261122-142251",
-        "v": 104
-      }
-    ],
-    "id": 36,
+    "id": 34,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -4572,8 +4333,8 @@
     "photo_url": "https://ap.rdcpix.com/b4a646bacf40ea95d7b3ad17da2778ddl-m2804948904s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4604,6 +4365,10 @@
       {
         "t": "20261122-142251",
         "v": 239500
+      },
+      {
+        "t": "20261124-140037",
+        "v": 239500
       }
     ],
     "dom_history": [
@@ -4614,73 +4379,13 @@
       {
         "t": "20261122-142251",
         "v": 102
+      },
+      {
+        "t": "20261124-140037",
+        "v": 102
       }
     ],
-    "id": 37,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "2476 Barbera Dr",
-    "city": "Oswego",
-    "state": "IL",
-    "zip": "60543",
-    "county": "Kendall",
-    "nearest_target": "Oswego",
-    "property_type": "SFH",
-    "list_price": 399990,
-    "original_list_price": 409990.0,
-    "price_reductions": 1,
-    "total_reduced": 10000.0,
-    "price_per_sqft": 256.24,
-    "assessed_value": null,
-    "dom": 98,
-    "beds": 3,
-    "baths": 2.5,
-    "sqft": 1561,
-    "lot_size": "",
-    "acres": null,
-    "year_built": 2026,
-    "distress_types": [
-      "high-dom",
-      "price-reduced"
-    ],
-    "distress_score": 2,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/2476-Barbera-Dr_Oswego_IL_60543_M93995-24143",
-    "photo_url": "https://ap.rdcpix.com/f18003a3e76ad0b9e0e4641178224695l-m1002000327s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Welcome to 2476 Barbera Dr., a beautiful new home at the amenity filled Sonoma Trails Community in Oswego, IL. This home will be ready to move in this winter. This scenic homesite will include a fully sodded yard and landscaping package and have a pond view. This Haven plan offers over 1,500 square feet of living space with 3 bedrooms, 2.5 baths, and a 2-car garage. Enjoy this home's open concept great room and kitchen which gives you the perfect space for entertaining friends and family. Your kitchen features 42\" designer cabinetry with quartz countertops and a pantry. Heading up the beautiful rod iron staircase your will find your private get away with your large primary bedroom on its own side of the top floor with a deluxe bathroom containing a raised dual quartz vanity and walk in closet. Enjoy the convenience of a top floor walk in laundry room and all secondary bedrooms upstairs with a full second bath and linen closet. All Chicago homes include our America's Smart Home Technology, featuring a smart video doorbell, smart Honeywell thermostat, smart door lock, smart light switches, and more. Photos are of similar home and model home. Actual home built may vary.",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "9399524143",
-    "listing_id": "3002136688",
-    "lat": 41.68869,
-    "lon": -88.287346,
-    "waterfront": false,
-    "hoa_fee": 81.0,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Sonoma Trails",
-    "list_date": "2026-10-21T21:15:48.000000Z",
-    "google_url": "https://www.google.com/search?q=2476+Barbera+Dr+Oswego+IL+60543+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/2476+Barbera+Dr+Oswego+IL+60543_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=2476+Barbera+Dr+Oswego+IL+60543",
-    "assessor_url": "https://www.google.com/search?q=2476+Barbera+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=2476+Barbera+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "price_history": [],
-    "dom_history": [],
-    "id": 38,
+    "id": 35,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -4718,8 +4423,8 @@
     "photo_url": "https://ap.rdcpix.com/c1540b00a2d53637e7036c441edc81a2l-m3637709562s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4742,9 +4447,19 @@
     "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=855+Johnstown+Ln+Apt+A+Wheaton+IL+60189",
     "assessor_url": "https://www.google.com/search?q=855+Johnstown+Ln+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
     "parcel_search_url": "https://www.google.com/search?q=855+Johnstown+Ln+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
-    "price_history": [],
-    "dom_history": [],
-    "id": 39,
+    "price_history": [
+      {
+        "t": "20261124-140037",
+        "v": 283000
+      }
+    ],
+    "dom_history": [
+      {
+        "t": "20261124-140037",
+        "v": 92
+      }
+    ],
+    "id": 36,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -4781,8 +4496,8 @@
     "photo_url": "https://ap.rdcpix.com/b076590294e920aafab6965b80645da9l-m3483279338s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4807,10 +4522,6 @@
     "parcel_search_url": "https://www.google.com/search?q=191+Lakeshore+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 369900
-      },
-      {
         "t": "20261027-205237",
         "v": 369900
       },
@@ -4836,15 +4547,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 369900
+      },
+      {
+        "t": "20261124-140037",
         "v": 369900
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 48
-      },
-      {
         "t": "20261027-205237",
         "v": 48
       },
@@ -4871,9 +4582,13 @@
       {
         "t": "20261122-142251",
         "v": 64
+      },
+      {
+        "t": "20261124-140037",
+        "v": 64
       }
     ],
-    "id": 40,
+    "id": 37,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -4910,8 +4625,8 @@
     "photo_url": "https://ap.rdcpix.com/d60af46c1fb5577ecc2dd6e54cc63c13l-m2800860531s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4935,10 +4650,6 @@
     "assessor_url": "https://www.google.com/search?q=163+Wahlgren+Ave+Hinckley+IL+60520+DeKalb+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=163+Wahlgren+Ave+Hinckley+IL+60520+DeKalb+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 231108
-      },
       {
         "t": "20261027-205237",
         "v": 231108
@@ -4966,13 +4677,13 @@
       {
         "t": "20261122-142251",
         "v": 231108
+      },
+      {
+        "t": "20261124-140037",
+        "v": 231108
       }
     ],
     "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 22
-      },
       {
         "t": "20261027-205237",
         "v": 22
@@ -5000,9 +4711,13 @@
       {
         "t": "20261122-142251",
         "v": 48
+      },
+      {
+        "t": "20261124-140037",
+        "v": 48
       }
     ],
-    "id": 41,
+    "id": 38,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5039,8 +4754,8 @@
     "photo_url": "https://ap.rdcpix.com/afe27ccd981cf16451c84bd5fce8ae82l-m3777175899s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5065,10 +4780,6 @@
     "parcel_search_url": "https://www.google.com/search?q=127+Cardinal+Ln+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 79000
-      },
-      {
         "t": "20261027-205237",
         "v": 79000
       },
@@ -5094,15 +4805,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 79000
+      },
+      {
+        "t": "20261124-140037",
         "v": 79000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 36
-      },
-      {
         "t": "20261027-205237",
         "v": 36
       },
@@ -5129,9 +4840,13 @@
       {
         "t": "20261122-142251",
         "v": 36
+      },
+      {
+        "t": "20261124-140037",
+        "v": 36
       }
     ],
-    "id": 42,
+    "id": 39,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5168,8 +4883,8 @@
     "photo_url": "https://ap.rdcpix.com/66cf6bcf726796d3db1cb16f0c78d328l-m1348858852s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5216,6 +4931,10 @@
       {
         "t": "20261122-142251",
         "v": 799000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 799000
       }
     ],
     "dom_history": [
@@ -5242,9 +4961,13 @@
       {
         "t": "20261122-142251",
         "v": 20
+      },
+      {
+        "t": "20261124-140037",
+        "v": 20
       }
     ],
-    "id": 43,
+    "id": 40,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5281,8 +5004,8 @@
     "photo_url": "https://ap.rdcpix.com/83f2bd143464511d2a09da2cc9030608l-m4136370582s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5317,6 +5040,10 @@
       {
         "t": "20261122-142251",
         "v": 261000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 261000
       }
     ],
     "dom_history": [
@@ -5331,9 +5058,13 @@
       {
         "t": "20261122-142251",
         "v": 9
+      },
+      {
+        "t": "20261124-140037",
+        "v": 16
       }
     ],
-    "id": 44,
+    "id": 41,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5370,8 +5101,8 @@
     "photo_url": "https://ap.rdcpix.com/36ea1d3bd74223b5458dfe41246b446cl-m290452678s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5396,10 +5127,6 @@
     "parcel_search_url": "https://www.google.com/search?q=320+E+Railroad+Ave+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 146500
-      },
-      {
         "t": "20261027-205237",
         "v": 146500
       },
@@ -5425,15 +5152,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 146500
+      },
+      {
+        "t": "20261124-140037",
         "v": 146500
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 8
-      },
-      {
         "t": "20261027-205237",
         "v": 8
       },
@@ -5460,138 +5187,13 @@
       {
         "t": "20261122-142251",
         "v": 8
-      }
-    ],
-    "id": 45,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "1677 Trowbridge Ct Apt A",
-    "city": "Wheaton",
-    "state": "IL",
-    "zip": "60189",
-    "county": "DuPage",
-    "nearest_target": "Wheaton",
-    "property_type": "Condo",
-    "list_price": 259900,
-    "original_list_price": 259900.0,
-    "price_reductions": 0,
-    "total_reduced": null,
-    "price_per_sqft": 268.49,
-    "assessed_value": null,
-    "dom": 8,
-    "beds": 2,
-    "baths": 2.0,
-    "sqft": 968,
-    "lot_size": "",
-    "acres": null,
-    "year_built": 1974,
-    "distress_types": [
-      "vacant"
-    ],
-    "distress_score": 2,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/1677-Trowbridge-Ct-Apt-A_Wheaton_IL_60189_M79309-72491",
-    "photo_url": "https://ap.rdcpix.com/9229330e0ba25a340e8e3a9c3e0c9498l-m4059904119s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Newly painted, corner & culdesac location, this lovely, modern 2nd floor condo unit is now available for the new owners. Enter into a foyer with a coat closet. Go up to the second floor and you will see the beautiful, fully applianced kitchen with an extra large countertop, large eating area and the patio doors that lead to a roomy balcony overlooking a grassy area. The big living room is great for entertaining with a full hall bath around the corner. The Master BR has a large walk in closet & an ensuite full remodeled bath, and the second BR is across from the hall bath. The whole unit has newly installed, modern & maintenance free, waterproof upgraded plank vinyl flooring. The attached garage has built in shelving, and there is an outside space for a second car. The unit is next to a convenient guest parking. Walk to the clubhouse & pool next door, watch nature & sunsets by the pond next to the playground & enjoy the full amenities the neighborhood has to offer. NOTE: Assessments are significantly lower compared to neighboring areas and this is close to schools, highways, stores & restaurants",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "7930972491",
-    "listing_id": "3002000604",
-    "lat": 41.843549,
-    "lon": -88.090403,
-    "waterfront": false,
-    "hoa_fee": 359.0,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Wheaton",
-    "list_date": "2026-10-20T16:13:31.000000Z",
-    "google_url": "https://www.google.com/search?q=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189",
-    "assessor_url": "https://www.google.com/search?q=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
-    "parcel_search_url": "https://www.google.com/search?q=1677+Trowbridge+Ct+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
-    "price_history": [
-      {
-        "t": "20261025-130914",
-        "v": 259900
       },
       {
-        "t": "20261027-205237",
-        "v": 259900
-      },
-      {
-        "t": "20261030-143005",
-        "v": 259900
-      },
-      {
-        "t": "20261102-113851",
-        "v": 259900
-      },
-      {
-        "t": "20261105-183344",
-        "v": 259900
-      },
-      {
-        "t": "20261114-141413",
-        "v": 259900
-      },
-      {
-        "t": "20261118-011158",
-        "v": 259900
-      },
-      {
-        "t": "20261122-142251",
-        "v": 259900
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261025-130914",
-        "v": 1
-      },
-      {
-        "t": "20261027-205237",
-        "v": 8
-      },
-      {
-        "t": "20261030-143005",
-        "v": 8
-      },
-      {
-        "t": "20261102-113851",
-        "v": 8
-      },
-      {
-        "t": "20261105-183344",
-        "v": 8
-      },
-      {
-        "t": "20261114-141413",
-        "v": 8
-      },
-      {
-        "t": "20261118-011158",
-        "v": 8
-      },
-      {
-        "t": "20261122-142251",
+        "t": "20261124-140037",
         "v": 8
       }
     ],
-    "id": 46,
+    "id": 42,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5628,8 +5230,8 @@
     "photo_url": "https://ap.rdcpix.com/9b952e1245e8798bf4094224b9c4ca06l-m3155927870s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5664,6 +5266,10 @@
       {
         "t": "20261122-142251",
         "v": 60000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 60000
       }
     ],
     "dom_history": [
@@ -5678,9 +5284,13 @@
       {
         "t": "20261122-142251",
         "v": 7
+      },
+      {
+        "t": "20261124-140037",
+        "v": 7
       }
     ],
-    "id": 47,
+    "id": 43,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5717,8 +5327,8 @@
     "photo_url": "https://ap.rdcpix.com/d5158fdcb2fcddd96e6f5f6e31d90d87l-m1863017816s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5753,6 +5363,10 @@
       {
         "t": "20261122-142251",
         "v": 280000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 280000
       }
     ],
     "dom_history": [
@@ -5767,9 +5381,142 @@
       {
         "t": "20261122-142251",
         "v": 7
+      },
+      {
+        "t": "20261124-140037",
+        "v": 7
       }
     ],
-    "id": 48,
+    "id": 44,
+    "reverify_note": "reverify active (Active)",
+    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
+    "consensus": "active",
+    "consensus_note": "single-source verified",
+    "stale_hours": 0.0
+  },
+  {
+    "address": "75 Rance Rd",
+    "city": "Oswego",
+    "state": "IL",
+    "zip": "60543",
+    "county": "Kendall",
+    "nearest_target": "Oswego",
+    "property_type": "SFH",
+    "list_price": 360000,
+    "original_list_price": 360000.0,
+    "price_reductions": 0,
+    "total_reduced": null,
+    "price_per_sqft": 127.84,
+    "assessed_value": null,
+    "dom": 6,
+    "beds": 4,
+    "baths": 3.0,
+    "sqft": 2816,
+    "lot_size": "",
+    "acres": null,
+    "year_built": null,
+    "distress_types": [
+      "as-is"
+    ],
+    "distress_score": 2,
+    "listing_source": "Realtor.com",
+    "listing_url": "https://www.realtor.com/realestateandhomes-detail/75-Rance-Rd_Oswego_IL_60543_M76381-16540",
+    "photo_url": "https://ap.rdcpix.com/4ddbad62799a5cfda1de3fe6526c5054l-m1635513634s.jpg",
+    "status": "Active",
+    "mls_status": "Active",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
+    "verification_source": "realtor.com-reverified",
+    "verification_note": "reverify active (Active)",
+    "is_stale": false,
+    "needs_review": false,
+    "notes": "Bring your vision to this exceptional property offering space, privacy, and flexibility in a desirable location, just 15 minutes from Naperville with convenient access to major roads and highways! Zoned A-1 Agricultural, the property features an existing spacious two-story residence with a full basement, completely gutted to the studs and ready for custom renovation or transformation. With approximately 150 feet of frontage and 350 feet of depth, this property offers exciting possibilities for a private estate, hobby farm, greenhouse, nursery, or other agricultural uses, subject to county approval. Enjoy a peaceful country setting while remaining minutes from shopping, dining, and growing residential communities. An excellent opportunity for investors, builders, entrepreneurs, or buyers seeking acreage with potential. Property sold AS-IS. Buyer to verify zoning, permitted uses, and development possibilities with Kendall County.",
+    "all_sources": [],
+    "all_urls": [],
+    "property_id": "7638116540",
+    "listing_id": "3003789954",
+    "lat": 41.68029,
+    "lon": -88.262266,
+    "waterfront": false,
+    "hoa_fee": null,
+    "manufactured": false,
+    "lot_rent_monthly": null,
+    "subdivision": "Oswego",
+    "list_date": "2026-11-19T22:10:38Z",
+    "google_url": "https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+for+sale",
+    "zillow_url": "https://www.zillow.com/homes/75+Rance+Rd+Oswego+IL+60543_rb/",
+    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=75+Rance+Rd+Oswego+IL+60543",
+    "assessor_url": "https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
+    "parcel_search_url": "https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
+    "price_history": [
+      {
+        "t": "20260720-223333",
+        "v": 385000
+      },
+      {
+        "t": "20260724-220519",
+        "v": 385000
+      },
+      {
+        "t": "20260727-212129",
+        "v": 385000
+      },
+      {
+        "t": "20260729-113429",
+        "v": 385000
+      },
+      {
+        "t": "20260730-125602",
+        "v": 385000
+      },
+      {
+        "t": "20260801-111813",
+        "v": 385000
+      },
+      {
+        "t": "20261122-142251",
+        "v": 360000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 360000
+      }
+    ],
+    "dom_history": [
+      {
+        "t": "20260720-223333",
+        "v": 7
+      },
+      {
+        "t": "20260724-220519",
+        "v": 7
+      },
+      {
+        "t": "20260727-212129",
+        "v": 7
+      },
+      {
+        "t": "20260729-113429",
+        "v": 7
+      },
+      {
+        "t": "20260730-125602",
+        "v": 7
+      },
+      {
+        "t": "20260801-111813",
+        "v": 7
+      },
+      {
+        "t": "20261122-142251",
+        "v": 1
+      },
+      {
+        "t": "20261124-140037",
+        "v": 1
+      }
+    ],
+    "id": 45,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5806,8 +5553,8 @@
     "photo_url": "https://ap.rdcpix.com/17fe849e22a40ea19849bd08c3b00fbal-m3014266886s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5842,6 +5589,10 @@
       {
         "t": "20261122-142251",
         "v": 379900
+      },
+      {
+        "t": "20261124-140037",
+        "v": 379900
       }
     ],
     "dom_history": [
@@ -5856,9 +5607,13 @@
       {
         "t": "20261122-142251",
         "v": 4
+      },
+      {
+        "t": "20261124-140037",
+        "v": 4
       }
     ],
-    "id": 49,
+    "id": 46,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -5866,217 +5621,62 @@
     "stale_hours": 0.0
   },
   {
-    "address": "75 Rance Rd",
-    "city": "Oswego",
+    "address": "61 Amesbury Rd",
+    "city": "Montgomery",
     "state": "IL",
-    "zip": "60543",
+    "zip": "60538",
     "county": "Kendall",
     "nearest_target": "Oswego",
     "property_type": "SFH",
-    "list_price": 360000,
-    "original_list_price": 360000.0,
+    "list_price": 275000,
+    "original_list_price": 275000.0,
     "price_reductions": 0,
     "total_reduced": null,
-    "price_per_sqft": 127.84,
+    "price_per_sqft": 264.42,
     "assessed_value": null,
     "dom": 1,
-    "beds": 4,
-    "baths": 3.0,
-    "sqft": 2816,
+    "beds": 3,
+    "baths": 1.0,
+    "sqft": 1040,
     "lot_size": "",
     "acres": null,
-    "year_built": null,
+    "year_built": 1970,
     "distress_types": [
       "as-is"
     ],
     "distress_score": 2,
     "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/75-Rance-Rd_Oswego_IL_60543_M76381-16540",
-    "photo_url": "https://ap.rdcpix.com/4ddbad62799a5cfda1de3fe6526c5054l-m1635513634s.jpg",
+    "listing_url": "https://www.realtor.com/realestateandhomes-detail/61-Amesbury-Rd_Montgomery_IL_60538_M86362-10277",
+    "photo_url": "https://ap.rdcpix.com/801849a9d0a56ff34079c580828e234cl-m2770454451s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
     "needs_review": false,
-    "notes": "Bring your vision to this exceptional property offering space, privacy, and flexibility in a desirable location, just 15 minutes from Naperville with convenient access to major roads and highways! Zoned A-1 Agricultural, the property features an existing spacious two-story residence with a full basement, completely gutted to the studs and ready for custom renovation or transformation. With approximately 150 feet of frontage and 350 feet of depth, this property offers exciting possibilities for a private estate, hobby farm, greenhouse, nursery, or other agricultural uses, subject to county approval. Enjoy a peaceful country setting while remaining minutes from shopping, dining, and growing residential communities. An excellent opportunity for investors, builders, entrepreneurs, or buyers seeking acreage with potential. Property sold AS-IS. Buyer to verify zoning, permitted uses, and development possibilities with Kendall County.",
+    "notes": "Welcome to 61 Amersbury Road, a charming ranch located in the established Boulder Hill community! Offering convenient one-level living, this 3-bedroom, 1-bath home features a comfortable and functional floor plan with plenty of potential to make it your own. The spacious living room provides a welcoming place to relax, while the kitchen offers ample cabinet and dining space for everyday living. Three nicely sized bedrooms, a full bath, and convenient laundry complete the interior. An attached 1-car garage provides additional storage and everyday convenience. Outside, enjoy a generous yard shaded by beautiful mature trees with plenty of room for relaxing, gardening, or entertaining. Located in Oswego School District 308 and close to parks, shopping, dining, recreation, and major roadways. Whether you're a first-time buyer, downsizing, or looking for an investment opportunity, this Boulder Hill ranch is ready for its next chapter! Home is being conveyed as is. Kitchen appliances are as/is.",
     "all_sources": [],
     "all_urls": [],
-    "property_id": "7638116540",
-    "listing_id": "3003789954",
-    "lat": 41.68029,
-    "lon": -88.262266,
+    "property_id": "8636210277",
+    "listing_id": "2999940018",
+    "lat": 41.711019,
+    "lon": -88.325359,
     "waterfront": false,
     "hoa_fee": null,
     "manufactured": false,
     "lot_rent_monthly": null,
-    "subdivision": "Oswego",
-    "list_date": "2026-11-19T22:10:38Z",
-    "google_url": "https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/75+Rance+Rd+Oswego+IL+60543_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=75+Rance+Rd+Oswego+IL+60543",
-    "assessor_url": "https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
-    "price_history": [
-      {
-        "t": "20260716-183856",
-        "v": 385000
-      },
-      {
-        "t": "20260720-223333",
-        "v": 385000
-      },
-      {
-        "t": "20260724-220519",
-        "v": 385000
-      },
-      {
-        "t": "20260727-212129",
-        "v": 385000
-      },
-      {
-        "t": "20260729-113429",
-        "v": 385000
-      },
-      {
-        "t": "20260730-125602",
-        "v": 385000
-      },
-      {
-        "t": "20260801-111813",
-        "v": 385000
-      },
-      {
-        "t": "20261122-142251",
-        "v": 360000
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20260716-183856",
-        "v": 7
-      },
-      {
-        "t": "20260720-223333",
-        "v": 7
-      },
-      {
-        "t": "20260724-220519",
-        "v": 7
-      },
-      {
-        "t": "20260727-212129",
-        "v": 7
-      },
-      {
-        "t": "20260729-113429",
-        "v": 7
-      },
-      {
-        "t": "20260730-125602",
-        "v": 7
-      },
-      {
-        "t": "20260801-111813",
-        "v": 7
-      },
-      {
-        "t": "20261122-142251",
-        "v": 1
-      }
-    ],
-    "id": 50,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "1422 Stonebridge Cir Apt M5",
-    "city": "Wheaton",
-    "state": "IL",
-    "zip": "60189",
-    "county": "DuPage",
-    "nearest_target": "Wheaton",
-    "property_type": "Condo",
-    "list_price": 215000,
-    "original_list_price": 240000.0,
-    "price_reductions": 1,
-    "total_reduced": 25000.0,
-    "price_per_sqft": 272.15,
-    "assessed_value": null,
-    "dom": 80,
-    "beds": 2,
-    "baths": 2.0,
-    "sqft": 790,
-    "lot_size": "",
-    "acres": null,
-    "year_built": 1983,
-    "distress_types": [
-      "price-reduced"
-    ],
-    "distress_score": 1,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/1422-Stonebridge-Cir-Apt-M5_Wheaton_IL_60189_M74534-39980",
-    "photo_url": "https://ap.rdcpix.com/c6928d7e22c18810bf7d6dc3db2f44e5l-m1031188888s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Welcome to this bright, freshly painted and inviting two-bedroom, two-full-bath condo offering a comfortable layout and everyday convenience in a desirable Wheaton location. The spacious living room features wood-laminate flooring and sliding glass doors. A separate dining area flows naturally into the galley kitchen, which offers abundant cabinetry, generous counter space, and a convenient pass-through for easy entertaining. Two bedrooms provide flexibility for a home office, guest room, or additional living space, while two full bathrooms offer added comfort and convenience. In-unit laundry, excellent storage, an assigned exterior parking space, and visitor parking complete the home. Conveniently located near shopping, dining, parks, and major roadways, this condo presents a wonderful opportunity to enjoy low-maintenance living in Wheaton. Schedule your private showing today! **The Seller will provide a $5,000 credit at closing for updates.**",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "7453439980",
-    "listing_id": "3000190114",
-    "lat": 41.849458,
-    "lon": -88.140113,
-    "waterfront": false,
-    "hoa_fee": 260.0,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Drake Terrace",
-    "list_date": "2026-08-28T22:31:53Z",
-    "google_url": "https://www.google.com/search?q=1422+Stonebridge+Cir+Apt+M5+Wheaton+IL+60189+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/1422+Stonebridge+Cir+Apt+M5+Wheaton+IL+60189_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=1422+Stonebridge+Cir+Apt+M5+Wheaton+IL+60189",
-    "assessor_url": "https://www.google.com/search?q=1422+Stonebridge+Cir+Apt+M5+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
-    "parcel_search_url": "https://www.google.com/search?q=1422+Stonebridge+Cir+Apt+M5+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
-    "price_history": [
-      {
-        "t": "20261114-141413",
-        "v": 215000
-      },
-      {
-        "t": "20261118-011158",
-        "v": 215000
-      },
-      {
-        "t": "20261122-142251",
-        "v": 215000
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261114-141413",
-        "v": 78
-      },
-      {
-        "t": "20261118-011158",
-        "v": 80
-      },
-      {
-        "t": "20261122-142251",
-        "v": 80
-      }
-    ],
-    "id": 51,
+    "subdivision": "Montgomery",
+    "list_date": "2026-11-25T20:21:23Z",
+    "google_url": "https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+for+sale",
+    "zillow_url": "https://www.zillow.com/homes/61+Amesbury+Rd+Montgomery+IL+60538_rb/",
+    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=61+Amesbury+Rd+Montgomery+IL+60538",
+    "assessor_url": "https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
+    "parcel_search_url": "https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
+    "price_history": [],
+    "dom_history": [],
+    "id": 47,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -6113,8 +5713,8 @@
     "photo_url": "https://ap.rdcpix.com/385b966ba1589287d585bbbae90994f5l-m3087805747s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -6139,10 +5739,6 @@
     "parcel_search_url": "https://www.google.com/search?q=88+Crooked+Creek+Dr+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261025-130914",
-        "v": 695000
-      },
-      {
         "t": "20261027-205237",
         "v": 695000
       },
@@ -6168,15 +5764,15 @@
       },
       {
         "t": "20261122-142251",
+        "v": 695000
+      },
+      {
+        "t": "20261124-140037",
         "v": 695000
       }
     ],
     "dom_history": [
       {
-        "t": "20261025-130914",
-        "v": 75
-      },
-      {
         "t": "20261027-205237",
         "v": 75
       },
@@ -6203,9 +5799,94 @@
       {
         "t": "20261122-142251",
         "v": 75
+      },
+      {
+        "t": "20261124-140037",
+        "v": 75
       }
     ],
-    "id": 52,
+    "id": 48,
+    "reverify_note": "reverify active (Active)",
+    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
+    "consensus": "active",
+    "consensus_note": "single-source verified",
+    "stale_hours": 0.0
+  },
+  {
+    "address": "2797 Avalon Ln",
+    "city": "Montgomery",
+    "state": "IL",
+    "zip": "60538",
+    "county": "Kendall",
+    "nearest_target": "Oswego",
+    "property_type": "SFH",
+    "list_price": 379900,
+    "original_list_price": 429000.0,
+    "price_reductions": 1,
+    "total_reduced": 49100.0,
+    "price_per_sqft": 128.69,
+    "assessed_value": null,
+    "dom": 48,
+    "beds": 4,
+    "baths": 2.5,
+    "sqft": 2952,
+    "lot_size": "10,890 sq ft",
+    "acres": 0.25,
+    "year_built": 2003,
+    "distress_types": [
+      "price-reduced"
+    ],
+    "distress_score": 1,
+    "listing_source": "Realtor.com",
+    "listing_url": "https://www.realtor.com/realestateandhomes-detail/2797-Avalon-Ln_Montgomery_IL_60538_M84831-51683",
+    "photo_url": "https://ap.rdcpix.com/601ce4610ddba23837117014986fb517l-m3961778580s.jpg",
+    "status": "Active",
+    "mls_status": "Active",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
+    "verification_source": "realtor.com-reverified",
+    "verification_note": "reverify active (Active)",
+    "is_stale": false,
+    "needs_review": false,
+    "notes": "4 bedrooms, 2.1 baths, and a backyard made for long summer evenings at 2797 Avalon Ln in Montgomery. Natural light pours into this home, so the rooms feel bright and open all day. The kitchen is the center of it all: 42-inch cabinets for real storage, plenty of counter space for cooking and prep, and an extended breakfast bar where everyone ends up. Step outside to a large fenced backyard with a patio and pergola. Set up the grill, pull up some chairs, and let the yard do the rest. There is room out here to garden, play, and entertain. With four bedrooms, you have space for guests, a home office, or a hobby room. The home needs a little TLC, giving you the chance to choose your own finishes and make it yours. The light, the kitchen, and the yard are already here. Come see it in person and picture what you would do with it. Schedule your showing today.",
+    "all_sources": [],
+    "all_urls": [],
+    "property_id": "8483151683",
+    "listing_id": "3001712904",
+    "lat": 41.713997,
+    "lon": -88.397151,
+    "waterfront": false,
+    "hoa_fee": null,
+    "manufactured": false,
+    "lot_rent_monthly": null,
+    "subdivision": "Montgomery Crossings",
+    "list_date": "2026-10-09T20:14:09.000000Z",
+    "google_url": "https://www.google.com/search?q=2797+Avalon+Ln+Montgomery+IL+60538+for+sale",
+    "zillow_url": "https://www.zillow.com/homes/2797+Avalon+Ln+Montgomery+IL+60538_rb/",
+    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=2797+Avalon+Ln+Montgomery+IL+60538",
+    "assessor_url": "https://www.google.com/search?q=2797+Avalon+Ln+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
+    "parcel_search_url": "https://www.google.com/search?q=2797+Avalon+Ln+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
+    "price_history": [
+      {
+        "t": "20261122-142251",
+        "v": 379900
+      },
+      {
+        "t": "20261124-140037",
+        "v": 379900
+      }
+    ],
+    "dom_history": [
+      {
+        "t": "20261122-142251",
+        "v": 43
+      },
+      {
+        "t": "20261124-140037",
+        "v": 43
+      }
+    ],
+    "id": 49,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
@@ -6242,8 +5923,8 @@
     "photo_url": "https://ap.rdcpix.com/00956b0c99e62df1b0a1f0c6d88447c9l-m4142772355s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
+    "verified_at": "2026-11-28T19:43:49.280834+00:00",
+    "last_seen_active_at": "2026-11-28T19:43:49.280834+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -6290,6 +5971,10 @@
       {
         "t": "20261122-142251",
         "v": 449000
+      },
+      {
+        "t": "20261124-140037",
+        "v": 449000
       }
     ],
     "dom_history": [
@@ -6316,82 +6001,13 @@
       {
         "t": "20261122-142251",
         "v": 43
-      }
-    ],
-    "id": 53,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "2797 Avalon Ln",
-    "city": "Montgomery",
-    "state": "IL",
-    "zip": "60538",
-    "county": "Kendall",
-    "nearest_target": "Oswego",
-    "property_type": "SFH",
-    "list_price": 379900,
-    "original_list_price": 429000.0,
-    "price_reductions": 1,
-    "total_reduced": 49100.0,
-    "price_per_sqft": 128.69,
-    "assessed_value": null,
-    "dom": 43,
-    "beds": 4,
-    "baths": 2.5,
-    "sqft": 2952,
-    "lot_size": "10,890 sq ft",
-    "acres": 0.25,
-    "year_built": 2003,
-    "distress_types": [
-      "price-reduced"
-    ],
-    "distress_score": 1,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/2797-Avalon-Ln_Montgomery_IL_60538_M84831-51683",
-    "photo_url": "https://ap.rdcpix.com/601ce4610ddba23837117014986fb517l-m3961778580s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-11-24T14:00:02.096255+00:00",
-    "last_seen_active_at": "2026-11-24T14:00:02.096255+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "4 bedrooms, 2.1 baths, and a backyard made for long summer evenings at 2797 Avalon Ln in Montgomery. Natural light pours into this home, so the rooms feel bright and open all day. The kitchen is the center of it all: 42-inch cabinets for real storage, plenty of counter space for cooking and prep, and an extended breakfast bar where everyone ends up. Step outside to a large fenced backyard with a patio and pergola. Set up the grill, pull up some chairs, and let the yard do the rest. There is room out here to garden, play, and entertain. With four bedrooms, you have space for guests, a home office, or a hobby room. The home needs a little TLC, giving you the chance to choose your own finishes and make it yours. The light, the kitchen, and the yard are already here. Come see it in person and picture what you would do with it. Schedule your showing today.",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "8483151683",
-    "listing_id": "3001712904",
-    "lat": 41.713997,
-    "lon": -88.397151,
-    "waterfront": false,
-    "hoa_fee": null,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Montgomery Crossings",
-    "list_date": "2026-10-09T20:14:09.000000Z",
-    "google_url": "https://www.google.com/search?q=2797+Avalon+Ln+Montgomery+IL+60538+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/2797+Avalon+Ln+Montgomery+IL+60538_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=2797+Avalon+Ln+Montgomery+IL+60538",
-    "assessor_url": "https://www.google.com/search?q=2797+Avalon+Ln+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=2797+Avalon+Ln+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
-    "price_history": [
+      },
       {
-        "t": "20261122-142251",
-        "v": 379900
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261122-142251",
+        "t": "20261124-140037",
         "v": 43
       }
     ],
-    "id": 54,
+    "id": 50,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "http 429 (blocked/rate-limited \u2014 inconclusive)",
     "consensus": "active",
