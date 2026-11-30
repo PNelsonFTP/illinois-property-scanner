@@ -1,10 +1,10 @@
 # Distressed Properties Index — Illinois
 
-**Scan Date:** November 28, 2026 at 1:42 PM CST  
+**Scan Date:** November 30, 2026 at 2:10 PM CST  
 **Scope:** Distressed listings only — core towns ~3 mi / optional towns ~6 mi (Leland, Earlville, Waterman, Sheridan). Live-verified via Realtor.com MLS. New / pools / large-land views are dashboard-only (not this markdown tree). City = MLS city; Area = scanner nearest_target (e.g. Wildwood streets → Lake Holiday).  
-**Total Properties:** 50  
-**Live-Verified:** 50/50  
-**Re-verified:** 50/50  
+**Total Properties:** 49  
+**Live-Verified:** 49/49  
+**Re-verified:** 49/49  
 **Stale:** 0
 
 ## Summary Statistics
@@ -15,12 +15,12 @@
 |------|-------|
 | Oswego | 17 |
 | Yorkville | 8 |
-| Plano | 5 |
-| Sandwich | 4 |
+| Plano | 4 |
 | Earlville | 4 |
 | Lake Holiday | 4 |
+| Sandwich | 3 |
 | Leland | 3 |
-| Wheaton | 2 |
+| Wheaton | 3 |
 | Sheridan | 1 |
 | Somonauk | 1 |
 | Hinckley | 1 |
@@ -42,9 +42,9 @@
 
 ## Quick Links
 
-- [by-area/wheaton.md](by-area/wheaton.md) — Wheaton (2 properties)
+- [by-area/wheaton.md](by-area/wheaton.md) — Wheaton (3 properties)
 - [by-area/oswego.md](by-area/oswego.md) — Oswego (17 properties)
-- [by-area/sandwich.md](by-area/sandwich.md) — Sandwich (4 properties)
+- [by-area/sandwich.md](by-area/sandwich.md) — Sandwich (3 properties)
 - [by-area/somonauk.md](by-area/somonauk.md) — Somonauk (1 properties)
 - [by-area/lake-holiday.md](by-area/lake-holiday.md) — Lake Holiday (4 properties)
 - [by-area/leland.md](by-area/leland.md) — Leland (3 properties)

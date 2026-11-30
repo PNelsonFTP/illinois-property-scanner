@@ -1,6 +1,6 @@
 # Distressed Properties — Earlville, IL
 
-**Scan Date:** November 28, 2026 at 1:42 PM CST  
+**Scan Date:** November 30, 2026 at 2:10 PM CST  
 **Scope:** Distressed listings only — core towns ~3 mi / optional towns ~6 mi (Leland, Earlville, Waterman, Sheridan). Live-verified via Realtor.com MLS. New / pools / large-land views are dashboard-only (not this markdown tree). City = MLS city; Area = scanner nearest_target (e.g. Wildwood streets → Lake Holiday).  
 **Properties:** 4
 
