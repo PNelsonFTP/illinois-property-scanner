@@ -1,30 +1,30 @@
 {
-  "scan_date": "December 02, 2026",
-  "scan_time": "4:14 PM CST",
-  "total_properties": 47,
+  "scan_date": "December 08, 2026",
+  "scan_time": "12:24 PM CST",
+  "total_properties": 52,
   "stats": {
-    "live_normalized": 1906,
-    "negative_check_inventory": 738,
-    "rejected_no_distress": 243,
-    "accepted_pre_dedup": 48,
-    "rejected_renovated_flip": 79,
-    "rejected_weak_composite": 92,
-    "rejected_small_vacant_lot": 75,
-    "rejected_out_of_zone": 1359,
+    "live_normalized": 1900,
+    "negative_check_inventory": 727,
+    "accepted_pre_dedup": 52,
+    "rejected_no_distress": 238,
+    "rejected_renovated_flip": 75,
+    "rejected_weak_composite": 91,
+    "rejected_small_vacant_lot": 76,
     "rejected_missing_address": 10,
+    "rejected_out_of_zone": 1358,
     "duplicates_merged": 0,
-    "final_count": 47,
-    "reverify_kept": 47,
-    "reverify_rejected": 1,
-    "pool_listings": 99,
-    "large_land": 40,
+    "final_count": 52,
+    "reverify_kept": 52,
+    "reverify_rejected": 0,
+    "pool_listings": 96,
+    "large_land": 39,
     "caves_listings": 7,
     "wheaton_listings": 53,
     "coming_soon": 0,
-    "apartments_rent": 175,
-    "new_listings_7d": 97
+    "apartments_rent": 183,
+    "new_listings_7d": 106
   },
-  "live_fetched": 2644,
+  "live_fetched": 2627,
   "parallel_groups": [
     [
       "Wheaton",
@@ -48,8 +48,8 @@
     ]
   ],
   "changes": {
-    "newly_active": 4,
-    "removed": 6,
-    "price_cuts": 1
+    "newly_active": 8,
+    "removed": 3,
+    "price_cuts": 4
   }
 }
