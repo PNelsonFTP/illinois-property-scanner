@@ -1,6 +1,24 @@
 {
-  "generated_at": "2026-12-10T13:00:58.004348+00:00",
+  "generated_at": "2026-12-11T13:12:12.242960+00:00",
   "newly_active": [
+    {
+      "address": "960 Dartmouth Dr Unit 2",
+      "city": "Wheaton",
+      "nearest_target": "Wheaton",
+      "list_price": 399900,
+      "distress_score": 2,
+      "property_id": "8332329657"
+    }
+  ],
+  "removed": [
+    {
+      "address": "13090 River Rd",
+      "city": "Plano",
+      "nearest_target": "Plano",
+      "list_price": null,
+      "distress_score": 5,
+      "property_id": "7804259484"
+    },
     {
       "address": "703 Erwin St",
       "city": "Oswego",
@@ -10,237 +28,32 @@
       "property_id": "9893886980"
     }
   ],
-  "removed": [
-    {
-      "address": "402 Gloria Ln",
-      "city": "Oswego",
-      "nearest_target": "Oswego",
-      "list_price": 299000,
-      "distress_score": 4,
-      "property_id": "7425593944"
-    },
-    {
-      "address": "88 Crooked Creek Dr",
-      "city": "Yorkville",
-      "nearest_target": "Yorkville",
-      "list_price": 649000,
-      "distress_score": 2,
-      "property_id": "8602894524"
-    }
-  ],
-  "price_cuts": [
-    {
-      "address": "320 E Railroad Ave",
-      "city": "Leland",
-      "nearest_target": "Leland",
-      "list_price": 125000,
-      "distress_score": 4,
-      "property_id": "8988821663"
-    },
-    {
-      "address": "363 Dee Ct",
-      "city": "Somonauk",
-      "nearest_target": "Lake Holiday",
-      "list_price": 325000,
-      "distress_score": 2,
-      "property_id": "8925226400"
-    }
-  ],
+  "price_cuts": [],
   "new_listings": {
     "newly_active": [
       {
-        "address": "4 Hickory Ct",
+        "address": "7626 Bentgrass Cir",
         "city": "Yorkville",
         "nearest_target": "Yorkville",
-        "list_price": 389900,
+        "list_price": 1250000,
         "distress_score": null,
-        "property_id": "7621682259"
+        "property_id": "9863792584"
       },
       {
-        "address": "2265 N 41st Rd",
-        "city": "Sheridan",
-        "nearest_target": "Sheridan",
-        "list_price": 400000,
-        "distress_score": null,
-        "property_id": "9862407159"
-      },
-      {
-        "address": "9566 Somonauk Rd",
-        "city": "Hinckley",
-        "nearest_target": "Hinckley",
-        "list_price": 299900,
-        "distress_score": null,
-        "property_id": "7385602849"
-      },
-      {
-        "address": "6621 State Route 71",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 1850000,
-        "distress_score": null,
-        "property_id": "9525615409"
-      },
-      {
-        "address": "418 Windsor Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 475000,
-        "distress_score": null,
-        "property_id": "8012830666"
-      },
-      {
-        "address": "1328 Chestnut Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 300000,
-        "distress_score": null,
-        "property_id": "8007750056"
-      },
-      {
-        "address": "1214 Winninger Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 366990,
-        "distress_score": null,
-        "property_id": "9509306922"
-      },
-      {
-        "address": "1212 Winninger Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 371990,
-        "distress_score": null,
-        "property_id": "9463739341"
-      },
-      {
-        "address": "1208 Winninger Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 374990,
-        "distress_score": null,
-        "property_id": "9709854965"
-      },
-      {
-        "address": "225 Fox Haven Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 389855,
-        "distress_score": null,
-        "property_id": "9363477672"
-      },
-      {
-        "address": "219 Fox Haven Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 393160,
-        "distress_score": null,
-        "property_id": "9814864086"
-      },
-      {
-        "address": "221 Fox Haven Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 397995,
-        "distress_score": null,
-        "property_id": "9993676031"
-      },
-      {
-        "address": "223 Fox Haven Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 403650,
-        "distress_score": null,
-        "property_id": "9154421994"
-      },
-      {
-        "address": "217 Fox Haven Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 404450,
-        "distress_score": null,
-        "property_id": "9688066851"
-      },
-      {
-        "address": "227 Fox Haven Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 424810,
-        "distress_score": null,
-        "property_id": "9176092013"
-      },
-      {
-        "address": "1661 Valley Forge Ct Apt D",
+        "address": "960 Dartmouth Dr Unit 2",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 215000,
+        "list_price": 399900,
         "distress_score": null,
-        "property_id": "7950666703"
-      }
-    ],
-    "removed": [
-      {
-        "address": "1351 Cannonball Trl",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 305000,
-        "distress_score": null,
-        "property_id": "8784353771"
+        "property_id": "8332329657"
       },
       {
-        "address": "703 Erwin St",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 469996,
-        "distress_score": null,
-        "property_id": "9893886980"
-      },
-      {
-        "address": "208 Cooney Way",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 401990,
-        "distress_score": null,
-        "property_id": "9047437821"
-      },
-      {
-        "address": "8 Seneca Dr",
-        "city": "Montgomery",
-        "nearest_target": "Oswego",
-        "list_price": 289000,
-        "distress_score": null,
-        "property_id": "8521069184"
-      },
-      {
-        "address": "14 W Charles St",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 269000,
-        "distress_score": null,
-        "property_id": "8370217353"
-      },
-      {
-        "address": "835 Farnham Ln Apt D",
+        "address": "1712 Lakecliffe Dr Apt D",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 249900,
+        "list_price": 239000,
         "distress_score": null,
-        "property_id": "8472513067"
-      },
-      {
-        "address": "220 N Depot St",
-        "city": "Somonauk",
-        "nearest_target": "Somonauk",
-        "list_price": 200000,
-        "distress_score": null,
-        "property_id": "7361151836"
-      },
-      {
-        "address": "271 S Oak St",
-        "city": "Hinckley",
-        "nearest_target": "Hinckley",
-        "list_price": 367500,
-        "distress_score": null,
-        "property_id": "7752552881"
+        "property_id": "8416983665"
       },
       {
         "address": "2762 Cranston Cir",
@@ -251,30 +64,70 @@
         "property_id": "7521760528"
       },
       {
-        "address": "36 River Bend Rd",
-        "city": "Montgomery",
-        "nearest_target": "Oswego",
-        "list_price": 560000,
+        "address": "2172 Bluebird Ln",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 330000,
         "distress_score": null,
-        "property_id": "7189886858"
+        "property_id": "9772165946"
       },
       {
-        "address": "416 Crescent St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 275000,
+        "address": "1415 Oak Bend Rd",
+        "city": "Sandwich",
+        "nearest_target": "Sandwich",
+        "list_price": 447990,
         "distress_score": null,
-        "property_id": "9298020261"
+        "property_id": "9214577690"
+      },
+      {
+        "address": "998 Emerald Dr",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 474990,
+        "distress_score": null,
+        "property_id": "9158341312"
+      },
+      {
+        "address": "1034 Emerald Dr",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 474990,
+        "distress_score": null,
+        "property_id": "9213781990"
+      },
+      {
+        "address": "1010 Emerald Dr",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 469990,
+        "distress_score": null,
+        "property_id": "9678367555"
+      },
+      {
+        "address": "973 Emerald Dr",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 440240,
+        "distress_score": null,
+        "property_id": "9963198334"
+      },
+      {
+        "address": "1022 Emerald Dr",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 479990,
+        "distress_score": null,
+        "property_id": "9626192085"
       }
     ],
-    "price_cuts": [
+    "removed": [
       {
-        "address": "302 Danforth Dr",
+        "address": "204 Cooney Way",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 519910,
+        "list_price": 398991,
         "distress_score": null,
-        "property_id": "9688898220"
+        "property_id": "9702359443"
       },
       {
         "address": "130 Longbeach Rd",
@@ -283,7 +136,56 @@
         "list_price": 299000,
         "distress_score": null,
         "property_id": "7306177417"
+      },
+      {
+        "address": "331 E Indiana St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 774900,
+        "distress_score": null,
+        "property_id": "8477145416"
+      },
+      {
+        "address": "829 E Evergreen St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 629813,
+        "distress_score": null,
+        "property_id": "8788890770"
+      },
+      {
+        "address": "502 Saratoga Ct",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 485000,
+        "distress_score": null,
+        "property_id": "7954472200"
+      },
+      {
+        "address": "1659 Dover Ct Apt A",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 280000,
+        "distress_score": null,
+        "property_id": "7498124841"
+      },
+      {
+        "address": "116 W Union St",
+        "city": "Earlville",
+        "nearest_target": "Earlville",
+        "list_price": 151850,
+        "distress_score": null,
+        "property_id": "8560683980"
+      },
+      {
+        "address": "237 Holiday Dr",
+        "city": "Lake Holiday",
+        "nearest_target": "Lake Holiday",
+        "list_price": 399900,
+        "distress_score": null,
+        "property_id": "7236640206"
       }
-    ]
+    ],
+    "price_cuts": []
   }
 }

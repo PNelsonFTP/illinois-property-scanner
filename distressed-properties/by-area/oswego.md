@@ -1,8 +1,8 @@
 # Distressed Properties — Oswego, IL
 
-**Scan Date:** December 10, 2026 at 6:50 AM CST  
+**Scan Date:** December 11, 2026 at 7:02 AM CST  
 **Scope:** Distressed listings only — core towns ~3 mi / optional towns ~6 mi (Leland, Earlville, Waterman, Sheridan). Live-verified via Realtor.com MLS. New / pools / large-land views are dashboard-only (not this markdown tree). City = MLS city; Area = scanner nearest_target (e.g. Wildwood streets → Lake Holiday).  
-**Properties:** 17
+**Properties:** 16
 
 *Links prefer Zillow/Google — Realtor.com deep-links often block after scanning.*
 
@@ -21,7 +21,6 @@
 | 11 | 1300 Pineridge Dr Unit 1 | Oswego | Oswego | $419,990 | Townhome | high-dom, price-reduced | 110 | 2 | Active | [Zillow](https://www.zillow.com/homes/1300+Pineridge+Dr+Unit+1+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=1300+Pineridge+Dr+Unit+1+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/1300-Pineridge-Dr-Unit-1_Oswego_IL_60543_M97511-53272) |
 | 12 | 743 Juniper St | Oswego | Oswego | $599,800 | SFH | high-dom, price-reduced | 103 | 2 | Active | [Zillow](https://www.zillow.com/homes/743+Juniper+St+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=743+Juniper+St+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/743-Juniper-St_Oswego_IL_60543_M78847-51044) |
 | 13 | 2812 Rebecca Ct | Montgomery | Oswego | $269,900 | Townhome | high-dom, price-reduced | 101 | 2 | Active | [Zillow](https://www.zillow.com/homes/2812+Rebecca+Ct+Montgomery+IL+60538_rb/) | [Google](https://www.google.com/search?q=2812+Rebecca+Ct+Montgomery+IL+60538+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/2812-Rebecca-Ct_Montgomery_IL_60538_M71918-51223) |
-| 14 | 703 Erwin St | Oswego | Oswego | $469,996 | SFH | high-dom, price-reduced | 90 | 2 | Active | [Zillow](https://www.zillow.com/homes/703+Erwin+St+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=703+Erwin+St+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/703-Erwin-St_Oswego_IL_60543_M98938-86980) |
-| 15 | 75 Rance Rd | Oswego | Oswego | $360,000 | SFH | as-is | 12 | 2 | Active | [Zillow](https://www.zillow.com/homes/75+Rance+Rd+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/75-Rance-Rd_Oswego_IL_60543_M76381-16540) |
-| 16 | 61 Amesbury Rd | Montgomery | Oswego | $275,000 | SFH | as-is | 6 | 2 | Active | [Zillow](https://www.zillow.com/homes/61+Amesbury+Rd+Montgomery+IL+60538_rb/) | [Google](https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/61-Amesbury-Rd_Montgomery_IL_60538_M86362-10277) |
-| 17 | 408 Sudbury Cir | Oswego | Oswego | $449,000 | SFH | price-reduced | 43 | 1 | Active | [Zillow](https://www.zillow.com/homes/408+Sudbury+Cir+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=408+Sudbury+Cir+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/408-Sudbury-Cir_Oswego_IL_60543_M74593-50224) |
+| 14 | 75 Rance Rd | Oswego | Oswego | $360,000 | SFH | as-is | 12 | 2 | Active | [Zillow](https://www.zillow.com/homes/75+Rance+Rd+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/75-Rance-Rd_Oswego_IL_60543_M76381-16540) |
+| 15 | 61 Amesbury Rd | Montgomery | Oswego | $275,000 | SFH | as-is | 6 | 2 | Active | [Zillow](https://www.zillow.com/homes/61+Amesbury+Rd+Montgomery+IL+60538_rb/) | [Google](https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/61-Amesbury-Rd_Montgomery_IL_60538_M86362-10277) |
+| 16 | 408 Sudbury Cir | Oswego | Oswego | $449,000 | SFH | price-reduced | 43 | 1 | Active | [Zillow](https://www.zillow.com/homes/408+Sudbury+Cir+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=408+Sudbury+Cir+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/408-Sudbury-Cir_Oswego_IL_60543_M74593-50224) |

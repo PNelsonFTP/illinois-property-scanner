@@ -1,6 +1,6 @@
 # Distressed Properties — Land / Vacant Lots
 
-**Scan Date:** December 10, 2026 at 6:50 AM CST  
+**Scan Date:** December 11, 2026 at 7:02 AM CST  
 **Scope:** Distressed listings only — core towns ~3 mi / optional towns ~6 mi (Leland, Earlville, Waterman, Sheridan). Live-verified via Realtor.com MLS. New / pools / large-land views are dashboard-only (not this markdown tree). City = MLS city; Area = scanner nearest_target (e.g. Wildwood streets → Lake Holiday).  
 **Properties:** 0
 
