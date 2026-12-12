@@ -15,3 +15,6 @@ data/.staging/
 data/.refresh.lock
 data/preview/
 .pytest_cache/
+data/.regional-cache/
+data/.morning.lock
+*.aesgcm

@@ -10,6 +10,7 @@ from typing import Any
 
 from scanner.config import PROJECT_ROOT
 from scanner.dedup import normalize_addr
+from scanner.listing_age import changed_listing, relist_evidence
 
 log = logging.getLogger(__name__)
 
@@ -25,11 +26,11 @@ def _snapshot_stamp(path: Path) -> str:
 
 
 def _record_keys(record: dict[str, Any]) -> list[str]:
-    """Prefer property_id; also index by normalized address for join fallback."""
+    """Only rows without a property ID may use the fallback address index."""
     keys: list[str] = []
     pid = record.get("property_id")
     if pid:
-        keys.append(f"pid:{pid}")
+        return [f"pid:{pid}"]
     addr_key = normalize_addr(
         record.get("address", ""),
         record.get("city", ""),
@@ -58,7 +59,7 @@ def load_history_timelines(
     history_dir: Path | None = None,
     *,
     max_points: int = HISTORY_POINT_LIMIT,
-) -> dict[str, dict[str, list]]:
+) -> dict[str, dict[str, Any]]:
     """
     Load ``data/history/compiled-*.json`` (if dir exists) and build timelines
     keyed by property_id or address.
@@ -70,7 +71,7 @@ def load_history_timelines(
         return {}
 
     paths = sorted(root.glob("compiled-*.json"))
-    timelines: dict[str, dict[str, list]] = {}
+    timelines: dict[str, dict[str, Any]] = {}
 
     for path in paths:
         stamp = _snapshot_stamp(path)
@@ -81,19 +82,25 @@ def load_history_timelines(
             if not keys:
                 continue
             price = rec.get("list_price")
-            dom = rec.get("dom")
+            # Legacy snapshots mixed current and cumulative DOM. Never graph them together.
+            dom = rec.get("dom") if rec.get("dom_basis") == "mls_current" else None
             for key in keys:
                 series = timelines.setdefault(
                     key, {"price_history": [], "dom_history": []}
                 )
+                prior = series.get("last", {})
+                if changed_listing(prior, rec):
+                    series.update(price_history=[], dom_history=[], prior=prior)
+                series["last"] = {k: rec.get(k) for k in ("property_id", "listing_id", "verified_at")}
                 if price is not None:
                     series["price_history"].append({"t": stamp, "v": price})
                 if dom is not None:
                     series["dom_history"].append({"t": stamp, "v": dom})
 
-    out: dict[str, dict[str, list]] = {}
+    out: dict[str, dict[str, Any]] = {}
     for key, series in timelines.items():
         out[key] = {
+            "last": series["last"], "prior": series.get("prior", {}),
             "price_history": series["price_history"][-max_points:],
             "dom_history": series["dom_history"][-max_points:],
         }
@@ -109,8 +116,8 @@ def load_history_timelines(
 
 def _series_for_record(
     record: dict[str, Any],
-    timelines: dict[str, dict[str, list]],
-) -> dict[str, list] | None:
+    timelines: dict[str, dict[str, Any]],
+) -> dict[str, Any] | None:
     for key in _record_keys(record):
         if key in timelines:
             return timelines[key]
@@ -122,7 +129,7 @@ def attach_history(
     *,
     max_points: int = HISTORY_POINT_LIMIT,
     history_dir: Path | None = None,
-    timelines: dict[str, dict[str, list]] | None = None,
+    timelines: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Add ``price_history`` and ``dom_history`` (last 8 points) to each record."""
     tl = (
@@ -133,6 +140,12 @@ def attach_history(
     for rec in records:
         series = _series_for_record(rec, tl) if tl else None
         if series:
+            last = series.get("last", {})
+            changed = changed_listing(last, rec)
+            rec.update(relist_evidence(last if changed else series.get("prior", {}), rec))
+            if changed:
+                rec["price_history"], rec["dom_history"] = [], []
+                continue
             rec["price_history"] = series["price_history"][-max_points:]
             rec["dom_history"] = series["dom_history"][-max_points:]
         else:

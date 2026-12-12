@@ -10,6 +10,7 @@ from typing import Any
 
 from scanner.config import PROJECT_ROOT
 from scanner.dedup import normalize_addr
+from scanner.listing_age import changed_listing
 
 log = logging.getLogger(__name__)
 
@@ -88,7 +89,7 @@ def detect_changes(
             still_active.append(_summary(p))
             old_price = prev_map[key].get("list_price")
             new_price = p.get("list_price")
-            if old_price and new_price and new_price < old_price:
+            if old_price and new_price and new_price < old_price and not changed_listing(prev_map[key], p):
                 price_cuts.append({
                     **_summary(p),
                     "old_price": old_price,

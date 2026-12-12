@@ -9,7 +9,7 @@
 
 The standard command is `.venv/bin/python scripts/morning.py --publish`. Both remotes must be configured with the repository HTTPS URLs ending in `.git`. The job checks for a clean, synchronized main branch, runs tests and a full scan, validates, then commits only the eight datasets, latest change digest, scan metadata, generated Markdown and dashboard HTML. It pushes the mirror first, then Pages, checks both branch tips and verifies the served HTML against the SHA-256 of the committed blob.
 
-Private data stays in ignored paths. Do not stage raw snapshots, audit logs, sheriff watch files, CSV imports, previews, local history or credentials. The mirror receives the same Git commits as the public site. Use separate protected backup storage for local-only evidence.
+Private data stays in ignored paths. Do not stage raw snapshots, audit logs, sheriff watch files, CSV imports, previews, local history or credentials. The mirror receives the same Git commits as the public site. The release workflow verifies [encrypted evidence backups](EVIDENCE.md) before committing output.
 
 ## Partial push or stale site
 

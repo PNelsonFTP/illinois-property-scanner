@@ -157,6 +157,35 @@ caves_bunkers:
     - "Ann Arbor, MI"
     - "Lansing, MI"
   # These are area searches. City names do not imply a complete radius search.
+  # Additional county searches target rural karst regions. See docs/REGIONAL.md.
+  counties:
+    - "Jo Daviess County, IL"
+    - "Monroe County, IL"
+    - "Hardin County, IL"
+    - "Crawford County, IN"
+    - "Harrison County, IN"
+    - "Lawrence County, IN"
+    - "Orange County, IN"
+    - "Owen County, IN"
+    - "Washington County, IN"
+    - "Barren County, KY"
+    - "Edmonson County, KY"
+    - "Hart County, KY"
+    - "Perry County, MO"
+    - "Pulaski County, MO"
+    - "Shannon County, MO"
+    - "Stone County, MO"
+    - "Carroll County, AR"
+    - "Newton County, AR"
+    - "Stone County, AR"
+    - "Van Buren County, TN"
+    - "Warren County, TN"
+    - "White County, TN"
+    - "Alpena County, MI"
+    - "Presque Isle County, MI"
+  county_query_budget: 96  # Maximum 24 × (all types + land + sold + pending)
+  coverage_audit: true
+  county_land_pass_paginated_only: true
   include_land_pass: true
 
 verification:

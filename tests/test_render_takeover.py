@@ -106,8 +106,12 @@ def test_rendered_filters_and_all_modes(monkeypatch, tmp_path):
         "state": "IL", "zip": "60189", "property_type": "SFH", "property_id": "1",
         "list_price": 230000, "dom": 0, "distress_types": ["reo"], "distress_score": 5,
         "acres": 100, "drive_hours_from_60189": 3, "listing_url": "javascript:bad()",
+        "elapsed_listing_days": 5, "cumulative_dom": 150,
+        "parcel_check": "matched", "parcel_pins": ["001-234"], "parcel_acres": 100.4,
+        "parcel_source_url": "javascript:bad()",
     }
-    other = dict(item, address="Two", property_id="2", dom=120, distress_types=["fixer"])
+    other = dict(item, address="Two", property_id="2", dom=120, elapsed_listing_days=3,
+                 cumulative_dom=260, parcel_pins=["998-010"], distress_types=["fixer"])
     rows = [item, other]
     for name in ["COMPILED", "NEW_LISTINGS", "LARGE_LAND", "POOL_LISTINGS", "CAVES_LISTINGS",
                  "WHEATON_LISTINGS", "COMING_SOON", "APARTMENTS_RENT", "CHANGES_LATEST"]:
@@ -139,6 +143,9 @@ def test_rendered_filters_and_all_modes(monkeypatch, tmp_path):
         assert.ok(!$('grd').innerHTML.includes('javascript:'));
       }
     }
+    assert.ok(marketTime(currentData()[0]).includes('0 MLS DOM'));
+    assert.ok(marketTime(currentData()[0]).includes('5d since listed'));
+    assert.ok(marketTime(currentData()[0]).includes('150 cumulative DOM'));
     assert.match($('grd').innerHTML,/1,800–.*2,400\\/mo/);
     $('fP').value='1799';go();assert.equal(_lastFiltered.length,0);
     $('fP').value='1800';go();assert.equal(_lastFiltered.length,1);
@@ -150,6 +157,12 @@ def test_rendered_filters_and_all_modes(monkeypatch, tmp_path):
     assert.ok($('sA').innerHTML.includes('<td>0</td>'));
     assert.ok(!$('sD').innerHTML.includes('fixer'));
     $('fD').value='as-is';go();assert.equal(_lastFiltered[0].address,'Two');
+    clearFilters();setMode('land');setDensity('cards');
+    assert.ok($('grd').innerHTML.includes('PINs matched'));
+    $('fQ').value='998-010';go();assert.equal(_lastFiltered.length,1);
+    assert.equal(_lastFiltered[0].property_id,'2');
+    clearFilters();$('fO').value='elapsed';go();assert.equal(_lastFiltered[0].property_id,'1');
+    $('fO').value='cumulative';go();assert.equal(_lastFiltered[0].property_id,'2');
     clearFilters();setMode('new');$('fBuild').value='exclude';go();
     assert.equal(_lastFiltered.length,1);
     assert.ok($('grd').innerHTML.includes('Status change'));

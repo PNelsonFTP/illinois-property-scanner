@@ -10,6 +10,7 @@ from typing import Any
 
 from scanner.assessor import attach_assessor_links
 from scanner.audit import write_rejection_audit
+from scanner.listing_age import listing_metrics
 from scanner.config import COMPILED_PATH, LEGACY_RAW_GLOB, PROJECT_ROOT, load_config
 from scanner.dedup import deduplicate, normalize_addr
 from scanner.distress import (
@@ -244,6 +245,7 @@ def compile_records(
             "price_per_sqft": rec.get("price_per_sqft"),
             "assessed_value": rec.get("assessed_value"),
             "dom": rec.get("dom"),
+            **listing_metrics(rec),
             "beds": rec.get("beds"),
             "baths": rec.get("baths"),
             "sqft": rec.get("sqft"),

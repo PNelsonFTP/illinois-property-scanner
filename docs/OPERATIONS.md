@@ -9,10 +9,11 @@ Use the project root and `.venv/bin/python`. A full run with publication is one 
 ```
 
 1. The publisher requires a clean `main` matching both configured remote branches. It checks the remote URLs and runs the offline tests first.
-2. The separate [Kendall sheriff-sale index](https://kendallcountysheriff-il.roup.com/Auctions?page=1) is checked for future sales. It reconciles the advertised total against distinct auction IDs across numbered pages. The local report records errors, skipped sources and coverage. A sheriff-watch failure is reported separately after the MLS process.
+2. The [private county watch](COUNTY_WATCH.md) runs alongside listing discovery. It checks three sheriff schedules and three treasurer calendars. An enabled source failure is reported separately from the MLS result.
 3. The full profile collects all eight modes, all enabled targets, city and ZIP searches, five residential county sweeps, dedicated land and regional searches, sold and pending checks, and manual CSV matches. Review [verification](VERIFICATION.md).
 4. A temporary directory on the same volume holds all writes until validation passes. A worker has 45 minutes. A failure leaves previously published files in place. Logs and fetch reports are local under `data/audit/`.
-5. Both Git remotes and the actual HTML served by Pages are verified. See [Publishing](PUBLISHING.md).
+5. The collector creates a private review at `data/audit/morning-review-latest.md` and verifies an [encrypted backup](EVIDENCE.md) before publishing.
+6. Both Git remotes and the actual HTML served by Pages are verified. See [Publishing](PUBLISHING.md).
 
 The 6 AM America/Chicago schedule runs through Codex on the configured Mac. Keep the device available with Codex running, working Git credentials, network access and the checkout intact. A fresh clone needs its own schedule if it replaces that device. Avoid overlapping schedules.
 
@@ -25,7 +26,7 @@ The 6 AM America/Chicago schedule runs through Codex on the configured Mac. Keep
 | Compare deployed HTML with current Git commit | `scripts/morning.py --verify-pages` |
 | Check local history against Git | `scripts/reconcile_history.py` |
 | Recover initial Git baseline and private historical replays | `scripts/reconcile_history.py --restore-baseline` |
-| Refresh local sheriff leads only | `scripts/sheriff_watch.py` |
+| Refresh private county leads and tax calendars | `scripts/sheriff_watch.py` |
 | Staged full MLS run without Git or sheriff checks | `scan.py refresh full` |
 | Staged scan without residential county sweeps | `scan.py refresh daily` |
 | Status recheck plus new listings only | `scan.py refresh quick` |
@@ -34,6 +35,12 @@ The 6 AM America/Chicago schedule runs through Codex on the configured Mac. Keep
 | Analyze legacy data separately | `v2_compile.py` |
 
 The recovery command expects the original full Git history. Replays are private historical candidates. They do not claim current availability, update the dashboard or change the pricing timeline.
+
+## Regional recovery
+
+Retry the normal command after an interrupted discovery. A failed regional sweep retains only filtered candidates and overlap IDs for successful, nonempty, uncapped positive calls. The cache is tied to the previous release, source code, configuration and Chicago date. Entries expire after 15 minutes, including time spent on the retry. Checkpoints cannot replace sold, pending or active rechecks. A successful promotion clears them. A separate process lock covers the complete morning command through publication.
+
+The audit records discovery latency, status codes, resumed requests and the regional coverage increment. Individual Realtor HTTP calls have an eight-second connection timeout and 30-second read timeout. These apply to the provider transport. Multiple requests and retries can take longer.
 
 ## Diagnostic workflows
 

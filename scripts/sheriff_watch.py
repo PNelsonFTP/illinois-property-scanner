@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -22,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 from scanner.config import load_config
 from scanner.geo import classify_town, enabled_towns
+from scripts import county_watch as county
 
 CENTRAL = ZoneInfo("America/Chicago")
 KENDALL = "https://kendallcountysheriff-il.roup.com/Auctions"
@@ -162,6 +164,39 @@ def collect(client, config, now):
     }
 
 
+def collect_all(client, config, now):
+    """Run read-only, independent sources concurrently. Keep original Kendall fields."""
+    now = now.astimezone(CENTRAL)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        kendall = pool.submit(collect, client, config, now)
+        schedules = {
+            "Kane": pool.submit(county.checked, county.KANE, county.kane, client, config, now),
+            "DeKalb": pool.submit(county.checked, county.DEKALB.format(now), county.dekalb, client, config, now),
+        }
+        calendars = {
+            name: pool.submit(county.checked, url, county.tax_calendar, client, name, now)
+            for name, (url, _) in county.TAX.items()
+        }
+        report = kendall.result()
+        records = []
+        for name, job in schedules.items():
+            rows, report["coverage"][name] = job.result()
+            records.extend(rows)
+        report["county_records"] = sorted(records, key=lambda r: (r["sale_at"], r["town"], r["address"]))
+        report["county_count"] = len(records)
+        report["tax_calendars"] = {name: job.result()[1] for name, job in calendars.items()}
+    report["coverage"]["LaSalle"] = {
+        "source_url": "https://www.lasallecountyil.gov/526/Civil-Process---Paper-Service",
+        "complete": False, "pages": 0,
+        "errors": ["Skipped. The linked Public Notice Illinois site excludes automated collection."],
+    }
+    report["enabled_sources_complete"] = (
+        all(report["coverage"][name]["complete"] for name in ("Kendall", *schedules))
+        and all(info["complete"] for info in report["tax_calendars"].values())
+    )
+    return report
+
+
 def save(report, directory):
     directory.mkdir(parents=True, exist_ok=True)
     data = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
@@ -180,14 +215,20 @@ def save(report, directory):
 
 def main():
     with httpx.Client(timeout=8, follow_redirects=False) as client:
-        report = collect(client, load_config(), datetime.now(CENTRAL))
+        report = collect_all(client, load_config(), datetime.now(CENTRAL))
     latest = save(report, ROOT / "data" / "audit")
-    kendall = report["coverage"]["Kendall"]
-    print(f"Kendall: {kendall['matched']} matches, {kendall['distinct']} of "
-          f"{kendall['advertised']} auctions reviewed. DuPage skipped. {latest}")
-    for error in kendall["errors"]:
-        print(error, file=sys.stderr)
-    return 0 if kendall["complete"] else 1
+    for name, info in report["coverage"].items():
+        if info["complete"]:
+            print(f"{name} sheriff: {info['matched']} matches, {info['distinct']} reviewed")
+        else:
+            print(f"{name} sheriff: {' '.join(info['errors'])}", file=sys.stderr)
+    for name, info in report["tax_calendars"].items():
+        if info["complete"]:
+            print(f"{name} tax calendar: {info['date']} ({info['state']})")
+        else:
+            print(f"{name} tax calendar: {' '.join(info['errors'])}", file=sys.stderr)
+    print(f"Private county report: {latest}")
+    return 0 if report["enabled_sources_complete"] else 1
 
 
 if __name__ == "__main__":

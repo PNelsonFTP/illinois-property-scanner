@@ -2,6 +2,9 @@
 
 ## 2026-12-12
 
+- Expanded sheriff and tax checks, regional coverage and county PIN matching. Added a private daily review, verified encrypted backups and short-lived regional recovery.
+- Split MLS current and cumulative days from listing age. Prevented false price cuts across listing IDs and matched simultaneous farm and residential listings by their exact IDs.
+
 - Added a staged eight-mode morning workflow, private Kendall auction watch, Git history reconciliation and verification of deployed HTML.
 - Restored pending and typed searches, removed the recheck location limit, improved date and price handling, and expanded the land footprint.
 - Added per-mode changes, source health, review flags, compressed private archives and offline regression tests.

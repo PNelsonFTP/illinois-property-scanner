@@ -81,16 +81,15 @@ def _safe_int(v: Any) -> int | None:
     return int(f) if f is not None else None
 
 
-def extract_dom_from_details(details: list[dict] | None) -> int | None:
-    if not details:
-        return None
-    for block in details:
-        for line in block.get("text", []):
-            lower = line.lower()
-            if "days on market" in lower or "cumulative days on market" in lower:
-                m = re.search(r":\s*(\d+)", line)
-                if m:
-                    return int(m.group(1))
+def extract_dom_from_details(details: list[dict] | None, *, cumulative: bool = False) -> int | None:
+    """MLS blocks often put cumulative DOM before the current listing's DOM."""
+    wanted = "cumulative days on market" if cumulative else "days on market"
+    for block in details or []:
+        for line in block.get("text") or []:
+            label, _, value = line.partition(":")
+            value = value.strip().replace(",", "")
+            if " ".join(label.lower().split()) == wanted and value.isdecimal():
+                return int(value)
     return None
 
 

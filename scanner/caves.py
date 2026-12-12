@@ -1,6 +1,6 @@
 """Caves / underground bunkers / underground structures near ZIP 60189.
 
-Regional hub discovery via HomeHarvest (no MLS keyword API), then text
+Regional city and county discovery via HomeHarvest (no MLS keyword API), then text
 evidence filtering. Shown all-or-nothing on the dashboard (no town toggles).
 Drive hours are approximate: haversine miles ÷ highway_mph.
 """
@@ -19,10 +19,12 @@ from typing import Any
 
 from scanner.config import PROJECT_ROOT
 from scanner.dedup import deduplicate
-from scanner.fetch import _merge_unique, fetch_town_listings
+from scanner.fetch import _merge_unique, _record_key, fetch_town_listings
 from scanner.geo import extract_coords_with_source, haversine_miles
 from scanner.links import attach_alt_links
+from scanner.listing_age import listing_metrics
 from scanner.normalize import normalize_realtor_record
+from scanner.resume import regional_query
 from scanner.status import is_verified_active
 
 log = logging.getLogger(__name__)
@@ -44,7 +46,9 @@ _STRONG_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bcave\s+dwelling\b", re.I), "Cave"),
     (re.compile(r"\bnatural\s+caves?\b", re.I), "Cave"),
     (re.compile(r"\blimestone\s+caves?\b", re.I), "Cave"),
-    (re.compile(r"\bcaves?\s+on\s+(the\s+)?(property|lot|land)\b", re.I), "Cave"),
+    (re.compile(r"\bcaves?\s+(?:(?:located|situated)\s+)?on\s+(?:(?:this|the)\s+)?"
+                r"(?:property|lot|land|tract|acreage|premises)\b", re.I), "Cave"),
+    (re.compile(r"\b(?:your\s+own|its\s+own|on[- ]site)\s+(?:private\s+)?caves?\b", re.I), "Cave"),
     (re.compile(r"\bunderground\s+bunker\b", re.I), "Bunker"),
     (re.compile(r"\bbomb\s+shelter\b", re.I), "Bunker"),
     (re.compile(r"\bfallout\s+shelter\b", re.I), "Bunker"),
@@ -60,8 +64,18 @@ _STRONG_PATTERNS: list[tuple[re.Pattern[str], str]] = [
 
 # Place-name noise that contains "cave" / "bunker" but is not a feature.
 _CAVE_PLACE_NOISE = re.compile(
-    r"\b(cave\s+creek|cave\s+city|cave\s+spring|mammoth\s+cave|"
-    r"cave\s+run|lost\s+river\s+cave)\b",
+    r"\b(cave\s+creek|cave\s+city|cave\s+springs?|mammoth\s+cave|"
+    r"cave\s+run|lost\s+river\s+cave|cave[- ]in[- ]rock|cave\s+(?:rd|road|lane))\b",
+    re.I,
+)
+
+# In rural karst counties many listings advertise nearby attractions. Limit
+# exclusions to the matched phrase so a separate on-site feature still counts.
+_OFFSITE_CAVE = re.compile(
+    r"\b(?:near(?:by)?|close to|minutes? from|miles? from|adjacent to|across from|"
+    r"short drive to|walking distance to|visit|tour)\s+(?:(?:a|an|the|several|local)\s+){0,2}"
+    r"(?:natural|limestone)\s+caves?\b|"
+    r"\b(?:natural|limestone)\s+caves?\s+(?:(?:are|is)\s+)?(?:nearby|off[- ]site|next door)\b",
     re.I,
 )
 
@@ -210,6 +224,7 @@ def detect_cave_bunker_evidence(
     cleaned = _MAN_CAVE.sub(" ", blob)
     cleaned = _CAVEAT.sub(" ", cleaned)
     cleaned = _CAVE_PLACE_NOISE.sub(" ", cleaned)
+    cleaned = _OFFSITE_CAVE.sub(" ", cleaned)
 
     evidence: list[str] = []
     feature: str | None = None
@@ -309,55 +324,151 @@ def _compact_negative(row: dict[str, Any], kind: str) -> dict[str, Any]:
     return compact
 
 
+def _regional_plan(cfg: dict, check_negatives: bool) -> list[tuple[str, str]]:
+    """Reserve every county's maximum logical calls before contacting the source."""
+    areas = {}
+    for key, kind in (("hubs", "hub"), ("counties", "county")):
+        for value in cfg.get(key, []):
+            location = re.sub(r"\s*,\s*", ", ", " ".join(value.split()))
+            if not location:
+                raise ValueError("Empty regional search location")
+            if kind == "county":
+                state = location.rpartition(", ")[2].upper()
+                if (not re.fullmatch(r".+ County, [A-Z]{2}", location, re.I)
+                        or state not in {str(s).upper() for s in cfg["states"]}):
+                    raise ValueError(f"Invalid or out-of-scope county: {value}")
+            areas.setdefault(location.casefold(), (kind, location))
+    counties = sum(kind == "county" for kind, _ in areas.values())
+    max_per_county = 1 + int(cfg.get("include_land_pass", True)) + 2 * int(check_negatives)
+    if counties * max_per_county > int(cfg.get("county_query_budget", 96)):
+        raise ValueError("Regional county query budget exceeded. Review the configured counties.")
+    return list(areas.values())
+
+
+def _regional_batch(kind: str, location: str, *, radius: float | None,
+                    land: bool, exclude_pending: bool) -> dict:
+    """Keep compact identifiers for overlap accounting and only the qualifying rows."""
+    suffix = "-land" if land else ""
+    name = f"caves-{kind}-{location}{suffix}"
+
+    def collect() -> dict:
+        candidates, identities = [], set()
+        observed_states, observed_counties = set(), set()
+        # Count the county's source rows before the library's client-side pending
+        # filter. A 200+ row search merits a second, differently paged land query.
+        county = kind == "county"
+        rows = fetch_town_listings(
+            f"_caves_{kind}", location, radius=radius,
+            exclude_pending=exclude_pending and not county,
+            listing_type="for_sale", property_type=["land", "farm"] if land else None,
+            pass_name=name,
+        )
+        for row in rows:
+            if county:
+                loc = row.get("location") or {}
+                state = (loc.get("address") or {}).get("state_code")
+                label = loc.get("county") or {}
+                label = label.get("name") if isinstance(label, dict) else label
+                if state:
+                    observed_states.add(state.upper())
+                if label:
+                    observed_counties.add(label.casefold().removesuffix(" county"))
+                flags = row.get("flags") or {}
+                if exclude_pending and (flags.get("is_pending") or flags.get("is_contingent")):
+                    continue
+            key = _record_key(row)
+            if key:
+                identities.add(key)
+            if detect_cave_bunker_evidence(row)[0]:
+                row["_caves_source"] = f"realtor-{kind}{suffix}"
+                candidates.append(row)
+        if county and not land and rows:
+            expected, _, state = location.casefold().rpartition(", ")
+            if ((observed_states and state.upper() not in observed_states)
+                    or (observed_counties and expected.removesuffix(" county") not in observed_counties)):
+                raise RuntimeError(f"County search resolved to a different area: {location}")
+        return {"rows": len(rows), "ids": sorted(identities), "candidates": candidates}
+
+    return regional_query(name, collect)
+
+
 def fetch_caves_listings(config: dict) -> list[dict[str, Any]]:
-    """Fetch independent hubs in parallel and merge results in configured order."""
+    """Search named cities and rural counties. Attribute overlap in configured order."""
     caves_cfg = _caves_cfg(config)
     scan_cfg = config.get("scan") or {}
     verify_cfg = config.get("verification") or {}
     exclude_pending = scan_cfg.get("exclude_pending", True)
-    radius = float(caves_cfg["hub_radius_miles"])
+    check_negatives = scan_cfg.get("include_sold_pending_checks", True)
     workers = min(3, max(1, int(scan_cfg.get("workers", 3))))
-    hubs = list(dict.fromkeys(caves_cfg["hubs"]))
+    areas = _regional_plan(caves_cfg, check_negatives)
 
-    def fetch_hub(hub: str) -> tuple[list[dict], list[dict]]:
-        candidates: list[dict] = []
-        negatives: list[dict] = []
-        passes = [("", None)]
-        if caves_cfg.get("include_land_pass", True):
-            passes.append(("-land", ["land", "farm"]))
-        for suffix, types in passes:
-            # Release the full response before starting the next query.
-            for row in fetch_town_listings(
-                "_caves_hub", hub, radius=radius, exclude_pending=exclude_pending,
-                listing_type="for_sale", property_type=types,
-                pass_name=f"caves-hub-{hub}{suffix}",
-            ):
-                if detect_cave_bunker_evidence(row)[0]:
-                    row["_caves_source"] = f"realtor-hub{suffix}"
-                    candidates.append(row)
+    def fetch_area(area: tuple[str, str]) -> tuple[dict, list, list, set]:
+        kind, location = area
+        radius = float(caves_cfg["hub_radius_miles"]) if kind == "hub" else None
+        batch = _regional_batch(kind, location, radius=radius, land=False, exclude_pending=exclude_pending)
+        candidates = list(batch["candidates"])
+        negatives = []
+        ids = set(batch["ids"])
+        metrics = {"kind": kind, "location": location, "all_type_rows": batch["rows"],
+                   "land_rows": None, "extra_land_ids": 0, "queries": 1}
+        single_page = (kind == "county" and caves_cfg.get("county_land_pass_paginated_only")
+                       and batch["rows"] < 200)
+        if caves_cfg.get("include_land_pass", True) and not single_page:
+            land = _regional_batch(kind, location, radius=radius, land=True, exclude_pending=exclude_pending)
+            candidates.extend(land["candidates"])
+            metrics.update(land_rows=land["rows"], extra_land_ids=len(set(land["ids"]) - ids), queries=2)
+            ids.update(land["ids"])
         time.sleep(0.2)
-        # The same city query defines both inventory and negative coverage.
-        # No property can publish from a hub with no matching evidence.
-        if candidates and scan_cfg.get("include_sold_pending_checks", True):
-            for kind, days in (("sold", 90), ("pending", 30)):
+        # The positive query may have been resumed. Always obtain fresh negative
+        # evidence for a matching partition, followed by the independent MLS recheck.
+        if candidates and check_negatives:
+            for status, days in (("sold", 90), ("pending", 30)):
                 for row in fetch_town_listings(
-                    "_caves_neg", hub, radius=radius, listing_type=kind,
-                    past_days=verify_cfg.get(f"{kind}_lookback_days", days),
-                    exclude_pending=False, pass_name=f"caves-{kind}-{hub}",
+                    "_caves_neg", location, radius=radius, listing_type=status,
+                    past_days=verify_cfg.get(f"{status}_lookback_days", days),
+                    exclude_pending=False, pass_name=f"caves-{status}-{location}",
                 ):
-                    negatives.append(_compact_negative(row, kind))
+                    negatives.append(_compact_negative(row, status))
+                metrics["queries"] += 1
             time.sleep(0.15)
-        return candidates, negatives
+        return metrics, candidates, negatives, ids
 
     all_records: list[dict[str, Any]] = []
     seen: set[str] = set()
+    inventory: set[str] = set()
+    coverage = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for hub, (candidates, negatives) in zip(hubs, pool.map(fetch_hub, hubs)):
+        for metrics, candidates, negatives, ids in pool.map(fetch_area, areas):
             added = _merge_unique(all_records, seen, candidates)
             _merge_unique(all_records, seen, negatives)
-            log.info("  caves hub %s unique candidates: %d", hub, added)
+            metrics.update(distinct_ids=len(ids), overlap_ids=len(ids & inventory),
+                           additional_ids=len(ids - inventory), additional_candidates=added)
+            inventory.update(ids)
+            coverage.append(metrics)
+            log.info("  caves %s: %s", metrics["location"], metrics)
 
-    log.info("Caves fetch: %d candidates and checks, %d hubs", len(all_records), len(hubs))
+    if caves_cfg.get("coverage_audit"):
+        stamp = datetime.now(timezone.utc)
+        audit = PROJECT_ROOT / "data/audit"
+        audit.mkdir(parents=True, exist_ok=True)
+        report = {
+            "generated_at": stamp.isoformat(),
+            "distinct_ids": len(inventory),
+            "county_queries": sum(a["queries"] for a in coverage if a["kind"] == "county"),
+            "additional_county_ids": sum(a["additional_ids"] for a in coverage if a["kind"] == "county"),
+            "additional_county_candidates": sum(a["additional_candidates"] for a in coverage
+                                                if a["kind"] == "county"),
+            "empty_areas": [a["location"] for a in coverage if not a["all_type_rows"]],
+            "areas": coverage,
+        }
+        (audit / f"caves-coverage-{stamp:%Y%m%d-%H%M%S}.json").write_text(json.dumps(report, indent=2))
+        if report["empty_areas"]:
+            log.warning("Empty regional searches: %s", report["empty_areas"])
+    for kind in ("hub", "county"):
+        subset = [area for area in coverage if area["kind"] == kind]
+        if subset and caves_cfg.get("counties") and not any(a["distinct_ids"] for a in subset):
+            raise RuntimeError(f"No identifiable inventory returned across regional {kind} searches")
+    log.info("Caves fetch: %d candidates and checks, %d areas", len(all_records), len(areas))
     return all_records
 
 
@@ -436,6 +547,7 @@ def compile_caves_listings(
             "total_reduced": rec.get("total_reduced"),
             "price_per_sqft": None,
             "dom": rec.get("dom"),
+            **listing_metrics(rec),
             "beds": rec.get("beds"),
             "baths": rec.get("baths"),
             "sqft": rec.get("sqft"),

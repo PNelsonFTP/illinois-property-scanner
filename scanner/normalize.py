@@ -6,6 +6,7 @@ import math
 from datetime import date
 from typing import Any
 
+from scanner.privacy import public_text
 from scanner.distress import extract_county, extract_dom_from_details, extract_original_price
 
 
@@ -182,6 +183,7 @@ def normalize_realtor_record(record: dict[str, Any]) -> dict[str, Any]:
         "price_reductions": price_cuts,
         "total_reduced": total_reduced,
         "dom": dom,
+        "cumulative_dom": extract_dom_from_details(record.get("details"), cumulative=True),
         "beds": desc.get("beds"),
         "baths": baths,
         "sqft": _number(desc.get("sqft")),
@@ -195,7 +197,7 @@ def normalize_realtor_record(record: dict[str, Any]) -> dict[str, Any]:
         "url": href,
         "listing_url": href,
         "photo_url": _photo_url(record),
-        "notes": (desc.get("text") or "")[:2000],
+        "notes": public_text(desc.get("text") or "")[:2000],
         "details": record.get("details"),
         "description": desc,
         "property_id": record.get("property_id"),

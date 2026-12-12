@@ -32,6 +32,7 @@ The `include_land` and `include_mobile` flags gate their matching typed passes u
 | `min_acres` | Minimum tract size (default 20) |
 | `radius_miles` | Miles from Lake Holiday center (default 40) |
 | `center` | Label for the ring center |
+| `check_parcels` | Enable [county parcel verification](PARCELS.md) after live status checks. Defaults to true. |
 | `property_types` | HomeHarvest types (`land`, `farm`) |
 | `counties` / `hubs` | Discovery locations (counties include Grundy/Lee; hubs include Mendota/Dixon/Minooka/Plano/Newark) |
 
@@ -39,7 +40,7 @@ Acreage trust rules are code-side — see [ACREAGE.md](ACREAGE.md).
 
 ## `caves_bunkers`
 
-Regional hubs + drive-hour banding from ZIP 60189. `include_land_pass` enables a land/farm hub pass (implemented in `caves.py`).
+City and county searches use approximate travel bands from ZIP 60189. See [regional settings, limits and coverage](REGIONAL.md) for the county and land passes.
 
 ## `apartments_for_rent`
 

@@ -29,7 +29,9 @@ from scanner.geo import (
     nearest_configured_town,
 )
 from scanner.links import attach_land_alt_links
+from scanner.listing_age import listing_metrics
 from scanner.normalize import normalize_realtor_record
+from scanner.parcels import enrich_land_parcels, extract_parcels
 from scanner.status import is_verified_active
 
 log = logging.getLogger(__name__)
@@ -463,6 +465,9 @@ def compile_large_land(
             "acres": round(acres, 2),
             "acres_source": acres_source,
             "dom": rec.get("dom"),
+            **listing_metrics(rec),
+            **extract_parcels(rec.get("county", ""), _detail_lines(raw),
+                              f"{rec.get('address') or ''} {rec.get('notes') or ''}"),
             "beds": rec.get("beds"),
             "baths": rec.get("baths"),
             "sqft": rec.get("sqft"),
@@ -519,6 +524,7 @@ def compile_large_land(
             stats["possible_cross_listings"] += len(group)
             for row in group:
                 row["needs_review"] = True
+                row["possible_cross_listing"] = True
                 row["land_evidence"].append("Possible cross-listing. Check parcel IDs.")
     deduped.sort(
         key=lambda p: (

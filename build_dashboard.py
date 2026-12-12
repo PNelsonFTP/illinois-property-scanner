@@ -129,6 +129,8 @@ DISPLAY_FIELDS = frozenset("""
     needs_review notes property_id listing_id lat lon lng latitude longitude waterfront
     hoa_fee manufactured lot_rent_monthly subdivision list_date listing_date_source
     google_url zillow_url redfin_url assessor_url parcel_search_url price_history dom_history
+    elapsed_listing_days cumulative_dom listed_local_date listing_transition
+    days_after_prior_observation prior_last_seen parcel_pins parcel_check parcel_acres parcel_source_url
     days_since_listed is_new_construction rent_area feature_type cave_evidence evidence_strength
     drive_hours_from_60189 miles_from_60189 preferred_band coords_source pool_type
     pool_evidence price_per_acre miles_from_lake_holiday land_evidence landwatch_url
@@ -525,7 +527,7 @@ body.mode-rent .rent-only-flex{{display:flex}}
     <div class="cg distress-only cg-check"><label><input type="checkbox" id="fExMh" onchange="go()"> Exclude manufactured</label></div>
     <div class="cg distress-only"><label for="fHoa">Max HOA $/mo</label><input type="number" id="fHoa" min="0" step="1" placeholder="No max" onchange="go()"></div>
     <div class="cg no-land"><label for="fBeds">Min beds</label><input type="number" id="fBeds" min="0" step="1" placeholder="Any" onchange="go()"></div>
-    <div class="cg no-land"><label for="fDom">Max DOM</label><input type="number" id="fDom" min="0" step="1" placeholder="No max" onchange="go()"></div>
+    <div class="cg no-land"><label for="fDom">Max MLS DOM</label><input type="number" id="fDom" min="0" step="1" placeholder="No max" onchange="go()"></div>
     <div class="cg"><label for="fP">Max Price</label><input type="number" id="fP" placeholder="No max" onchange="go()"></div>
     <div class="cg distress-only"><label for="fS">Min Score</label><select id="fS" onchange="go()"><option value="0">All</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
     <div class="cg"><label for="fO">Sort</label><select id="fO" onchange="go()">
@@ -536,7 +538,9 @@ body.mode-rent .rent-only-flex{{display:flex}}
       <option value="acres" class="sort-land">Acres High</option>
       <option value="ppa-asc" class="sort-land">$/acre Low</option>
       <option value="hours" class="sort-caves">Drive hours</option>
-      <option value="dom">DOM / Age</option>
+      <option value="dom">MLS days on market</option>
+      <option value="elapsed">Days since listed</option>
+      <option value="cumulative">Cumulative days on market</option>
       <option value="price-asc">Price Low</option>
       <option value="price-desc">Price High</option>
       <option value="ppsqft-asc">$/sqft Low</option>
@@ -619,7 +623,7 @@ function safeHttpUrl(u){{
   }}catch(_err){{return'';}}
 }}
 function tcl(s){{return s>=5?'s-h':s>=3?'s-m':'s-l'}}
-function listDate(p){{return (p.list_date||'').toString().slice(0,10)}}
+function listDate(p){{return (p.listed_local_date||p.list_date||'').toString().slice(0,10)}}
 function dateLabel(p){{
   if(p.listing_date_source==='dom')return 'Estimated from DOM';
   if(!listDate(p))return 'Date unknown';
@@ -634,9 +638,22 @@ function checkedAt(p){{
   return Number.isFinite(dt)?localTime.format(dt):'N/A';
 }}
 function ageDays(p){{
-  if(p.days_since_listed!=null)return p.days_since_listed;
-  if(p.dom!=null)return p.dom;
-  return null;
+  return p.elapsed_listing_days??null;
+}}
+function marketTime(p){{
+  const parts=[];
+  if(p.elapsed_listing_days!=null)parts.push(p.elapsed_listing_days+'d since listed');
+  if(p.dom!=null)parts.push(p.dom+' MLS DOM');
+  if(p.cumulative_dom!=null&&p.cumulative_dom!==p.dom)parts.push(p.cumulative_dom+' cumulative DOM');
+  return parts.join(' · ');
+}}
+function parcelBlock(p){{
+  if(!p.parcel_check)return '';
+  const link=safeHttpUrl(p.parcel_source_url);
+  const pins=(p.parcel_pins||[]).map(x=>e(x)).join(', ');
+  const label=({{matched:'PINs matched',partial:'Incomplete PIN coverage',no_pin:'No PIN supplied'}})[p.parcel_check]||p.parcel_check;
+  const acres=p.parcel_acres!=null?' · '+e(p.parcel_acres)+' GIS acres':'';
+  return `<div class="hist">Parcel check · ${{e(label)}}${{acres}}${{pins?'<br>PIN '+pins:''}}${{link?'<br><a target="_blank" rel="noopener noreferrer" href="'+e(link)+'">County parcel layer</a>':''}}</div>`;
 }}
 function ppsqft(p){{
   if(p.price_per_sqft!=null&&p.price_per_sqft>0)return p.price_per_sqft;
@@ -673,7 +690,9 @@ function priceBlock(p){{
 function historyBlock(p){{
   const ph=p.price_history||[];
   const dh=p.dom_history||[];
-  let html='';
+  let html=parcelBlock(p);
+  if(p.listing_transition==='later_listing')html+='<div class="hist">New listing ID · listed '+e(p.days_after_prior_observation)+'d after previous listing last seen on '+e(p.prior_last_seen)+'</div>';
+  if(p.listing_transition==='id_change_unconfirmed')html+='<div class="hist">Listing ID changed · relisting unconfirmed</div>';
   if(ph.length){{
     const uniq=[];
     ph.forEach(x=>{{const v=x&&x.v;if(v==null)return;if(!uniq.length||uniq[uniq.length-1]!==v)uniq.push(v);}});
@@ -682,7 +701,7 @@ function historyBlock(p){{
   if(dh.length){{
     const uniq=[];
     dh.forEach(x=>{{const v=x&&x.v;if(v==null)return;if(!uniq.length||uniq[uniq.length-1]!==v)uniq.push(v);}});
-    if(uniq.length)html+=`<div class="hist">DOM: ${{uniq.map(v=>e(String(v))).join(' → ')}}</div>`;
+    if(uniq.length)html+=`<div class="hist">Prior MLS DOM: ${{uniq.map(v=>e(String(v))).join(' → ')}}</div>`;
   }}
   return html;
 }}
@@ -702,7 +721,8 @@ function approxBadge(p){{
 function reviewBadges(p){{
   const staleBadge=stale(p)?'<span class="t t-approx">Stale or undated</span>':'';
   const construction=p.is_new_construction?'<span class="t t-new">New construction</span>':'';
-  return staleBadge+construction+approxBadge(p);
+  const transition=p.listing_transition?'<span class="t t-new">'+(p.listing_transition==='later_listing'?'Later listing':'ID changed')+'</span>':'';
+  return staleBadge+construction+transition+approxBadge(p);
 }}
 function photoHtml(p, fallback){{
   const src=safeHttpUrl(p.photo_url);
@@ -1099,7 +1119,7 @@ function renderStats(rows){{
     if(mode==='distress')new Set(p.distress_types||[]).forEach(tag=>inc(tags,tag));
   }});
   $('sATitle').textContent=(isAllOrNothingMode()?'By city':'By town')+
-    (mode==='rent'?' · Avg starting rent · Avg DOM':' · Avg price · Avg DOM');
+    (mode==='rent'?' · Avg starting rent · Avg MLS DOM':' · Avg price · Avg MLS DOM');
   $('sA').innerHTML=[...areas].sort(([a],[b])=>a.localeCompare(b)).map(([town,a])=>
     `<tr><td>${{e(town)}}</td><td>${{a.count}}</td><td>${{a.prices?fmt(a.total/a.prices):'—'}}</td><td>${{a.doms?Math.round(a.days/a.doms):'—'}}</td></tr>`
   ).join('')||'<tr><td colspan="4">No matches</td></tr>';
@@ -1165,7 +1185,7 @@ function go(){{
   if(mode!=='land'&&mode!=='caves'&&!Number.isNaN(minBeds))f=f.filter(p=>p.beds!=null&&p.beds>=minBeds);
   if(mode!=='land'&&mode!=='caves'&&!Number.isNaN(maxDom))f=f.filter(p=>p.dom!=null&&p.dom<=maxDom);
   if(mp<Infinity)f=f.filter(p=>askingPrice(p)!=null&&askingPrice(p)<=mp);
-  if(q)f=f.filter(p=>([p.address,p.city,p.state,p.zip,p.county,p.nearest_target,p.property_id,p.listing_id].join(' ')+' '+(p.notes||'')+' '+(p.distress_types||[]).join(' ')+' '+(p.pool_evidence||[]).join(' ')+' '+(p.land_evidence||[]).join(' ')+' '+(p.cave_evidence||[]).join(' ')+' '+(p.feature_type||'')+' '+(p.city||'')+' '+(p.subdivision||'')).toLowerCase().includes(q));
+  if(q)f=f.filter(p=>([p.address,p.city,p.state,p.zip,p.county,p.nearest_target,p.property_id,p.listing_id,...(p.parcel_pins||[])].join(' ')+' '+(p.notes||'')+' '+(p.distress_types||[]).join(' ')+' '+(p.pool_evidence||[]).join(' ')+' '+(p.land_evidence||[]).join(' ')+' '+(p.cave_evidence||[]).join(' ')+' '+(p.feature_type||'')+' '+(p.city||'')+' '+(p.subdivision||'')).toLowerCase().includes(q));
   f.sort((a,b)=>{{
     switch(o){{
       case'score':{{
@@ -1183,6 +1203,8 @@ function go(){{
       case'price-desc':return(askingPrice(b)??0)-(askingPrice(a)??0);
       case'ppsqft-asc':return(ppsqft(a)??1e9)-(ppsqft(b)??1e9);
       case'ppsqft-desc':return(ppsqft(b)??0)-(ppsqft(a)??0);
+      case'elapsed':return(b.elapsed_listing_days??-1)-(a.elapsed_listing_days??-1);
+      case'cumulative':return(b.cumulative_dom??-1)-(a.cumulative_dom??-1);
       case'dom':return(b.dom??-1)-(a.dom??-1);
       case'acres':return(b.acres||0)-(a.acres||0)||(a.list_price||1e9)-(b.list_price||1e9);
       case'ppa-asc':return(ppa(a)??1e9)-(ppa(b)??1e9);
@@ -1243,7 +1265,7 @@ function go(){{
       return`<div class="cd" data-card-idx="${{i}}"><div class="cd-b">
         <div class="cd-addr">${{e(p.address)}}</div>
         <div class="cd-city">${{e(p.city||p.nearest_target||'')}}</div>
-        <div class="list-meta">${{reviewBadges(p)}} ${{fmtPrice(p)}}${{beds?' · '+e(beds):''}}${{mode==='new'?' · '+e(dateLabel(p)):''}}${{p.dom!=null?' · '+e(p.dom)+' DOM':''}}</div>
+        <div class="list-meta">${{reviewBadges(p)}} ${{fmtPrice(p)}}${{beds?' · '+e(beds):''}}${{mode==='new'?' · '+e(dateLabel(p)):''}}${{marketTime(p)?' · '+e(marketTime(p)):''}}</div>
         ${{z?`<a class="list-z vb vb-sm" href="${{e(z)}}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Zillow</a>`:''}}
       </div></div>`;
     }}).join('');
@@ -1255,13 +1277,12 @@ function go(){{
       const age=ageDays(p);
       const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');
       det.push(dateLabel(p));
-      if(age!=null)det.push(age+'d since listing event');
-      if(p.dom!=null)det.push(p.dom+' MLS DOM');
+      if(age==null&&p.listing_date_source==='last_status_change_date')det.push(p.days_since_listed+'d since status change');
       const psf=ppsqft(p);if(psf!=null)det.push('$'+Math.round(psf)+'/sqft');
       const img=photoHtml(p,'🏠');
       return`<div class="cd" data-card-idx="${{i}}" onclick="toggleCard(this)"><div class="cd-s s-new">${{e(age??'N')}}</div>${{img}}<div class="cd-b">
         <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city||p.nearest_target)}}, IL · ${{e(p.nearest_target)}}</div>
-        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
+        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
         <div class="cd-tags"><span class="t t-new">Recent activity</span><span class="t t-d">${{e(p.property_type||'')}}</span>${{lakeBadges(p)}}</div>
         <div class="cd-ft">${{linkButtons(p)}}</div>
         <div class="cd-x"><div class="xg">
@@ -1273,14 +1294,14 @@ function go(){{
       </div></div>`;
     }}
     if(mode==='pool'){{
-      const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');if(p.dom!=null)det.push(p.dom+' DOM');
+      const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');
       const psf=ppsqft(p);if(psf!=null)det.push('$'+Math.round(psf)+'/sqft');
       const img=photoHtml(p,'🏠');
       const evidence=(p.pool_evidence||[]).map(x=>e(x)).join(' · ');
       const verifiedAt=checkedAt(p);
       return`<div class="cd" data-card-idx="${{i}}" onclick="toggleCard(this)"><div class="cd-s s-pool">🏊</div>${{img}}<div class="cd-b">
         <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city||p.nearest_target)}}, IL · ${{e(p.nearest_target)}}</div>
-        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
+        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
         <div class="cd-tags"><span class="t t-pool">${{e(p.pool_type||'Pool')}}</span><span class="t t-d">${{e(p.property_type||'')}}</span></div>
         <div class="cd-ft">${{linkButtons(p)}}</div>
         <div class="cd-x"><div class="xg">
@@ -1296,14 +1317,14 @@ function go(){{
       const det=[];
       if(p.acres!=null)det.push(p.acres+' acres');
       if(p.miles_from_lake_holiday!=null)det.push(p.miles_from_lake_holiday+' mi from LH');
-      if(p.dom!=null)det.push(p.dom+' DOM');
+
       const acrePrice=ppa(p);if(acrePrice!=null)det.push('$'+Math.round(acrePrice).toLocaleString('en-US')+'/acre');
       const img=photoHtml(p,'🌾');
       const evidence=(p.land_evidence||[]).map(x=>e(x)).join(' · ');
       const verifiedAt=checkedAt(p);
       return`<div class="cd" data-card-idx="${{i}}" onclick="toggleCard(this)"><div class="cd-s s-land">${{Math.round(p.acres||0)}}</div>${{img}}<div class="cd-b">
         <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city||p.nearest_target)}}, IL · ${{e(p.nearest_target)}}</div>
-        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
+        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
         <div class="cd-tags"><span class="t t-land">${{e(p.acres)}} acres</span><span class="t t-d">${{e(p.property_type||'Land')}}</span></div>
         <div class="cd-ft">${{linkButtons(p)}}</div>
         <div class="cd-x"><div class="xg">
@@ -1327,7 +1348,7 @@ function go(){{
       const band=p.preferred_band?'preferred ≤4h':(p.evidence_strength==='strong'?'strong evidence':'');
       return`<div class="cd" data-card-idx="${{i}}" onclick="toggleCard(this)"><div class="cd-s s-caves">${{e(p.drive_hours_from_60189!=null?p.drive_hours_from_60189:'—')}}</div>${{img}}<div class="cd-b">
         <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city)}}, ${{e(p.state||'')}} · ${{e(p.feature_type||'Underground')}}</div>
-        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
+        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
         <div class="cd-tags"><span class="t t-caves">${{e(p.feature_type||'Cave')}}</span>${{band?`<span class="t t-d">${{e(band)}}</span>`:''}}<span class="t t-d">${{e(p.property_type||'')}}</span></div>
         <div class="cd-ft">${{linkButtons(p)}}</div>
         <div class="cd-x"><div class="xg">
@@ -1342,15 +1363,14 @@ function go(){{
     if(mode==='wheaton'){{
       const age=ageDays(p);
       const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');
-      if(listDate(p))det.push('Listed '+listDate(p));
-      if(age!=null)det.push(age+'d on market');
+      if(listDate(p))det.push(dateLabel(p));
       const psf=ppsqft(p);if(psf!=null)det.push('$'+Math.round(psf)+'/sqft');
       const img=photoHtml(p,'🏠');
       const verifiedAt=checkedAt(p);
       const rev=(p.verification_source||'')==='realtor.com-reverified';
       return`<div class="cd" data-card-idx="${{i}}" onclick="toggleCard(this)"><div class="cd-s s-wheaton">${{e(age??'W')}}</div>${{img}}<div class="cd-b">
         <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city||'Wheaton')}}, IL · ${{e(p.zip||'')}}</div>
-        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
+        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
         <div class="cd-tags"><span class="t t-wheaton">Wheaton</span><span class="t t-d">${{e(p.property_type||'')}}</span>${{rev?`<span class="t t-d">re-verified</span>`:''}}</div>
         <div class="cd-ft">${{linkButtons(p)}}</div>
         <div class="cd-x"><div class="xg">
@@ -1364,13 +1384,12 @@ function go(){{
     if(mode==='soon'||mode==='coming'){{
       const age=ageDays(p);
       const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');
-      if(listDate(p))det.push('Listed '+listDate(p));
-      if(age!=null)det.push(age+'d');
+      if(listDate(p))det.push(dateLabel(p));
       const psf=ppsqft(p);if(psf!=null)det.push('$'+Math.round(psf)+'/sqft');
       const img=photoHtml(p,'🏠');
       return`<div class="cd" data-card-idx="${{i}}" onclick="toggleCard(this)"><div class="cd-s s-soon">${{e(age??'CS')}}</div>${{img}}<div class="cd-b">
         <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city||p.nearest_target||'')}}, IL</div>
-        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
+        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
         <div class="cd-tags"><span class="t t-soon">Coming soon</span><span class="t t-d">${{e(p.property_type||'')}}</span></div>
         <div class="cd-ft">${{linkButtons(p)}}</div>
         <div class="cd-x"><div class="xg">
@@ -1384,13 +1403,12 @@ function go(){{
     if(mode==='rent'){{
       const age=ageDays(p);
       const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');
-      if(listDate(p))det.push('Listed '+listDate(p));
-      if(age!=null)det.push(age+'d on market');
+      if(listDate(p))det.push(dateLabel(p));
       const psf=ppsqft(p);if(psf!=null)det.push('$'+Math.round(psf)+'/sqft');
       const img=photoHtml(p,'🏢');
       return`<div class="cd" data-card-idx="${{i}}" onclick="toggleCard(this)"><div class="cd-s s-rent">${{e(age??'R')}}</div>${{img}}<div class="cd-b">
         <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city||p.nearest_target||'')}}, IL · ${{e(p.nearest_target||'')}}</div>
-        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
+        ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div>
         <div class="cd-tags"><span class="t t-rent">For rent</span><span class="t t-d">${{e(p.property_type||'Apartment')}}</span><span class="t t-d">${{e(p.nearest_target||'')}}</span></div>
         <div class="cd-ft">${{linkButtons(p)}}</div>
         <div class="cd-x"><div class="xg">
@@ -1404,14 +1422,14 @@ function go(){{
     const verified=(p.verification_source||'').includes('realtor.com');
     const rev=p.verification_source==='realtor.com-reverified';
     const tags=(p.distress_types||[]).slice(0,5).map(x=>`<span class="t ${{TC[x.toLowerCase()]||'t-d'}}">${{e(x)}}</span>`).join('');
-    const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');if(p.dom!=null)det.push(p.dom+' DOM');
+    const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');
     const psf=ppsqft(p);if(psf!=null)det.push('$'+Math.round(psf)+'/sqft');
     const img=photoHtml(p,'🏠');
     const vlabel=rev?'Re-verified':(verified?'Verified':'Legacy');
     const verifiedAt=checkedAt(p);
     return`<div class="cd" data-card-idx="${{i}}" data-stale="${{stale(p)?1:0}}" onclick="toggleCard(this)"><div class="cd-s ${{tcl(p.distress_score)}}">${{e(p.distress_score)}}</div>${{img}}<div class="cd-b">
       <button class="cd-addr" type="button" aria-expanded="false">${{e(p.address)}}</button><div class="cd-city">${{e(p.city||p.nearest_target)}}, IL · ${{e(p.nearest_target)}}</div>
-      ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.map(d=>`<span>${{e(d)}}</span>`).join('')}}</div><div class="cd-tags">${{tags}}${{lakeBadges(p)}}</div>
+      ${{reviewBadges(p)}}${{priceBlock(p)}}<div class="cd-det">${{det.concat(marketTime(p)||[]).map(d=>`<span>${{e(d)}}</span>`).join('')}}</div><div class="cd-tags">${{tags}}${{lakeBadges(p)}}</div>
       <div class="cd-ft">${{linkButtons(p)}}</div>
       <div class="cd-x"><div class="xg">
         <div class="xi"><span class="l">Status:</span> <span class="v">${{e(p.status||p.mls_status)}}</span></div>

@@ -29,6 +29,7 @@ from scanner.geo import enabled_towns
 from scanner.io_records import load_records_envelope
 from scanner.pipeline import MODES, run_staged, validate_discovery
 from scanner.verify import reverify_properties
+from scanner.resume import validate_resumed
 
 log = logging.getLogger("parallel_refresh")
 
@@ -134,7 +135,9 @@ def run_worker(argv):
                 if getattr(args, "skip_" + flag.replace("-", "_")) or not cfg.get("include_" + mode, True):
                     continue
                 previous = load_records_envelope(ROOT / path)
-                records, _ = timed(mode, job)
+                records, details = timed(mode, job)
+                if mode == "large_land":
+                    stats.update({k: v for k, v in details.items() if k.startswith("parcel_")})
                 if mode != "new_listings":
                     attach_mode_changes(mode, records, previous)
                 stats[key] = len(records)
@@ -146,11 +149,13 @@ def run_worker(argv):
 
     if report["health"]["failed"]:
         raise RuntimeError(f"Failed discovery calls: {report['health']['failed']}. See private fetch audit.")
+    resumed = validate_resumed(report["queries"])
     meta = {
         "scan_date": scan_date, "scan_time": scan_time,
         "started_at": started.isoformat(), "finished_at": datetime.now(timezone.utc).isoformat(),
         "total_properties": len(final), "stats": stats, "live_fetched": len(live),
         "workers": workers, "counties": cfg["include_county_searches"],
+        "resumed_queries": resumed, "realtor_http": report["realtor_http"],
         "fetch_health": report["health"], "source_caps": report["truncated"],
         "seconds": durations,
         "changes": {"newly_active": len(changes["newly_active"]),

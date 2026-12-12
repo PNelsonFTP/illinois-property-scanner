@@ -100,3 +100,148 @@ def test_missing_page_or_untrusted_pagination(link):
     report = _collect(_page(2, [_card()], link))
     assert not report["coverage"]["Kendall"]["complete"]
     assert report["coverage"]["Kendall"]["distinct"] == 1
+
+
+# County schedules are synthetic. Party and case text must never be persisted.
+KANE_LIST = """Foreclosure Sales Properties List AS POSTED 12/12/2026
+2026 12/17/2026 25FC001 26SCH001 11 EXAMPLE ST Montgomery 555,555.00
+12/17/2026 25FC002 26SCH002 12 EXAMPLE ST Montgomery 555,555.00
+12/17/2026 25FC003 26SCH003 13 EXAMPLE ST Montgomery 555,555.00
+2027 1/7/2027 18CH001 26SCH004 14 EXAMPLE ST Montgomery 555,555.00
+1/7/2027 18CH002 26SCH005 15 EXAMPLE ST Aurora 555,555.00
+Page 1 of 1"""
+WEEKLY = """Property Status / Opening Bids Report     for 12/17/2026
+Dec 17 25FC001 11 EXAMPLE ST Montgomery 555,555.00 0.00 0.00 Active
+       25FC002 12 EXAMPLE ST Montgomery 555,555.00 0.00 0.00 Continued
+Page(s): 1 / 1   Number of Rows: 2"""
+DEKALB_LIST = """SHERIFF SALE SCHEDULE 2026
+Updated December 10, 2026
+December 10, 2026 at 1:00 p.m. at the DeKalb County Public Safety Building
+25 FC 90 Seller Party vs Buyer Party
+    Law Firm      10 Example St. Sandwich, IL 60548
+January 14, 2027 at 1:00 p.m. at the DeKalb County Public Safety Building
+25 FC 91 Seller Party vs Buyer Party
+    Law Firm      11 Example St. Sandwich, IL 60548
+25 FC 92 Seller Party vs Buyer Party
+Cancelled 12/03/26 Law Firm      12 Example St. Sandwich, IL 60548
+25 FC 93 Seller Party vs Buyer Party
+    Law Firm      15 Example St. DeKalb, IL 60115
+Disclaimer: Subject to change"""
+TAX_DATES = {
+    "LaSalle": "Annual Tax Sale – TUESDAY November 10, 2026",
+    "DuPage": "annual real estate Tax Sale will begin on Thursday, November 19, 2026.",
+    "Kane": "annual Real Estate and Mobile Home Tax Sale on Monday, October 26, 2026.",
+}
+
+
+def _county_sources(monkeypatch, *, kane=KANE_LIST, weekly=WEEKLY, dekalb=DEKALB_LIST):
+    county = watch.county
+    sheets = {county.KANE: kane, county.KANE_STATUS: weekly, county.DEKALB.format(NOW): dekalb}
+    monkeypatch.setattr(county, "_pdf", lambda client, url: [sheets[url]])
+    urls = {county.TAX[name][0]: text for name, text in TAX_DATES.items()}
+    urls[watch.KENDALL + "?page=1"] = _page(1, [_card()])
+    with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(
+            200, text=urls[str(req.url)], headers={"content-type": "text/html; charset=utf-8"}))) as client:
+        return watch.collect_all(client, load_config(), NOW)
+
+
+def test_county_reports_isolated_statuses_and_taxes(monkeypatch, tmp_path):
+    report = _county_sources(monkeypatch)
+    assert report["enabled_sources_complete"]
+    assert report["count"] == 1
+    assert report["county_count"] == 3
+    a, b, c = report["county_records"]
+    assert (a["county"], a["town"], a["zip"], a["status"]) == ("Kane", "Oswego", "", "weekly_active")
+    assert b["status"] == "scheduled_awaiting_weekly_status"
+    assert (c["town"], c["sale_at"]) == ("Sandwich", "2027-01-14T13:00:00-06:00")
+    assert report["coverage"]["Kane"]["withheld"] == 2
+    assert report["coverage"]["DeKalb"]["withheld"] == 1
+    assert report["coverage"]["DeKalb"]["past_start"] == 1
+    assert not report["coverage"]["LaSalle"]["complete"]
+    assert not report["coverage"]["DuPage"]["complete"]
+    assert len(report["tax_calendars"]) == 3
+    assert all(entry["state"] == "past" for entry in report["tax_calendars"].values())
+    assert report["tax_calendars"]["LaSalle"]["date"] == "2026-11-10"
+    data = watch.save(report, tmp_path).read_text()
+    assert all(word not in data for word in ("Party", "Law Firm", "555,555", "25FC", "25 FC", "26SCH"))
+
+
+@pytest.mark.parametrize("invalid", [
+    DEKALB_LIST.replace("December 10", "October 10", 1),
+    DEKALB_LIST.replace("25 FC 91", "25 FC 90"),
+    DEKALB_LIST.replace("11 Example", "Firm Name"),
+    DEKALB_LIST.replace("Disclaimer:", ""),
+    DEKALB_LIST.replace("1:00 p.m.", "unknown time"),
+    DEKALB_LIST.replace("60548", "60601"),
+])
+def test_malformed_dekalb_never_changes_other_counties(monkeypatch, invalid):
+    report = _county_sources(monkeypatch, dekalb=invalid)
+    assert not report["enabled_sources_complete"]
+    assert not report["coverage"]["DeKalb"]["complete"]
+    assert report["coverage"]["Kane"]["complete"]
+    assert len(report["records"]) == 1
+    assert all(r["county"] == "Kane" for r in report["county_records"])
+    assert "Firm Name" not in json.dumps(report)
+
+
+@pytest.mark.parametrize("modified", [
+    {"weekly": WEEKLY.replace("Rows: 2", "Rows: 3")},
+    {"weekly": WEEKLY.replace("25FC002", "25FC001")},
+    {"kane": KANE_LIST.replace("Page 1 of 1", "Page 1 of 2")},
+    {"kane": KANE_LIST.replace("26SCH002", "26SCH001")},
+    {"kane": KANE_LIST.replace("12/12/2026", "12/01/2026")},
+])
+def test_malformed_kane_never_changes_other_counties(monkeypatch, modified):
+    report = _county_sources(monkeypatch, **modified)
+    assert not report["enabled_sources_complete"]
+    assert not report["coverage"]["Kane"]["complete"]
+    assert report["coverage"]["DeKalb"]["complete"]
+    assert all(r["county"] == "DeKalb" for r in report["county_records"])
+
+
+def test_dekalb_rollover_and_no_retry_on_restrictions(monkeypatch):
+    county = watch.county
+    urls = []
+
+    def fetch(client, url):
+        urls.append(url)
+        if len(urls) < 2:
+            response = httpx.Response(404, request=httpx.Request("GET", url))
+            response.raise_for_status()
+        return ["prior-month"]
+
+    monkeypatch.setattr(county, "_pdf", fetch)
+    now = NOW.replace(year=2027, month=1, day=1)
+    assert county._dekalb_pages(None, now) == (county.DEKALB.format(NOW), ["prior-month"])
+    assert len(urls) == 2
+
+
+@pytest.mark.parametrize("response", [
+    httpx.Response(403, text="Party"),
+    httpx.Response(302, headers={"location": "https://external.invalid/"}),
+    httpx.Response(200, text="Party", headers={"content-type": "text/html"}),
+    httpx.Response(200, content=b"bad PDF", headers={"content-type": "application/pdf"}),
+])
+def test_untrusted_dekalb_document_no_redirect_or_retry(response):
+    calls = []
+
+    def serve(req):
+        calls.append(req)
+        return response
+
+    c = watch.county
+    with httpx.Client(transport=httpx.MockTransport(serve), follow_redirects=True) as client:
+        rows, info = c.checked(c.DEKALB.format(NOW), c.dekalb, client, load_config(), NOW)
+    assert not rows and not info["complete"]
+    assert "Party" not in json.dumps(info)
+    assert len(calls) == 1
+
+
+def test_tax_dates_are_never_silently_guessed(monkeypatch):
+    c = watch.county
+    monkeypatch.setattr(c, "_read", lambda *a: TAX_DATES["Kane"].encode())
+    assert c.tax_calendar(None, "Kane", NOW.replace(month=8))["state"] == "upcoming"
+    assert c.tax_calendar(None, "Kane", NOW.replace(month=10, day=26))["state"] == "today"
+    monkeypatch.setattr(c, "_read", lambda *a: TAX_DATES["Kane"].replace("Monday", "Friday").encode())
+    with pytest.raises(ValueError):
+        c.tax_calendar(None, "Kane", NOW)

@@ -27,12 +27,12 @@ Use `.venv/bin/python scripts/morning.py --validate` to check an existing full r
 | New to market | Seven-day window by default, with date source | `data/new_listings_7d.json` |
 | Homes with pools | Residential pool evidence by type | `data/pool_listings.json` |
 | Large land | Land and farm tracts of 20+ acres within 40 miles of Lake Holiday | `data/large_land.json` |
-| Caves and bunkers | Regional hub searches with feature evidence | `data/caves_listings.json` |
+| Caves and bunkers | 34 cities and 24 counties with feature evidence | `data/caves_listings.json` |
 | Wheaton | For-sale inventory in Wheaton 60187 and 60189 | `data/wheaton_listings.json` |
 | Coming soon | Pre-market listings held separately | `data/coming_soon.json` |
 | Apartments for rent | Wheaton and Somonauk / Lake Holiday area | `data/apartments_rent.json` |
 
-Modes overlap. An appearance in multiple modes is one property with multiple qualifying features. The Markdown collection under `distressed-properties/` covers distressed listings only. County sheriff-sale leads stay in `data/audit/sheriff-watch-latest.json` on the collecting device.
+Modes overlap. An appearance in multiple modes is one property with multiple qualifying features. The Markdown collection under `distressed-properties/` covers distressed listings only. The [county watch](docs/COUNTY_WATCH.md), [parcel review](docs/PARCELS.md) and [regional audit](docs/REGIONAL.md) are summarized privately on the collecting device in `data/audit/morning-review-latest.md`. See [evidence recovery](docs/EVIDENCE.md) for encrypted backups.
 
 ## More detail
 

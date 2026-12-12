@@ -69,6 +69,7 @@ from scanner.wheaton_listings import (
 )
 from scanner.large_land import (
     compile_large_land,
+    enrich_land_parcels,
     fetch_large_land,
     print_large_land_summary,
     save_large_land,
@@ -231,6 +232,7 @@ def _run_large_land(
     stats["final_count"] = len(kept)
     for i, record in enumerate(kept):
         record["id"] = i + 1
+    stats.update(enrich_land_parcels(kept, config))
     save_large_land(kept, config=config)
     print_large_land_summary(kept, stats)
     return kept, stats

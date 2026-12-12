@@ -42,17 +42,28 @@ The eight modes can overlap. Changes in thresholds, geographies and verification
 | Old files could be replaced by partial or offline scans | Stage the full run, validate before promotion, roll back write errors, isolate historical previews and check the deployed Git blob. |
 | No automated off-market discovery | Maintain a separate local [Kendall sheriff auction watch](https://kendallcountysheriff-il.roup.com/Auctions?page=1), reconciled against the numbered index. |
 
-## Deferred work in priority order
+## Follow-up implementation
+
+| Original priority | Implemented | Remaining limitation |
+|---|---|---|
+| 2 | [Private county watch](COUNTY_WATCH.md) checks three sheriff schedules, Kane weekly status and three treasurer calendars. | DuPage and LaSalle sheriff access remains restricted. Tax calendars supply dates only. |
+| 3 | [Regional coverage](REGIONAL.md) includes 24 rural counties across seven states in addition to all 34 cities. The audit measures incremental property IDs. | Additional counties and actual road travel times remain open. |
+| 4 | [Parcel checks](PARCELS.md) match supplied PINs against nine GIS layers, identify potential overlaps, compare polygon acreage and refine reliable city placeholders. | Partial sales and outdated parcel boundaries require independent confirmation. |
+| 5 | Dashboard and Markdown separate calendar age, current MLS days and cumulative days. Distressed history tracks listing ID transitions and separates price histories. | Daily observations establish when a listing was last seen. They cannot prove withdrawal dates. |
+| 6 | Successful regional discovery can resume for up to 15 minutes after interruption. Live status and negative checks run again. HomeHarvest calls now have scoped timeouts and latency measurements. | Other modes restart from fresh data. |
+| 7 | [Encrypted local backups](EVIDENCE.md), restore verification, contact redaction and publication checks are in place. | Early public Git objects remain accessible. A second failure domain and independent key custody are still needed. |
+
+## Remaining work in priority order
 
 | Priority | Follow-up | Why it remains open |
 |---|---|---|
 | 1 | Add a licensed second listing feed and measure missed, inactive and incorrectly classified listings on a reviewed sample by town. | Repeated searches of one provider cannot establish complete market coverage. Obtain feed access and a labeled reference set before reporting recall. |
-| 2 | Extend sheriff, tax and foreclosure sources with approved exports for DuPage, LaSalle and DeKalb. | DuPage automated listing access is excluded. Other sources need stable formats, cancellation checks and parcel matching. Keep those leads separate until verified. |
+| 2 | Obtain permitted DuPage and LaSalle sheriff exports and parcel-level tax lists. | DuPage automated listing access is excluded. Other sources need stable formats, cancellation checks and parcel matching. Keep those leads separate until verified. |
 | 3 | Fill geographic gaps in regional cave searches using additional ZIP or county partitions, with a query budget and overlap report. | The installed library treats area queries as named areas. A city hub does not cover every surrounding community. Drive times are straight-line estimates. |
-| 4 | Resolve parcels against county geometry and PINs, especially unnumbered lots, possible double listings and approximate coordinates. | Address-only merging can combine different tracts. City-center distance and text acreage still require review. |
-| 5 | Show elapsed listing age separately from MLS days on market and validate relisting intervals. | The two often disagree. Elapsed time can include withdrawn periods and must not silently change scores. |
-| 6 | Add resumable regional work and timed source-level service checks. | Reusing a partly completed run needs strict data-age limits and a fresh status pass. Full retries currently favor consistency. |
-| 7 | Decide whether to rewrite early public Git history and arrange protected backups for local-only evidence. | Coordinated history replacement affects both repositories and existing clones. No published history was rewritten. |
+| 4 | Reconcile flagged parcel splits, incomplete PIN lists and disputed positions with fresher county records. | Address-only merging can combine different tracts. City-center distance and text acreage still require review. |
+| 5 | Confirm withdrawal intervals using a historical feed where available. | The two often disagree. Elapsed time can include withdrawn periods and must not silently change scores. |
+| 6 | Extend interruption recovery beyond regional discovery if retries become costly. | Reusing a partly completed run needs strict data-age limits and a fresh status pass. Full retries currently favor consistency. |
+| 7 | Coordinate any early Git history replacement and independent backup storage. | Coordinated history replacement affects both repositories and existing clones. No published history was rewritten. |
 | 8 | Consider an always-on runner if the collecting device cannot stay available. | The current schedule uses the local checkout, credentials and private history. A hosted runner would need equivalent isolation and protected state. |
 
 See [Operations](OPERATIONS.md), [Verification](VERIFICATION.md) and [Publishing](PUBLISHING.md) for the current workflow.

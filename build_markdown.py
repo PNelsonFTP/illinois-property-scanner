@@ -109,8 +109,8 @@ def header_block(title, count, ts):
 
 def make_table(props, num_offset=1):
     rows = [
-        "| # | Address | City | Area | Price | Type | Distress Tags | DOM | Score | Status | Zillow | Google | Realtor |",
-        "|---|---------|------|------|-------|------|---------------|-----|-------|--------|--------|--------|---------|",
+        "| # | Address | City | Area | Price | Type | Distress Tags | MLS DOM | Cumulative DOM | Days since listed | Score | Status | Zillow | Google | Realtor |",
+        "|---|---------|------|------|-------|------|---------------|-----|-----|-----|-------|--------|--------|--------|---------|",
     ]
     for i, d in enumerate(props, num_offset):
         city, area = fmt_city_area(d)
@@ -118,7 +118,7 @@ def make_table(props, num_offset=1):
             f"| {i} | {table_text(d.get('address', 'Unknown'))} | {table_text(city)} | {table_text(area)} "
             f"| {fmt_price(d.get('list_price'))} | {table_text(d.get('property_type', ''))} "
             f"| {table_text(', '.join(d.get('distress_types', [])) or 'N/A')} "
-            f"| {fmt_dom(d.get('dom'))} | {table_text(d.get('distress_score', 'N/A'))} "
+            f"| {fmt_dom(d.get('dom'))} | {fmt_dom(d.get('cumulative_dom'))} | {fmt_dom(d.get('elapsed_listing_days'))} | {table_text(d.get('distress_score', 'N/A'))} "
             f"| {table_text(d.get('status', 'N/A'))} "
             f"| {fmt_link(d.get('zillow_url'), 'Zillow')} "
             f"| {fmt_link(d.get('google_url'), 'Google')} "
@@ -131,7 +131,7 @@ def make_full_table(props, num_offset=1):
     cols = [
         "#", "Address", "City", "Area", "State", "ZIP", "County", "Type",
         "Price", "Orig Price", "Reductions", "Total Reduced", "$/sqft",
-        "Assessed", "DOM", "Beds", "Baths", "Sqft", "Lot Size",
+        "Assessed", "MLS DOM", "Cumulative DOM", "Days since listed", "Beds", "Baths", "Sqft", "Lot Size",
         "Year Built", "Distress Tags", "Score", "Source", "Status",
         "MLS Status", "Verified At", "Notes", "Zillow", "Google", "Realtor",
     ]
@@ -149,7 +149,7 @@ def make_full_table(props, num_offset=1):
             v("price_reductions", "0"),
             fmt_price(d.get("total_reduced")) if d.get("total_reduced") else "N/A",
             v("price_per_sqft"), fmt_price(d.get("assessed_value")),
-            fmt_dom(d.get("dom")), v("beds"), v("baths"), v("sqft"),
+            fmt_dom(d.get("dom")), fmt_dom(d.get("cumulative_dom")), fmt_dom(d.get("elapsed_listing_days")), v("beds"), v("baths"), v("sqft"),
             v("lot_size"), v("year_built"),
             ", ".join(d.get("distress_types", [])) or "N/A",
             v("distress_score"), v("listing_source"), v("status"),

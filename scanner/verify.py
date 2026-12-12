@@ -15,6 +15,7 @@ from urllib.parse import urljoin, urlparse
 import httpx
 
 from scanner.dedup import normalize_addr
+from scanner.listing_age import CHICAGO, local_day, changed_listing
 from scanner.normalize import _address_parts, _number
 from scanner.status import is_verified_active, normalize_status, source_listing_status
 
@@ -89,7 +90,7 @@ def build_negative_index(raw_records: list[dict[str, Any]]) -> dict[str, str]:
             else:
                 index.setdefault(key, neg)
                 index.sales[key].append((
-                    str(r.get("listing_id") or ""), str(r.get("last_sold_date") or "")[:10]
+                    str(r.get("listing_id") or ""), str(r.get("last_sold_date") or "")
                 ))
     return index
 
@@ -97,16 +98,22 @@ def build_negative_index(raw_records: list[dict[str, Any]]) -> dict[str, str]:
 def _relisted(record: dict[str, Any], sales: list[tuple[str, str]]) -> bool:
     """Only a different, explicitly dated listing after every sale qualifies."""
     listing_id = str(record.get("listing_id") or "")
-    if not listing_id or record.get("listing_date_source") == "last_status_change_date":
+    if not listing_id or record.get("listing_date_source") in ("last_status_change_date", "dom"):
         return False
-    try:
-        listed = date.fromisoformat(str(record.get("list_date") or "")[:10])
-        return bool(sales) and all(
-            prior and listing_id != prior and listed > date.fromisoformat(sold)
-            for prior, sold in sales
-        )
-    except ValueError:
+    listed = local_day(record.get("list_date"))
+    if not sales or not listed or listed > datetime.now(CHICAGO).date():
         return False
+    for prior, sold in sales:
+        if not prior or prior == listing_id:
+            return False
+        try:
+            # Midnight UTC can represent a civil sale date. Never move the
+            # sale one day earlier and mistake a same-day listing for a relist.
+            if listed <= date.fromisoformat(sold[:10]):
+                return False
+        except ValueError:
+            return False
+    return True
 
 
 def check_against_negatives(
@@ -328,12 +335,17 @@ def _index_live_for_sale(
                 # Avoid retaining photos, description, contacts and property
                 # detail blocks for every unrelated home in a fallback city.
                 hit = {k: row.get(k) for k in (
-                    "property_id", "status", "mls_status", "flags", "list_price", "href",
+                    "property_id", "listing_id", "status", "mls_status", "flags", "list_price", "href",
                     "last_update_date", "last_status_change_date", "pending_date", "coming_soon_date",
                 )}
                 hit["source_listing_status"] = source_listing_status(row)
                 if rid:
                     index["by_pid"].setdefault(rid, hit)
+                    # The same property can be marketed simultaneously under
+                    # distinct farm and residential listings. Preserve both.
+                    if hit["listing_id"]:
+                        ident = (rid, str(hit["listing_id"]))
+                        index.setdefault("by_listing", {}).setdefault(ident, hit)
                 if key:
                     index["by_addr"].setdefault(key, hit)
     return index
@@ -341,6 +353,10 @@ def _index_live_for_sale(
 
 def _live_hit(record: dict[str, Any], index: dict) -> dict | None:
     pid = str(record.get("property_id") or "")
+    listing = str(record.get("listing_id") or "")
+    exact = index.get("by_listing", {}).get((pid, listing))
+    if exact:
+        return exact
     if pid and pid in index.get("by_pid", {}):
         return index["by_pid"][pid]
     hit = index.get("by_addr", {}).get(_record_address(record))
@@ -356,7 +372,7 @@ def _reverify_index(properties: list[dict], workers: int) -> dict[str, Any]:
     index = _index_live_for_sale(initial, workers=workers)
     fallback = list(dict.fromkeys(
         locs[1] for p, locs in candidates
-        if len(locs) > 1 and locs[1] not in initial and not _live_hit(p, index)
+        if len(locs) > 1 and locs[1] not in initial and (not _live_hit(p, index) or changed_listing(_live_hit(p, index), p))
     ))
     if fallback:
         _index_live_for_sale(fallback, workers=workers, index=index)
@@ -385,6 +401,8 @@ def match_live_listing(
     if not hit:
         return False, "reverify: not found in current for_sale search", {}
 
+    if changed_listing(hit, record):
+        return False, "reverify: listing ID changed since discovery", {}
     flags = hit.get("flags") or {}
     status = hit.get("status") or ""
     mls = hit.get("mls_status") or ""

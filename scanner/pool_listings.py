@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from scanner.listing_age import listing_metrics
 from scanner.config import PROJECT_ROOT
 from scanner.dedup import deduplicate
 from scanner.fetch import fetch_all_towns
@@ -212,6 +213,7 @@ def compile_pool_listings(
             "total_reduced": rec.get("total_reduced"),
             "price_per_sqft": None,
             "dom": rec.get("dom"),
+            **listing_metrics(rec),
             "beds": rec.get("beds"),
             "baths": rec.get("baths"),
             "sqft": rec.get("sqft"),

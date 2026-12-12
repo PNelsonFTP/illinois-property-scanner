@@ -56,12 +56,37 @@ _SEARCH_FIELDS = """{
 }"""
 
 
+class _TimedRequests:
+    """Restrict timeouts to HomeHarvest's Realtor module, without changing global requests."""
+
+    def __init__(self, original):
+        self.original = original
+
+    def post(self, *args, **kwargs):
+        kwargs.setdefault("timeout", (8, 30))
+        started = time.monotonic()
+        status = "exception"
+        try:
+            response = self.original.post(*args, **kwargs)
+            status = str(response.status_code)
+            return response
+        finally:
+            with _LOCK:
+                _TRANSPORT.append((status, time.monotonic() - started))
+
+    def __getattr__(self, name):
+        return getattr(self.original, name)
+
+
 def _ensure_coming_soon_patch() -> None:
     from homeharvest.core.scrapers.realtor import RealtorScraper
     from homeharvest.core.scrapers.realtor.queries import GENERAL_RESULTS_QUERY
 
     if getattr(RealtorScraper, "_dps_coming_soon_patched", False):
         return
+    from homeharvest.core.scrapers import realtor
+    if not isinstance(realtor.requests, _TimedRequests):
+        realtor.requests = _TimedRequests(realtor.requests)
     original = RealtorScraper._graphql_post
 
     def patched(self, query: str, variables: dict, operation_name: str):
@@ -122,6 +147,7 @@ log = logging.getLogger(__name__)
 _LOCK = threading.Lock()
 _FETCH_HEALTH = dict.fromkeys(("calls", "failed", "empty", "ok", "reused", "retries"), 0)
 _EVENTS: list[dict] = []
+_TRANSPORT: list[tuple[str, float]] = []
 _TRUNCATED: set[str] = set()
 _CACHE: dict[str, Future] | None = None
 _LIMIT = threading.BoundedSemaphore(3)
@@ -132,6 +158,7 @@ def reset_fetch_health() -> None:
     with _LOCK:
         _FETCH_HEALTH.update(dict.fromkeys(_FETCH_HEALTH, 0))
         _EVENTS.clear()
+        _TRANSPORT.clear()
         _TRUNCATED.clear()
 
 
@@ -156,9 +183,21 @@ def get_fetch_health() -> dict[str, int]:
         return dict(_FETCH_HEALTH)
 
 
-def fetch_report() -> dict:
+def record_resumed(event, timestamp):
     with _LOCK:
-        return {"health": dict(_FETCH_HEALTH), "queries": list(_EVENTS),
+        _FETCH_HEALTH["calls"] += 1
+        _FETCH_HEALTH["ok"] += 1
+        _EVENTS.append({**event, "seconds": 0, "resumed_from": timestamp})
+
+
+def fetch_report() -> dict:
+    from collections import Counter
+    with _LOCK:
+        times = sorted(t for _, t in _TRANSPORT)
+        http = {"requests": len(times), "status": dict(Counter(s for s, _ in _TRANSPORT)),
+                "p95_seconds": round(times[int(0.95 * (len(times)-1))], 2) if times else None,
+                "max_seconds": round(times[-1], 2) if times else None}
+        return {"health": dict(_FETCH_HEALTH), "queries": list(_EVENTS), "realtor_http": http,
                 "truncated": sorted(_TRUNCATED)}
 
 

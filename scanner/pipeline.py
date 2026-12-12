@@ -16,6 +16,7 @@ from datetime import datetime
 from pathlib import Path
 
 from scanner.config import load_config
+from scanner.privacy import check_public_files
 from scanner.geo import enabled_towns
 from scanner.status import is_verified_active, is_verified_active_rental
 
@@ -111,6 +112,9 @@ def validate_release(root, *, render=True, full=False, previous=None):
                 if row["acres"] < cfg["min_acres"] or row["miles_from_lake_holiday"] > cfg["radius_miles"]:
                     raise ValueError("Invalid acreage or distance")
     if render:
+        reports = [p.relative_to(root) for p in (root / "distressed-properties").rglob("*.md")
+                   if p.name == "_index.md" or p.read_text().startswith("# Distressed Properties")]
+        check_public_files(root, [*DATASETS, DASHBOARD, *reports])
         html = (root / DASHBOARD).read_text()
         for mode, code in zip(("distressed", *MODES), "DNPLCWSR", strict=True):
             if mode not in records:
@@ -203,11 +207,23 @@ def run_staged(root, argv, *, render):
             stage_inputs(root, stage)
             entry = "from scripts.parallel_full_refresh import run_worker; import sys; sys.exit(run_worker(sys.argv[1:]))"
             try:
-                subprocess.run([sys.executable, "-c", entry, *argv], cwd=stage, check=True, timeout=2700)
+                cache = root / "data/.regional-cache"
+                cache.mkdir(mode=0o700, exist_ok=True)
+                if cache.is_symlink():
+                    raise RuntimeError("Invalid regional checkpoint directory")
+                subprocess.run([sys.executable, "-c", entry, *argv], cwd=stage, check=True, timeout=2700,
+                               env={**os.environ, "SCANNER_REGIONAL_CACHE": str(cache.resolve())})
                 full = "--enable-counties" in argv and not any(a.startswith("--skip-") for a in argv)
                 counts = validate_release(stage, render=render, full=full, previous=root)
                 print("Validated listing counts", counts)
                 promote(root, stage, render=render)
+                # No checkpoint from a successful run is eligible in another collection.
+                for path in cache.glob("*.json"):
+                    if re.fullmatch(r"[0-9a-f]{64}\.json", path.name):
+                        try:
+                            path.unlink(missing_ok=True)
+                        except OSError:
+                            pass  # Prior release digest already invalidates it.
             except BaseException:
                 for report in (stage / "data/audit").glob("fetch-*.json"):
                     (root / "data/audit").mkdir(exist_ok=True)

@@ -9,7 +9,7 @@ The primary feed is Realtor.com through HomeHarvest. Repeating a lookup checks f
 - Sold checks default to 90 days. Pending checks query current pending and contingent inventory without a date sort because the installed library adds an unsupported sort when a window is specified. Pending evidence takes priority. An older sale can be superseded by a later, explicitly dated listing with a different listing ID.
 - Match by property ID and normalized unit-aware address. An unnumbered road name cannot eliminate unrelated parcels. A conflicting property ID blocks an address-only fallback on recheck.
 - Full rechecks use current for-sale searches by ZIP, then city and state for misses. They bypass the discovery cache. Missing required coverage aborts the run. Listing page rate limits and access blocks are inconclusive.
-- County CSV matches require a unique active source row with the same address, city and ZIP. Unmatched notices remain local. Public data excludes imported notes and parcel IDs.
+- County CSV matches require a unique active source row with the same address, city and ZIP. Unmatched notices remain local. Public data excludes notes and parcel IDs from manual CSVs. The land view can include parcel IDs supplied in structured public listing data.
 
 | Mode | Checks in the full workflow |
 |---|---|
@@ -25,3 +25,11 @@ The primary feed is Realtor.com through HomeHarvest. Repeating a lookup checks f
 ## Release checks
 
 The staged worker rejects partial discovery errors, empty configured residential geography, missing negative inventory and unverified records. The release check reconciles counts, freshness of mode files, duplicate IDs, statuses, acreage, pre-market separation, dashboard row identity and Markdown coverage. Each daily delta compares the same mode with its previous dataset. Changed matching rules can generate additions or removals without any market event.
+
+## Listing age and transitions
+
+Current MLS DOM comes from the exact Days on Market field. Cumulative DOM is stored and displayed separately, and never substitutes for current DOM. Elapsed days use Chicago calendar dates and a genuine list date. An estimated status-change date does not establish listing age. The current DOM alone contributes the market-time component of the score.
+
+Different listing IDs for the same property do not produce a price cut. Distressed histories begin a separate price and DOM series when the listing ID changes. A later listing requires a new list date after the previous verified observation. The interval is the number of days since that observation. No offline or withdrawal duration is inferred. Older history mixed cumulative and current observations, so only explicitly typed current DOM is charted.
+
+The live lookup keeps distinct listing IDs for the same property, including farms marketed in multiple categories. A different listing alone cannot reverify an earlier listing. Sold negatives can be superseded only by a distinct, dated, current listing after every recorded sale. Pending or contingent status still takes precedence.

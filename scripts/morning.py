@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -21,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scanner.pipeline import DATASETS, DASHBOARD, generated_areas, validate_release
+from scanner.privacy import check_public_files
+from scripts.evidence_backup import backup
+from scripts.review_report import write_review
 
 PAGES = "https://pnelsonftp.github.io/illinois-property-scanner/"
 REMOTES = {
@@ -97,6 +102,7 @@ def publish(base):
     files = release_files()
     if any((ROOT / path).is_symlink() for path in files):
         raise RuntimeError("Refusing to stage a symlink")
+    check_public_files(ROOT, files)
     git("add", "--", *files)
     if not git("diff", "--cached", "--name-only"):
         raise RuntimeError("No new scan artifacts")
@@ -126,16 +132,32 @@ def main():
     if args.validate:
         print(validate_release(ROOT, full=True))
         return
-    base = preflight() if args.publish else None
+    with (ROOT / "data/.morning.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Morning collection already in progress") from None
+        collect(args.publish)
+
+
+def county_watch():
+    try:
+        return subprocess.run([sys.executable, "scripts/sheriff_watch.py"], cwd=ROOT, timeout=180).returncode
+    except subprocess.TimeoutExpired:
+        print("Private county watch timed out")
+        return 1
+
+
+def collect(publish_results):
+    base = preflight() if publish_results else None
     subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT, check=True, timeout=180)
     audit = ROOT / "data/audit"
     audit.mkdir(parents=True, exist_ok=True)
     start = datetime.now(ZoneInfo("America/Chicago"))
-    # Sheriff notices are independent leads and never enter the publication set.
-    watch = subprocess.run([sys.executable, "scripts/sheriff_watch.py"], cwd=ROOT)
     log = audit / f"morning-{start:%Y%m%d-%H%M%S}.log"
     print(f"Private scan log {log}", flush=True)
-    with log.open("w") as stream:
+    with ThreadPoolExecutor(max_workers=1) as executor, log.open("w") as stream:
+        watch = executor.submit(county_watch)
         result = subprocess.run([sys.executable, "scan.py", "refresh", "full"], cwd=ROOT,
                                 stdout=stream, stderr=subprocess.STDOUT)
     if result.returncode:
@@ -146,10 +168,14 @@ def main():
         raise RuntimeError("No fresh run metadata")
     print(json.dumps({"counts": counts, "changes": meta["changes"],
                       "seconds": meta["seconds"], "source_caps": meta["source_caps"]}))
-    if args.publish:
+    # Verify encrypted local evidence before releasing listings. Private notices
+    # have independent coverage and are never part of the public commit.
+    write_review()
+    backup()
+    if publish_results:
         publish(base)
-    if watch.returncode:
-        raise RuntimeError("MLS run succeeded but the independent Kendall auction check was incomplete")
+    if watch.result():
+        raise RuntimeError("MLS run succeeded but the independent county records check was incomplete")
 
 
 if __name__ == "__main__":
