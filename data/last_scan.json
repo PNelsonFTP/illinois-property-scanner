@@ -1,55 +1,57 @@
 {
-  "scan_date": "December 11, 2026",
-  "scan_time": "7:02 AM CST",
-  "total_properties": 50,
+  "scan_date": "December 12, 2026",
+  "scan_time": "11:22 AM CST",
+  "started_at": "2026-12-12T17:22:04.104235+00:00",
+  "finished_at": "2026-12-12T17:25:31.965549+00:00",
+  "total_properties": 56,
   "stats": {
-    "live_normalized": 1910,
-    "negative_check_inventory": 716,
-    "rejected_no_distress": 234,
-    "rejected_weak_composite": 95,
-    "rejected_renovated_flip": 83,
-    "accepted_pre_dedup": 50,
-    "rejected_small_vacant_lot": 76,
-    "rejected_out_of_zone": 1360,
+    "live_normalized": 1944,
+    "negative_check_inventory": 1081,
+    "accepted_pre_dedup": 56,
+    "rejected_no_distress": 239,
+    "rejected_renovated_flip": 80,
     "rejected_missing_address": 12,
+    "rejected_weak_composite": 90,
+    "rejected_out_of_zone": 1390,
+    "rejected_small_vacant_lot": 77,
     "duplicates_merged": 0,
-    "final_count": 50,
-    "reverify_kept": 50,
+    "final_count": 56,
+    "reverify_kept": 56,
     "reverify_rejected": 0,
-    "pool_listings": 97,
-    "large_land": 40,
-    "caves_listings": 7,
-    "wheaton_listings": 56,
+    "pool_listings": 95,
+    "large_land": 77,
+    "caves_listings": 9,
+    "wheaton_listings": 57,
     "coming_soon": 0,
     "apartments_rent": 210,
-    "new_listings_7d": 114
+    "new_listings_7d": 108
   },
-  "live_fetched": 2626,
-  "parallel_groups": [
-    [
-      "Wheaton",
-      "Oswego"
-    ],
-    [
-      "Sandwich",
-      "Somonauk",
-      "Lake Holiday"
-    ],
-    [
-      "Leland",
-      "Earlville",
-      "Waterman",
-      "Sheridan"
-    ],
-    [
-      "Yorkville",
-      "Plano",
-      "Hinckley"
-    ]
-  ],
+  "live_fetched": 3025,
+  "workers": 3,
+  "counties": true,
+  "fetch_health": {
+    "calls": 309,
+    "failed": 0,
+    "empty": 52,
+    "ok": 257,
+    "reused": 15,
+    "retries": 16
+  },
+  "source_caps": [],
+  "seconds": {
+    "discovery": 40.25,
+    "distressed": 4.78,
+    "pool_listings": 0.15,
+    "large_land": 31.74,
+    "caves_listings": 117.78,
+    "wheaton_listings": 1.8,
+    "coming_soon": 4.18,
+    "apartments_rent": 7.08,
+    "new_listings": 0.08
+  },
   "changes": {
-    "newly_active": 1,
-    "removed": 2,
+    "newly_active": 9,
+    "removed": 3,
     "price_cuts": 0
   }
 }
