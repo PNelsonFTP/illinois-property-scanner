@@ -28,6 +28,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
+import gzip
 import json
 import logging
 import subprocess
@@ -50,7 +52,6 @@ from scanner.config import PROJECT_ROOT, ensure_dirs, load_config
 from scanner.fetch import (
     fetch_all_towns,
     get_fetch_health,
-    is_fetch_catastrophic,
     save_raw,
 )
 from scanner.geo import enabled_towns
@@ -140,13 +141,13 @@ def _run_new_listings(
     ]
     # Full town+ZIP for_sale is already on the distress path — reuse it so we
     # don't depend on Realtor past_days (drops null list_date rows).
-    if len(usable_extra) >= 50:
+    if usable_extra:
         log.info(
             "Compiling new listings from %d already-fetched for-sale records (last %d days)",
             len(usable_extra),
             days,
         )
-        raw = usable_extra
+        raw = extra_raw
     else:
         log.info("Fetching ALL new listings (last %d days, geo only)...", days)
         raw = fetch_new_listings(
@@ -158,7 +159,7 @@ def _run_new_listings(
         save_raw(raw, label=f"new-listings-{days}d")
     previous_new = load_new_listings()
     records, stats = compile_new_listings(raw, config=config, days=days)
-    save_new_listings(records)
+    save_new_listings(records, days=days)
     attach_mode_changes("new_listings", records, previous_new)
     print_new_listings_summary(records, stats, days=days)
     return records, stats
@@ -230,7 +231,7 @@ def _run_large_land(
     stats["final_count"] = len(kept)
     for i, record in enumerate(kept):
         record["id"] = i + 1
-    save_large_land(kept)
+    save_large_land(kept, config=config)
     print_large_land_summary(kept, stats)
     return kept, stats
 
@@ -555,7 +556,7 @@ def main(argv: list[str] | None = None) -> int:
         with open(compiled_path) as f:
             properties = json.load(f)
         raw_records = _load_latest_raw()
-        previous = list(properties)
+        previous = copy.deepcopy(properties)
         kept, rejected = reverify_properties(
             properties,
             raw_records=raw_records,
@@ -569,10 +570,10 @@ def main(argv: list[str] | None = None) -> int:
         for i, p in enumerate(kept):
             p["id"] = i + 1
         changes = detect_changes(kept, previous)
-        save_change_report(changes)
-        archive_compiled_snapshot(kept)
+        change_file = save_change_report(changes)
+        archive_compiled_snapshot(kept, change_file=change_file)
         save_compiled(kept)
-        _write_meta(scan_date, scan_time, kept, {"reverify_kept": len(kept), "reverify_rejected": len(rejected)}, 0)
+        _write_meta(scan_date, scan_time, kept, {"reverify_kept": len(kept), "reverify_rejected": len(rejected)}, 0, changes)
         print_summary(kept, {"reverify_kept": len(kept), "reverify_rejected": len(rejected)})
         if not args.no_markdown:
             rebuild_outputs(scan_date, scan_time)
@@ -583,15 +584,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.verify_only or args.raw_file:
         raw_path = args.raw_file
         if not raw_path:
-            candidates = sorted((PROJECT_ROOT / "data" / "raw").glob("realtor-live-*.json"), reverse=True)
+            candidates = _raw_candidates()
             if not candidates:
                 log.error("No raw data found. Run a full scan first.")
                 return 1
             raw_path = candidates[0]
         log.info("Loading raw data from %s", raw_path)
-        with open(raw_path) as f:
-            payload = json.load(f)
-        live_records = payload.get("records", payload if isinstance(payload, list) else [])
+        payload = _read_raw(raw_path)
+        live_records = payload if isinstance(payload, list) else payload["records"]
     else:
         towns = enabled_towns(config, include_optional=include_optional)
         log.info(
@@ -602,14 +602,14 @@ def main(argv: list[str] | None = None) -> int:
         live_records = fetch_all_towns(
             config, include_optional=include_optional, towns_filter=towns_filter,
         )
-        save_raw(live_records)
         health = get_fetch_health()
-        if is_fetch_catastrophic(live_records):
+        if health["failed"] or not any(not r.get("_negative_check") for r in live_records):
             log.error(
                 "Aborting: catastrophic fetch (failed=%d empty=%d usable=0)",
                 health["failed"], health["empty"],
             )
             return 1
+        save_raw(live_records)
 
     previous = load_previous_compiled()
 
@@ -618,8 +618,21 @@ def main(argv: list[str] | None = None) -> int:
         live_records,
         include_legacy=include_legacy,
         include_public_records=include_public,
+        write_audit=not (args.verify_only or args.raw_file),
         config=config,
     )
+
+    if args.verify_only or args.raw_file:
+        # A replay is historical evidence, never a fresh scan.
+        preview = PROJECT_ROOT / "data" / "preview" / "distressed.json"
+        preview.parent.mkdir(parents=True, exist_ok=True)
+        fetched_at = payload.get("fetched_at") if isinstance(payload, dict) else None
+        for row in final:
+            row.update(verified_at=fetched_at, last_seen_active_at=fetched_at,
+                       verification_source="offline-replay")
+        save_compiled(annotate_staleness(final), preview)
+        print_summary(final, stats)
+        return 0
 
     # --- Post-compile reverify ---
     do_reverify = (
@@ -646,8 +659,8 @@ def main(argv: list[str] | None = None) -> int:
 
     final = annotate_staleness(final, stale_hours=scan_cfg.get("stale_hours", 48))
     changes = detect_changes(final, previous)
-    save_change_report(changes)
-    archive_compiled_snapshot(final)
+    change_file = save_change_report(changes)
+    archive_compiled_snapshot(final, change_file=change_file)
     save_compiled(final)
     _write_meta(scan_date, scan_time, final, stats, len(live_records), changes)
 
@@ -683,6 +696,7 @@ def main(argv: list[str] | None = None) -> int:
     if do_pool:
         pool_records, _pool_stats = _run_pool_listings(
             config,
+            raw_records=live_records,
             include_optional=include_optional,
             towns_filter=towns_filter,
         )
@@ -740,20 +754,33 @@ def main(argv: list[str] | None = None) -> int:
         apt_records, _apt_stats = _run_apartments_rent(config)
         stats["apartments_rent"] = len(apt_records)
 
-    if not args.no_markdown and final:
+    _write_meta(scan_date, scan_time, final, stats, len(live_records), changes)
+    if not args.no_markdown:
         rebuild_outputs(scan_date, scan_time)
         log.info("Dashboard: file://%s", PROJECT_ROOT / "dashboard" / "distressed-property-dashboard.html")
 
     return 0
 
 
+def _raw_candidates() -> list[Path]:
+    # Prefixes differ for parallel vs sequential. UTC suffix determines recency.
+    raw = PROJECT_ROOT / "data" / "raw"
+    return sorted([*raw.glob("realtor-live-*.json"), *raw.glob("realtor-live-*.json.gz")],
+                  key=lambda path: path.name.split(".")[0][-15:], reverse=True)
+
+
+def _read_raw(path: Path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def _load_latest_raw() -> list:
-    candidates = sorted((PROJECT_ROOT / "data" / "raw").glob("realtor-live-*.json"), reverse=True)
+    candidates = _raw_candidates()
     if not candidates:
         return []
-    with open(candidates[0]) as f:
-        payload = json.load(f)
-    return payload.get("records", [])
+    payload = _read_raw(candidates[0])
+    return payload if isinstance(payload, list) else payload["records"]
 
 
 def _write_meta(scan_date, scan_time, final, stats, live_fetched, changes=None):

@@ -64,7 +64,7 @@ def _normalize_row(row: dict[str, Any], *, source_file: str) -> dict[str, Any] |
         "listing_source": "public-record",
         "distress_types": ["public-record"],
         "distress_keywords": ["public-record", source],
-        "status": "Active",
+        "status": "Unverified public record",
         "mls_status": "",
         "property_type": property_type,
         "list_price": list_price,

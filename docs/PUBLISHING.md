@@ -1,51 +1,20 @@
-# Publishing to GitHub Pages
+# Publishing and recovery
 
-GitHub Pages is the **primary** place to view results. Do not rely on a local `http.server` unless you explicitly want one for debugging.
+[GitHub Pages dashboard](https://pnelsonftp.github.io/illinois-property-scanner/dashboard/distressed-property-dashboard.html)
 
-## Live URLs
+| Remote | Destination | Role |
+|---|---|---|
+| origin | [distressed-property-scanner](https://github.com/PNelsonFTP/distressed-property-scanner) | Private mirror |
+| public | [illinois-property-scanner](https://github.com/PNelsonFTP/illinois-property-scanner) | Public Pages source |
 
-- Site root: https://pnelsonftp.github.io/illinois-property-scanner/
-- Dashboard: https://pnelsonftp.github.io/illinois-property-scanner/dashboard/distressed-property-dashboard.html
+The standard command is `.venv/bin/python scripts/morning.py --publish`. Both remotes must be configured with the repository HTTPS URLs ending in `.git`. The job checks for a clean, synchronized main branch, runs tests and a full scan, validates, then commits only the eight datasets, latest change digest, scan metadata, generated Markdown and dashboard HTML. It pushes the mirror first, then Pages, checks both branch tips and verifies the served HTML against the SHA-256 of the committed blob.
 
-`index.html` redirects the root to the dashboard.
+Private data stays in ignored paths. Do not stage raw snapshots, audit logs, sheriff watch files, CSV imports, previews, local history or credentials. The mirror receives the same Git commits as the public site. Use separate protected backup storage for local-only evidence.
 
-## Remotes
+## Partial push or stale site
 
-| Remote | Repository | Purpose |
-|--------|------------|---------|
-| `public` | `PNelsonFTP/illinois-property-scanner` | Public Pages source |
-| `origin` | `PNelsonFTP/distressed-property-scanner` | Private mirror |
+1. Inspect `git status --short --branch`, `git log -3 --oneline` and `git ls-remote REMOTE refs/heads/main` for each remote. Review differences before proceeding. Git cannot update two hosted repositories as one transaction.
+2. If a validated release commit is already present locally and just one remote is behind, verify the commit contents and that it is a fast-forward. Retry only that remote with `git push REMOTE HEAD:main`. Never force-push a scheduled update. If histories diverge, stop and reconcile before releasing.
+3. For a stale site, run `.venv/bin/python scripts/morning.py --verify-pages`. Check GitHub Pages deployment status if the HTML comparison still fails. A successful push alone does not verify deployment.
 
-After a refresh that should go live:
-
-```bash
-git add v2_compiled.json data/*.json dashboard/ distressed-properties/ data/last_scan.json
-# plus any docs/code you intend to ship
-git commit -m "Refresh live scan data and publish via GitHub Pages."
-git push public HEAD:main
-git push origin HEAD:main
-```
-
-Confirm Pages shows the new `Scan:` timestamp (may take a minute for CDN).
-
-## Artifacts usually committed
-
-- `v2_compiled.json`
-- `data/new_listings_7d.json`, `data/pool_listings.json`, `data/large_land.json`, `data/last_scan.json`
-- `dashboard/distressed-property-dashboard.html`
-- `distressed-properties/**` (distressed markdown export)
-- `index.html`, `.nojekyll` (Pages plumbing)
-
-## Usually not committed (gitignored)
-
-- `data/raw/` — timestamped fetch dumps
-- `data/history/` — compiled snapshots & change JSON
-- `data/audit/` — rejection audits
-
-## Preferred refresh before publish
-
-```bash
-.venv/bin/python scripts/parallel_full_refresh.py --workers 3 --enable-counties
-```
-
-This rebuilds all four modes and the dashboard in one run.
+For code changes, review the source and tests separately. The scheduled job never commits code changes.

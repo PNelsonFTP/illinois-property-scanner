@@ -1,55 +1,27 @@
-# Verification pipeline
+# Listing verification
 
-Goal: publish only listings that still look **actively for sale**, not pending/sold/off-market.
+The primary feed is Realtor.com through HomeHarvest. Repeating a lookup checks freshness but does not constitute independent-source corroboration. Alternate search links help an operator cross-check a property.
 
-## Layers
+## Discovery and status
 
-### 1. Fetch-time filters
+- City and ZIP searches are merged in configuration order. A foreclosure-specific hit supplements a broader hit. Active, sold and pending observations for the same ID remain distinct. County passes run once per scan.
+- Reject incompatible or missing statuses, negative flags, active-under-contract evidence, incompatible source listing statuses and unresolved pending dates. Keep pre-market and rental inventory separate.
+- Sold checks default to 90 days. Pending checks query current pending and contingent inventory without a date sort because the installed library adds an unsupported sort when a window is specified. Pending evidence takes priority. An older sale can be superseded by a later, explicitly dated listing with a different listing ID.
+- Match by property ID and normalized unit-aware address. An unnumbered road name cannot eliminate unrelated parcels. A conflicting property ID blocks an address-only fallback on recheck.
+- Full rechecks use current for-sale searches by ZIP, then city and state for misses. They bypass the discovery cache. Missing required coverage aborts the run. Listing page rate limits and access blocks are inconclusive.
+- County CSV matches require a unique active source row with the same address, city and ZIP. Unmatched notices remain local. Public data excludes imported notes and parcel IDs.
 
-- `exclude_pending=True` on for-sale HomeHarvest queries (`config.yaml` → `scan.exclude_pending`).
-- Separate **sold** and **pending** inventories are fetched and tagged `_negative_check` (not published as inventory).
+| Mode | Checks in the full workflow |
+|---|---|
+| Distressed | Status, town, score, composite rule, sold and pending, fresh lookup, optional detail URL |
+| New and pool listings | Same-run city, ZIP and county inventory with sold and pending checks, plus recency or pool evidence |
+| Large land | Configured county and hub searches, acreage and distance, negative inventory, fresh lookup |
+| Caves and bunkers | Regional feature evidence, distance band, negative checks for matching hubs, fresh lookup |
+| Wheaton | City and two ZIPs, sold and pending for all three, fresh lookup |
+| Coming soon | Dedicated filter with explicit pre-market evidence, quarantined from active modes |
+| Apartments | Rental status, property type and rental geography |
+| Sheriff watch | Independent, private lead list. No MLS availability claim |
 
-### 2. MLS status gate (`scanner/status.py`)
+## Release checks
 
-`is_verified_active()` rejects:
-
-- `flags.is_pending` / `flags.is_contingent`
-- Inactive MLS/status strings (sold, pending, contingent, under contract, expired, withdrawn, cancelled, off market, coming soon, …)
-- Configurable extras via `inactive_statuses` in `config.yaml`
-
-### 3. Compile-time negatives (`scanner/verify.py`)
-
-Compiled candidates are checked against the sold/pending index from the same (or provided) raw fetch. Address-key matching is used; property-id matching is preferred where available.
-
-### 4. Post-compile reverify (distressed path)
-
-On full `scan.py` / `parallel_full_refresh.py` distressed compile:
-
-- Batch re-fetch current for-sale by location
-- Optional listing URL probes (`scan.check_listing_urls`)
-- Consensus / staleness annotation (`scanner/audit.py`)
-
-**Note:** Pool and large-land modes currently call `reverify_properties(..., do_reverify=False, check_urls=False)` and rely on the negative inventory from their fetch. Distressed mode gets the deepest reverify.
-
-### 5. Audits & changes
-
-- Rejection audits: `data/audit/rejections-*-latest.json` (gitignored)
-- Change detection vs prior distressed compile: newly active / removed / price cuts
-- Staleness flag when `verified_at` is older than `scan.stale_hours`
-
-## Mode differences
-
-| Mode | Sold/pending negatives | Live re-fetch reverify | URL checks |
-|------|------------------------|------------------------|------------|
-| Distressed | Yes | Yes (full path) | Yes (when enabled; often 429/inconclusive) |
-| New 7d | Via its fetch | No deep pass | No |
-| Pools | Via residential raw | No | No |
-| Large land | Via land fetch | No | No |
-| Caves / bunkers | Via caves hub fetch (all hubs) | No | No |
-| Wheaton for-sale | Via Wheaton city + ZIP fetch | Live reverify when enabled in scan path | No |
-
-## Operator tips
-
-- Use `python scan.py --reverify-only` for a status-only distressed pass.
-- If URL checks return widespread HTTP 429, treat them as inconclusive — do not assume links are dead.
-- Prefer `parallel_full_refresh.py` for production refreshes so reverify runs once on the merged set.
+The staged worker rejects partial discovery errors, empty configured residential geography, missing negative inventory and unverified records. The release check reconciles counts, freshness of mode files, duplicate IDs, statuses, acreage, pre-market separation, dashboard row identity and Markdown coverage. Each daily delta compares the same mode with its previous dataset. Changed matching rules can generate additions or removals without any market event.

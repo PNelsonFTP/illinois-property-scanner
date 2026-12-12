@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 import time
 from collections import Counter
@@ -94,6 +95,8 @@ def classify_rent_area(record: dict[str, Any]) -> str | None:
     """Assign Wheaton or Somonauk / Lake Holiday. Sandwich stays out unless Lake Holiday."""
     city = (record.get("city") or "").strip().lower()
     zip_code = str(record.get("zip") or "").strip()[:5]
+    if (record.get("state") or "IL").strip().upper() not in {"IL", "ILLINOIS"}:
+        return None
 
     if zip_code and zip_code in _WHEATON_ZIPS:
         return AREA_WHEATON
@@ -102,16 +105,39 @@ def classify_rent_area(record: dict[str, Any]) -> str | None:
             return None
         return AREA_WHEATON
 
+    if zip_code and zip_code not in _LAKE_HOLIDAY_ZIPS:
+        return None
     if is_lake_holiday_area(record):
         return AREA_SOMONAUK_LH
 
-    if city == "somonauk" or (zip_code and zip_code in _SOMONAUK_ZIPS and city != "sandwich"):
-        return AREA_SOMONAUK_LH
-
-    if zip_code == "60552" and city not in {"sandwich", "sheridan", "plano", "yorkville"}:
+    if city == "somonauk" or (
+        zip_code in _SOMONAUK_ZIPS and city not in {"sandwich", "sheridan", "plano", "yorkville"}
+    ):
         return AREA_SOMONAUK_LH
 
     return None
+
+
+def _monthly_rent_range(raw: dict[str, Any]) -> tuple[float | None, float | None]:
+    """Retain building-level ranges without labeling a minimum as the unit's price."""
+    def price(value: Any) -> float | None:
+        try:
+            amount = float(str(value).replace(",", "").strip().lstrip("$"))
+        except (TypeError, ValueError):
+            return None
+        return amount if math.isfinite(amount) and amount > 0 else None
+
+    low, high = price(raw.get("list_price_min")), price(raw.get("list_price_max"))
+    if low is not None and high is not None and low > high:
+        low, high = None, None
+    if low is None and high is None:
+        prices = [
+            amount for unit in raw.get("units") or []
+            if isinstance(unit, dict) and (amount := price(unit.get("list_price"))) is not None
+        ]
+        if prices:
+            low, high = min(prices), max(prices)
+    return low, high
 
 
 def _within_area_radius(record: dict[str, Any], area: str, config: dict) -> bool:
@@ -194,7 +220,7 @@ def compile_apartments_rent(
             continue
 
         rec = normalize_realtor_record(raw)
-        rec["_listing_type_query"] = raw.get("_listing_type_query") or "for_rent"
+        rec["_listing_type_query"] = raw.get("_listing_type_query") or raw.get("listing_type")
         stats["normalized"] += 1
 
         if not is_apartment_rental(rec):
@@ -228,8 +254,10 @@ def compile_apartments_rent(
 
         coord_info = extract_coords_with_source(raw) or extract_coords_with_source(rec)
         county = rec.get("county") or (
-            "DuPage" if area == AREA_WHEATON else "DeKalb"
+            "DuPage" if area == AREA_WHEATON else
+            "LaSalle" if is_lake_holiday_area(rec) else "DeKalb"
         )
+        low, high = _monthly_rent_range(raw)
         entry = {
             "address": rec.get("address", ""),
             "city": rec.get("city", ""),
@@ -240,6 +268,8 @@ def compile_apartments_rent(
             "rent_area": area,
             "property_type": rec.get("property_type", "Apartment"),
             "list_price": rec.get("list_price"),
+            "list_price_min": low,
+            "list_price_max": high,
             "original_list_price": rec.get("original_list_price"),
             "price_reductions": rec.get("price_reductions") or 0,
             "total_reduced": rec.get("total_reduced"),
@@ -251,6 +281,7 @@ def compile_apartments_rent(
             "lot_size": rec.get("lot_size", ""),
             "year_built": rec.get("year_built"),
             "list_date": rec.get("list_date"),
+            "listing_date_source": rec.get("listing_date_source"),
             "status": rec.get("mls_status") or rec.get("status") or "for_rent",
             "mls_status": rec.get("mls_status", ""),
             "listing_source": rec.get("listing_source") or "Realtor.com",
@@ -259,6 +290,7 @@ def compile_apartments_rent(
             "notes": (rec.get("notes") or "")[:500],
             "property_id": rec.get("property_id"),
             "listing_id": rec.get("listing_id"),
+            "coords_source": coord_info[2] if coord_info else None,
             "lat": rec.get("lat") if rec.get("lat") is not None else (
                 coord_info[0] if coord_info else None
             ),

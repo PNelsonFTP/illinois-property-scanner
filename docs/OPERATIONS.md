@@ -1,95 +1,50 @@
-# Operations & CLI
+# Operator runbook
 
-## Named refresh profiles
+## Daily collection
 
-```bash
-python scan.py refresh quick   # reverify distressed + new listings
-python scan.py refresh daily   # parallel discovery, no county sweeps
-python scan.py refresh full    # parallel + counties + public-record CSV + all modes
-```
-
-Profiles are defined in `config.yaml` under `refresh_profiles`:
-
-| Profile | Intent |
-|---------|--------|
-| `quick` | Reverify distressed + refresh new listings |
-| `daily` | Parallel full discovery (no county sweeps) |
-| `full` | Parallel + counties + public-record CSV + all modes |
-
-## Recommended daily / full refresh
+Use the project root and `.venv/bin/python`. A full run with publication is one command.
 
 ```bash
-.venv/bin/python scan.py refresh full
-# or directly:
-.venv/bin/python scripts/parallel_full_refresh.py --workers 3 --enable-counties --include-public-records
+.venv/bin/python scripts/morning.py --publish
 ```
 
-What it does:
+1. The publisher requires a clean `main` matching both configured remote branches. It checks the remote URLs and runs the offline tests first.
+2. The separate [Kendall sheriff-sale index](https://kendallcountysheriff-il.roup.com/Auctions?page=1) is checked for future sales. It reconciles the advertised total against distinct auction IDs across numbered pages. The local report records errors, skipped sources and coverage. A sheriff-watch failure is reported separately after the MLS process.
+3. The full profile collects all eight modes, all enabled targets, city and ZIP searches, five residential county sweeps, dedicated land and regional searches, sold and pending checks, and manual CSV matches. Review [verification](VERIFICATION.md).
+4. A temporary directory on the same volume holds all writes until validation passes. A worker has 45 minutes. A failure leaves previously published files in place. Logs and fetch reports are local under `data/audit/`.
+5. Both Git remotes and the actual HTML served by Pages are verified. See [Publishing](PUBLISHING.md).
 
-1. Parallel distress discovery by town groups (optional towns forced on)
-2. Merge → compile → full reverify + URL checks (+ public CSV when enabled)
-3. Dedicated pool listings fetch/compile (city + ZIP)
-4. Dedicated large-land fetch/compile
-5. Dedicated caves/bunkers fetch/compile (ZIP 60189 ring)
-6. Dedicated Wheaton for-sale fetch/compile (all active; live reverify)
-7. Parallel new-listings fetch/compile (city + ZIP; counties when enabled)
-8. Coming-soon fetch/compile (quarantined; not merged into for-sale modes)
-9. Dedicated apartments-for-rent fetch/compile (Wheaton + Somonauk / Lake Holiday)
-10. Rebuild markdown + dashboard
+The 6 AM America/Chicago schedule runs through Codex on the configured Mac. Keep the device available with Codex running, working Git credentials, network access and the checkout intact. A fresh clone needs its own schedule if it replaces that device. Avoid overlapping schedules.
 
-Flags:
+## Commands
 
-- `--workers N` — parallel town-group workers (default 3)
-- `--enable-counties` — turn on county sweeps for this run
-- `--include-public-records` — merge `data/public_records/*.csv`
-- `--skip-new-listings` / `--skip-large-land` / `--skip-pool-listings` / `--skip-caves` / `--skip-wheaton` / `--skip-coming-soon` / `--skip-apartments`
-- `--no-markdown` — skip rebuild
-- `--new-days N` — new-listings window
+| Operation | Command after `.venv/bin/python` |
+|---|---|
+| Tests, watch and full refresh without publication | `scripts/morning.py` |
+| Check a completed full release without a new fetch | `scripts/morning.py --validate` |
+| Compare deployed HTML with current Git commit | `scripts/morning.py --verify-pages` |
+| Check local history against Git | `scripts/reconcile_history.py` |
+| Recover initial Git baseline and private historical replays | `scripts/reconcile_history.py --restore-baseline` |
+| Refresh local sheriff leads only | `scripts/sheriff_watch.py` |
+| Staged full MLS run without Git or sheriff checks | `scan.py refresh full` |
+| Staged scan without residential county sweeps | `scan.py refresh daily` |
+| Status recheck plus new listings only | `scan.py refresh quick` |
+| Replay latest residential raw file into local preview | `scan.py --verify-only` |
+| Replay a specific .json or .json.gz snapshot | `scan.py --raw-file PATH` |
+| Analyze legacy data separately | `v2_compile.py` |
 
-Then publish: [PUBLISHING.md](PUBLISHING.md).
+The recovery command expects the original full Git history. Replays are private historical candidates. They do not claim current availability, update the dashboard or change the pricing timeline.
 
-## Coverage notes
+## Diagnostic workflows
 
-- **Optional towns:** Leland, Earlville, Waterman, Sheridan, Yorkville (60560), Plano (60545), Hinckley (60520) — rural 6 mi when `include_optional_towns` is on.
-- **Oswego ZIPs:** 60543 + 60538.
-- **County sweeps:** DeKalb, LaSalle, Kendall, Grundy, Lee (when `--enable-counties` / full profile).
+`scan.py` also supports sequential and single-mode runs. See `scan.py --help`. Single-mode and town-filtered runs write only diagnostic subsets and can replace their corresponding files. They do not have the staged publisher's full validation. Run those in a scratch copy when retaining the production baseline matters. The normal morning command rejects uncommitted changes.
 
-## Public-record CSV import
+Direct parallel runs support `--workers 1` through `--workers 4`, `--new-days N`, `--enable-counties`, `--include-public-records`, `--no-markdown` and mode skip flags. The default of three workers also bounds the regional passes. A complete release requires all modes, both renderers and the configured checks.
 
-Drop tax/sheriff/off-MLS candidates into `data/public_records/*.csv` (see README there). Empty directory = no-op. Loaded on `full` profile / `--include-public-records`.
+## Handling incomplete results
 
-## Sequential `scan.py`
-
-Useful for mode-only work or debugging.
-
-```bash
-python scan.py                              # full sequential (legacy off by default)
-python scan.py --include-legacy             # opt in to curated v2-*.json
-python scan.py --new-listings-only --include-optional
-python scan.py --pool-listings-only --include-optional
-python scan.py --large-land-only
-python scan.py --caves-only
-python scan.py --wheaton-only
-python scan.py --apartments-only
-python scan.py --reverify-only
-python scan.py --verify-only
-python scan.py --towns Sheridan,Leland
-```
-
-Skip flags on a full run: `--no-new-listings`, `--no-pool-listings`, `--no-large-land`, `--no-caves`, `--no-wheaton`, `--no-coming-soon`, `--no-apartments`, `--no-reverify`, `--no-markdown`, `--no-optional`.
-
-**Legacy note:** Sequential and parallel paths exclude `v2-*.json` by default. Use `--include-legacy` only when needed.
-
-## Mode docs
-
-See [MODES.md](MODES.md).
-
-## Troubleshooting
-
-| Symptom | Likely cause | What to do |
-|---------|--------------|------------|
-| Town looks empty | Fetch swallowed an error / rate limit | Re-run that town; check logs for “Fetch failed” |
-| URL checks all 429 | Realtor throttling | Ignore URL layer; rely on MLS status + negatives |
-| Tiny lots in Large land | Acreage regression | See [ACREAGE.md](ACREAGE.md) checklist |
-| Pages shows old scan | Push missed or CDN lag | Confirm both remotes pushed; hard-refresh |
-| Local vs Pages mismatch | Viewing `file://` or old server | Use Pages URL |
+- Review the newest private log and `failed-fetch-*.json`. The query, location, count, duration and any failure are recorded. Resolve source or network problems before rerunning. Check the live timestamp after any failed run.
+- An HTTP 429 on a listing detail page stops probes to that host. Source verification and negative inventory checks remain necessary. A rejected query or missing verification coverage can stop publication.
+- A source result cap is displayed in the dashboard and logged in `data/last_scan.json`. Treat those locations as incomplete.
+- A drop of more than two-thirds from a baseline of at least 20 triggers review for persistent modes. Time-window, pre-market and cave results can legitimately change sharply. Inspect source coverage and rejection reasons.
+- Check the per-mode timestamp before using a saved report. A removal can mean a status change, a filter change or a source omission.

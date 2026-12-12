@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12
+
+- Added a staged eight-mode morning workflow, private Kendall auction watch, Git history reconciliation and verification of deployed HTML.
+- Restored pending and typed searches, removed the recheck location limit, improved date and price handling, and expanded the land footprint.
+- Added per-mode changes, source health, review flags, compressed private archives and offline regression tests.
+- See the [review and backlog](docs/TAKEOVER.md).
+
 ## 2026-08-01
 
 - Documentation overhaul: README rewrite, new `docs/` set (modes, publishing, verification, acreage, architecture, configuration, operations, improvement backlog).

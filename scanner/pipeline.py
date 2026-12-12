@@ -1,0 +1,216 @@
+"""Local staging, coverage checks and rollback for the daily and full profiles."""
+
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
+
+from scanner.config import load_config
+from scanner.geo import enabled_towns
+from scanner.status import is_verified_active, is_verified_active_rental
+
+# Path, CLI skip suffix, key in last_scan.stats
+MODES = {
+    "new_listings": ("data/new_listings_7d.json", "new-listings", "new_listings_7d"),
+    "pool_listings": ("data/pool_listings.json", "pool-listings", "pool_listings"),
+    "large_land": ("data/large_land.json", "large-land", "large_land"),
+    "caves_listings": ("data/caves_listings.json", "caves", "caves_listings"),
+    "wheaton_listings": ("data/wheaton_listings.json", "wheaton", "wheaton_listings"),
+    "coming_soon": ("data/coming_soon.json", "coming-soon", "coming_soon"),
+    "apartments_rent": ("data/apartments_rent.json", "apartments", "apartments_rent"),
+}
+DASHBOARD = "dashboard/distressed-property-dashboard.html"
+DATASETS = ("v2_compiled.json", *(v[0] for v in MODES.values()),
+            "data/changes_latest.json", "data/last_scan.json")
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def validate_discovery(records, report, config):
+    if report["health"]["failed"]:
+        raise RuntimeError("Failed discovery queries. Review the private fetch audit.")
+    sources = Counter(row.get("_negative_check") or "active" for row in records)
+    scan = config["scan"]
+    if not sources["active"] or (scan.get("include_sold_pending_checks", True)
+                                and not (sources["sold"] and sources["pending"])):
+        raise RuntimeError(f"Missing sale or negative inventory: {dict(sources)}")
+    covered = {q["location"] for q in report["queries"]
+               if q["type"] == "for_sale" and q["count"]}
+    missing = [name for name, town in enabled_towns(config, include_optional=True).items()
+               if not covered.intersection([town["search_location"], *town.get("zips", [])])]
+    if scan.get("include_county_searches"):
+        missing.extend(set(config["counties"]) - covered)
+    if missing:
+        raise RuntimeError(f"Empty area and ZIP coverage: {missing}")
+
+
+def validate_release(root, *, render=True, full=False, previous=None):
+    """Cross-check all refreshed envelopes and the two generated views."""
+    meta = read(root / "data/last_scan.json")
+    stats = meta["stats"]
+    config = load_config(root / "config.yaml")
+    records = {"distressed": read(root / "v2_compiled.json")}
+    if meta["total_properties"] != len(records["distressed"]) or stats["final_count"] != len(records["distressed"]):
+        raise ValueError("Distress count mismatch")
+    if full and (not meta.get("counties") or meta["fetch_health"]["failed"]):
+        raise ValueError("Incomplete full refresh")
+    changes = read(root / "data/changes_latest.json")
+    for mode, (path, _, key) in MODES.items():
+        if key not in stats and not full:
+            continue
+        payload = read(root / path)
+        rows = records[mode] = payload["records"]
+        if payload["count"] != len(rows) or stats[key] != len(rows):
+            raise ValueError(f"Count mismatch for {mode}")
+        if datetime.fromisoformat(payload["generated_at"]) < datetime.fromisoformat(meta["started_at"]):
+            raise ValueError(f"Stale envelope for {mode}")
+        if mode not in changes:
+            raise ValueError(f"Missing change report for {mode}")
+
+    active_ids = set()
+    for mode, rows in records.items():
+        ids = [str(r["property_id"]) for r in rows if r.get("property_id")]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"Repeated property ID in {mode}")
+        if mode not in {"coming_soon", "apartments_rent"}:
+            active_ids.update(ids)
+        if mode in {"distressed", "pool_listings", "wheaton_listings", "large_land", "apartments_rent"}:
+            if not rows:
+                raise ValueError(f"Unexpected empty inventory for {mode}")
+            if previous:
+                path = "v2_compiled.json" if mode == "distressed" else MODES[mode][0]
+                if (previous / path).exists():
+                    old = read(previous / path)
+                    old_count = len(old if isinstance(old, list) else old["records"])
+                    if old_count >= 20 and len(rows) * 3 < old_count:
+                        raise ValueError(f"Review sharp inventory decline in {mode}: {old_count} to {len(rows)}")
+        for row in rows:
+            if not row.get("address") or row.get("_negative_check") or row.get("is_stale"):
+                raise ValueError(f"Invalid or stale record in {mode}")
+            if mode == "coming_soon":
+                if not row.get("is_coming_soon") or str(row.get("property_id")) in active_ids:
+                    raise ValueError("Pre-market and active inventory conflict")
+            else:
+                check = is_verified_active_rental if mode == "apartments_rent" else is_verified_active
+                if not check(row, config)[0]:
+                    raise ValueError(f"Unverified status in {mode}")
+            if mode == "large_land":
+                cfg = config["large_land"]
+                if row["acres"] < cfg["min_acres"] or row["miles_from_lake_holiday"] > cfg["radius_miles"]:
+                    raise ValueError("Invalid acreage or distance")
+    if render:
+        html = (root / DASHBOARD).read_text()
+        for mode, code in zip(("distressed", *MODES), "DNPLCWSR", strict=True):
+            if mode not in records:
+                continue
+            marker = f"const P{code}="
+            embedded, _ = json.JSONDecoder().raw_decode(html.split(marker, 1)[1])
+            def identity(rows):
+                return [(r.get("property_id"), r.get("address")) for r in rows]
+            if identity(embedded) != identity(records[mode]):
+                raise ValueError(f"Dashboard mismatch for {mode}")
+        areas = (root / "distressed-properties/by-area").glob("*.md")
+        area_rows = sum(len(re.findall(r"^\| \d+ \|", f.read_text(), re.M)) for f in areas)
+        if area_rows != meta["total_properties"]:
+            raise ValueError("Markdown area count mismatch")
+    return {k: len(v) for k, v in records.items()}
+
+
+@contextmanager
+def refresh_lock(root):
+    (root / "data").mkdir(exist_ok=True)
+    with (root / "data/.refresh.lock").open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Another refresh is running") from None
+        yield
+
+
+def stage_inputs(root, stage):
+    (stage / "data").mkdir()
+    (stage / "scripts").mkdir()
+    for name in ("config.yaml", "scan.py", "scripts/parallel_full_refresh.py",
+                 "build_markdown.py", "build_dashboard.py", *DATASETS):
+        if (root / name).exists():
+            shutil.copy2(root / name, stage / name)
+    shutil.copytree(root / "scanner", stage / "scanner", ignore=shutil.ignore_patterns("__pycache__"))
+    for directory, pattern in [("data/public_records", "*.csv"), ("data/history", "compiled-*.json")]:
+        (stage / directory).mkdir()
+        for f in (root / directory).glob(pattern):
+            shutil.copy2(f, stage / directory / f.name)
+
+
+def generated_areas(root):
+    return {p.relative_to(root) for p in (root / "distressed-properties/by-area").glob("*.md")
+            if p.read_text().startswith("# Distressed Properties — ")}
+
+
+def promote(root, stage, *, render):
+    """Replace each file atomically on the same volume. Restore the prior set on error."""
+    files = [p.relative_to(stage) for name in ("audit", "history", "raw")
+             for p in (stage / "data" / name).glob("*.json*") if p.name.endswith((".json", ".json.gz"))
+             if not (p.name.startswith("compiled-") and (root / p.relative_to(stage)).exists())]
+    obsolete = set()
+    if render:
+        files.extend(p.relative_to(stage) for p in (stage / "distressed-properties").rglob("*.md"))
+        obsolete = generated_areas(root) - generated_areas(stage)
+    files.extend(Path(p) for p in DATASETS if (stage / p).exists())
+    if render:
+        files.append(Path(DASHBOARD))
+    backups = stage / "backup"
+    changed = []
+    try:
+        for path in [*files, *obsolete]:
+            target = root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            backup = backups / path
+            if target.exists():
+                backup.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(target, backup)
+            if path in obsolete:
+                target.unlink()
+            else:
+                os.replace(stage / path, target)
+            changed.append(path)
+    except BaseException:
+        for path in reversed(changed):
+            if (backups / path).exists():
+                os.replace(backups / path, root / path)
+            else:
+                (root / path).unlink(missing_ok=True)
+        raise
+
+
+def run_staged(root, argv, *, render):
+    with refresh_lock(root):
+        private = root / "data/.staging"
+        private.mkdir(mode=0o700, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=private) as temp:
+            stage = Path(temp)
+            stage_inputs(root, stage)
+            entry = "from scripts.parallel_full_refresh import run_worker; import sys; sys.exit(run_worker(sys.argv[1:]))"
+            try:
+                subprocess.run([sys.executable, "-c", entry, *argv], cwd=stage, check=True, timeout=2700)
+                full = "--enable-counties" in argv and not any(a.startswith("--skip-") for a in argv)
+                counts = validate_release(stage, render=render, full=full, previous=root)
+                print("Validated listing counts", counts)
+                promote(root, stage, render=render)
+            except BaseException:
+                for report in (stage / "data/audit").glob("fetch-*.json"):
+                    (root / "data/audit").mkdir(exist_ok=True)
+                    shutil.copy2(report, root / "data/audit" / ("failed-" + report.name))
+                raise
+    return 0

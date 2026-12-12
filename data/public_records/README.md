@@ -42,4 +42,4 @@ Each valid row becomes a normalized-ish record with:
 - `notes`: from the CSV
 - optional `pin` / `parcel_id`
 
-Master compile merges these into the distressed inventory; they are not published as Realtor listings.
+An imported lead must match exactly one active Illinois listing by normalized address, city and ZIP. A match adds a review signal. Unmatched leads remain in the private rejection audit. CSV notes, source text and parcel identifiers are excluded from the public dataset. The separate Kendall sheriff watch never enters this import.

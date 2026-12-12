@@ -133,6 +133,7 @@ def _slim_change_item(p: dict[str, Any]) -> dict[str, Any]:
         "list_price": p.get("list_price"),
         "distress_score": p.get("distress_score"),
         "property_id": p.get("property_id"),
+        **{k: p[k] for k in ("old_price", "new_price", "reduced_by") if k in p},
     }
 
 
@@ -259,14 +260,15 @@ def annotate_staleness(
             age_h = (now - when).total_seconds() / 3600
             p["stale_hours"] = round(age_h, 1)
             p["is_stale"] = age_h > stale_hours
-        except ValueError:
+        except (ValueError, TypeError):
             p["is_stale"] = True
     return properties
 
 
-def archive_compiled_snapshot(properties: list[dict[str, Any]]) -> Path:
+def archive_compiled_snapshot(properties: list[dict[str, Any]], *, change_file: Path | None = None) -> Path:
     _ensure_dirs()
-    ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    ts = (change_file.stem.removeprefix("changes-") if change_file else
+          datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"))
     path = HISTORY_DIR / f"compiled-{ts}.json"
     with open(path, "w") as f:
         json.dump(properties, f, indent=2, default=str)

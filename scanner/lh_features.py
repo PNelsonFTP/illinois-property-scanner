@@ -10,8 +10,6 @@ _WATERFRONT_MARKERS = (
     "lake front",
     "lakefront",
     "water front",
-    "lake rights",
-    "water rights",
     "canal front",
     "pond front",
     "on the lake",
@@ -21,9 +19,10 @@ _WATERFRONT_MARKERS = (
 
 _HOA = re.compile(
     r"(?:hoa|association)\s*(?:fee|dues)?\s*:?\s*\$?\s*([\d,]+(?:\.\d+)?)"
-    r"(?:\s*/?\s*(mo(?:nth(?:ly)?)?|yr|year(?:ly)?|annually|annual))?",
+    r"(?:\s*/?\s*(mo(?:nth(?:ly)?)?|yr|year(?:ly)?|annually|annual|quarterly|semi[- ]?annually))?",
     re.I,
 )
+_FREQUENCY = re.compile(r"(?:hoa|association)\s*fee\s*frequency\s*:\s*(.+)", re.I)
 _LOT_RENT = re.compile(
     r"(?:lot\s*rent|pad\s*rent|space\s*rent)\s*:?\s*\$?\s*([\d,]+(?:\.\d+)?)",
     re.I,
@@ -49,6 +48,10 @@ def _safe_float(v: Any) -> float | None:
 
 def _monthly(amount: float, period: str | None) -> float:
     p = (period or "").lower()
+    if p.startswith("quarter"):
+        return round(amount / 3.0, 2)
+    if p.startswith("semi"):
+        return round(amount / 6.0, 2)
     if p.startswith("yr") or p.startswith("year") or p.startswith("ann"):
         return round(amount / 12.0, 2)
     return amount
@@ -81,22 +84,32 @@ def extract_lh_features(raw_or_normalized: dict[str, Any]) -> dict[str, Any]:
     blob = " ".join(text_parts)
     blob_l = blob.lower()
 
-    waterfront = any(m in blob_l for m in _WATERFRONT_MARKERS) or any(
-        any(m.replace(" ", "_") in t or m in t for m in _WATERFRONT_MARKERS) for t in tags
-    )
+    # Community lake rights do not establish frontage on this parcel.
+    waterfront = any(m in blob_l or m.replace(" ", "_") in tags for m in _WATERFRONT_MARKERS)
+    if re.search(r"\b(?:non[- ]?|no |not (?:a )?)waterfront\b|\bwaterfront\s*:\s*no\b", blob_l):
+        waterfront = False
 
     hoa_fee = _safe_float(record.get("hoa_fee"))
     if hoa_fee is None:
+        # The MLS supplies frequency separately. A large monthly condo fee and
+        # a small annual assessment cannot be distinguished by amount.
+        frequency = next(
+            (m[1].strip() for line in detail_lines if (m := _FREQUENCY.search(line))),
+            None,
+        )
+        hoa = record.get("hoa")
+        monthly_fee = _safe_float(hoa.get("fee")) if isinstance(hoa, dict) else None
         for line in detail_lines + [blob]:
             m = _HOA.search(line)
             if m:
                 amount = _safe_float(m.group(1))
                 if amount is not None:
-                    hoa_fee = _monthly(amount, m.group(2) if m.lastindex and m.lastindex >= 2 else None)
-                    # Large bare amounts in detail lines are often annual HOA
-                    if m.group(2) is None and amount >= 500 and "association fee" in line.lower():
-                        hoa_fee = _monthly(amount, "year")
+                    period = m.group(2) or frequency
+                    if period:
+                        hoa_fee = _monthly(amount, period)
                     break
+        if hoa_fee is None:
+            hoa_fee = monthly_fee
         if hoa_fee is None and re.search(r"\bno\s+hoa\b", blob_l):
             hoa_fee = 0.0
 

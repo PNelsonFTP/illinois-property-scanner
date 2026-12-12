@@ -41,7 +41,8 @@ def test_non_allowlisted_host_rejected_without_request():
     assert "allowlisted" in reason.lower()
 
 
-def test_realtor_https_passes_gate():
+@patch("scanner.verify.socket.getaddrinfo", return_value=[(2, 1, 6, "", ("8.8.8.8", 443))])
+def test_realtor_https_passes_gate(_dns):
     ok, reason = validate_listing_url_for_fetch(
         "https://www.realtor.com/realestateandhomes-detail/example"
     )
@@ -49,7 +50,8 @@ def test_realtor_https_passes_gate():
     assert reason == "ok"
 
 
-def test_redirect_to_allowlisted_is_inconclusive():
+@patch("scanner.verify.socket.getaddrinfo", return_value=[(2, 1, 6, "", ("8.8.8.8", 443))])
+def test_redirect_to_allowlisted_is_inconclusive(_dns):
     mock_resp = MagicMock()
     mock_resp.status_code = 302
     mock_resp.headers = {"location": "https://www.realtor.com/other"}

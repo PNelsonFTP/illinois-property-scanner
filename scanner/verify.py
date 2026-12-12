@@ -6,15 +6,17 @@ import ipaddress
 import logging
 import re
 import socket
-import time
 from collections import defaultdict
-from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timezone
 from typing import Any
 from urllib.parse import urljoin, urlparse
 
 import httpx
 
-from scanner.status import is_verified_active, normalize_status
+from scanner.dedup import normalize_addr
+from scanner.normalize import _address_parts, _number
+from scanner.status import is_verified_active, normalize_status, source_listing_status
 
 log = logging.getLogger(__name__)
 
@@ -22,14 +24,13 @@ DEAD_PAGE_MARKERS = (
     "no longer available",
     "this listing is no longer",
     "listing has been removed",
-    "off market",
-    "off-market",
+    "this home is off market",
+    "this home is off-market",
     "this home has been sold",
-    "recently sold",
     "property not found",
     "page not found",
     "listing is pending",
-    "under contract",
+    "this listing is under contract",
 )
 
 # Listing probes may only hit these hosts (and realtor.com subdomains).
@@ -51,51 +52,77 @@ _BLOCKED_HOSTNAMES = frozenset({
 
 
 def _addr_key(address: str, city: str = "", zip_code: str = "") -> str:
-    a = re.sub(r"[^a-z0-9]", "", (address or "").lower())
-    c = re.sub(r"[^a-z0-9]", "", (city or "").lower())
-    z = (zip_code or "")[:5]
-    return f"{a}|{c}|{z}"
+    if not str(address or "").strip() or not (city or zip_code):
+        return ""
+    return normalize_addr(address, city, str(zip_code or ""))
+
+
+def _record_address(record: dict[str, Any]) -> str:
+    loc = _address_parts(record)
+    # Rural land frequently lists only a road. A sale anywhere along
+    # that road cannot disqualify every other parcel with the same ZIP.
+    if not any(ch.isdigit() for ch in loc["line"]):
+        return ""
+    return _addr_key(loc["line"], loc["city"], loc["zip"])
+
+
+class _NegativeIndex(dict[str, str]):
+    """Keep the simple status lookup plus sold-listing evidence for relists."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.sales: dict[str, list[tuple[str, str]]] = defaultdict(list)
 
 
 def build_negative_index(raw_records: list[dict[str, Any]]) -> dict[str, str]:
-    """Map property_id (preferred) and address → sold|pending from negative checks."""
-    index: dict[str, str] = {}
+    """Index each negative by property and unit-aware address. Pending wins."""
+    index = _NegativeIndex()
     for r in raw_records:
-        neg = r.get("_negative_check")
-        if not neg:
+        neg = r.get("_negative_check") or r.get("_listing_type_query")
+        if neg not in ("sold", "pending"):
             continue
-        keys: list[str] = []
-        pid = str(r.get("property_id") or "")
-        if pid:
-            keys.append(pid)
-        loc = (r.get("location") or {}).get("address") or {}
-        line = loc.get("line") or r.get("address") or ""
-        city = loc.get("city") or r.get("city") or ""
-        zip_code = loc.get("postal_code") or r.get("zip") or ""
-        addr_key = _addr_key(line, city, zip_code)
-        if addr_key and len(addr_key) > 5:
-            keys.append(addr_key)
-        for key in keys:
-            if key in index and index[key] == "sold":
+        for key in (str(r.get("property_id") or ""), _record_address(r)):
+            if not key:
                 continue
-            index[key] = neg
+            if neg == "pending":
+                index[key] = neg
+            else:
+                index.setdefault(key, neg)
+                index.sales[key].append((
+                    str(r.get("listing_id") or ""), str(r.get("last_sold_date") or "")[:10]
+                ))
     return index
+
+
+def _relisted(record: dict[str, Any], sales: list[tuple[str, str]]) -> bool:
+    """Only a different, explicitly dated listing after every sale qualifies."""
+    listing_id = str(record.get("listing_id") or "")
+    if not listing_id or record.get("listing_date_source") == "last_status_change_date":
+        return False
+    try:
+        listed = date.fromisoformat(str(record.get("list_date") or "")[:10])
+        return bool(sales) and all(
+            prior and listing_id != prior and listed > date.fromisoformat(sold)
+            for prior, sold in sales
+        )
+    except ValueError:
+        return False
 
 
 def check_against_negatives(
     record: dict[str, Any],
     negative_index: dict[str, str],
 ) -> tuple[bool, str]:
-    pid = str(record.get("property_id") or "")
-    if pid and pid in negative_index:
-        return False, f"found in recent {negative_index[pid]} inventory"
-    key = _addr_key(
-        record.get("address", ""),
-        record.get("city", ""),
-        record.get("zip", ""),
-    )
-    if key in negative_index:
-        return False, f"found in recent {negative_index[key]} inventory"
+    if not negative_index:
+        return True, "not in sold/pending inventory"
+    for key in (str(record.get("property_id") or ""), _record_address(record)):
+        neg = negative_index.get(key)
+        if not neg:
+            continue
+        if (neg == "sold" and isinstance(negative_index, _NegativeIndex)
+                and _relisted(record, negative_index.sales[key])):
+            continue
+        return False, f"found in recent {neg} inventory"
     return True, "not in sold/pending inventory"
 
 
@@ -159,7 +186,14 @@ def validate_listing_url_for_fetch(url: str) -> tuple[bool, str]:
     SSRF gate for listing probes.
     Returns (True, reason) only when a network fetch is allowed.
     """
-    parsed = urlparse(url)
+    try:
+        parsed = urlparse(url)
+        if parsed.username is not None or parsed.password is not None:
+            return False, "URL credentials not allowed"
+        if parsed.port not in (None, 80, 443):
+            return False, "unexpected port"
+    except ValueError:
+        return False, "malformed URL"
     scheme = (parsed.scheme or "").lower()
     host = (parsed.hostname or "").lower()
 
@@ -244,42 +278,101 @@ def check_listing_url(url: str, *, timeout: float = 12.0) -> tuple[bool, str]:
         return True, f"url check error (inconclusive): {e}"
 
 
-def _index_live_for_sale(locations: list[str]) -> dict[str, dict[str, Any]]:
-    """Fetch for_sale once per location; index by property_id and address key."""
+def _locations(record: dict[str, Any]) -> list[str]:
+    """Prefer narrow ZIP queries. A city fallback must respect the listing state."""
+    locations: list[str] = []
+    zip_code = str(record.get("zip") or "").strip()[:5]
+    if re.fullmatch(r"[0-9]{5}", zip_code):
+        locations.append(zip_code)
+    city = str(record.get("city") or "").strip()
+    state = str(record.get("state") or "IL").strip().upper()
+    if city:
+        locations.append(f"{city}, {state}")
+    return locations
+
+
+def _index_live_for_sale(
+    locations: list[str], *, workers: int = 3, index: dict | None = None,
+) -> dict[str, Any]:
+    """Index raw search results in request order, independent of worker timing."""
     from homeharvest import scrape_property
 
-    by_pid: dict[str, dict] = {}
-    by_addr: dict[str, dict] = {}
+    if index is None:
+        index = {"by_pid": {}, "by_addr": {}, "covered": set(), "failed": set()}
 
-    for loc in locations:
+    def fetch(loc: str) -> list[dict] | None:
         try:
-            results = scrape_property(
-                location=loc,
-                listing_type="for_sale",
-                return_type="raw",
-                exclude_pending=False,
-                extra_property_data=True,
-                limit=500,
-            )
-        except Exception as e:
-            log.warning("Batch reverify fetch failed for %s: %s", loc, e)
-            continue
+            # Status, flags, listing IDs and prices are in the base search.
+            # Avoid a second bulk details query and nested page workers.
+            return scrape_property(
+                location=loc, listing_type="for_sale", return_type="raw",
+                exclude_pending=False, extra_property_data=False, parallel=False,
+                limit=10000,
+            ) or []
+        except Exception as exc:
+            log.warning("Batch reverify fetch failed for %s: %s", loc, exc)
+            return None
 
-        for r in results:
-            rid = str(r.get("property_id") or "")
-            if rid:
-                by_pid[rid] = r
-            loc_addr = (r.get("location") or {}).get("address") or {}
-            key = _addr_key(
-                loc_addr.get("line") or "",
-                loc_addr.get("city") or "",
-                loc_addr.get("postal_code") or "",
-            )
-            if key and len(key) > 5:
-                by_addr[key] = r
-        time.sleep(0.25)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for loc, results in zip(locations, pool.map(fetch, locations)):
+            if results is None:
+                index["failed"].add(loc)
+                continue
+            if not results:
+                log.warning("No reverify coverage for %s", loc)
+            for row in results:
+                rid = str(row.get("property_id") or "")
+                key = _record_address(row)
+                if rid or key:
+                    index["covered"].add(loc)
+                # Avoid retaining photos, description, contacts and property
+                # detail blocks for every unrelated home in a fallback city.
+                hit = {k: row.get(k) for k in (
+                    "property_id", "status", "mls_status", "flags", "list_price", "href",
+                    "last_update_date", "last_status_change_date", "pending_date", "coming_soon_date",
+                )}
+                hit["source_listing_status"] = source_listing_status(row)
+                if rid:
+                    index["by_pid"].setdefault(rid, hit)
+                if key:
+                    index["by_addr"].setdefault(key, hit)
+    return index
 
-    return {"by_pid": by_pid, "by_addr": by_addr}
+
+def _live_hit(record: dict[str, Any], index: dict) -> dict | None:
+    pid = str(record.get("property_id") or "")
+    if pid and pid in index.get("by_pid", {}):
+        return index["by_pid"][pid]
+    hit = index.get("by_addr", {}).get(_record_address(record))
+    # Two properties can share a street address, notably land and apartment units.
+    if hit and pid and hit.get("property_id") and str(hit["property_id"]) != pid:
+        return None
+    return hit
+
+
+def _reverify_index(properties: list[dict], workers: int) -> dict[str, Any]:
+    candidates = [(p, _locations(p)) for p in properties]
+    initial = list(dict.fromkeys(locs[0] for _, locs in candidates if locs))
+    index = _index_live_for_sale(initial, workers=workers)
+    fallback = list(dict.fromkeys(
+        locs[1] for p, locs in candidates
+        if len(locs) > 1 and locs[1] not in initial and not _live_hit(p, index)
+    ))
+    if fallback:
+        _index_live_for_sale(fallback, workers=workers, index=index)
+    uncovered = [
+        " / ".join(locs) for p, locs in candidates
+        if locs and not _live_hit(p, index)
+        and (index["covered"].isdisjoint(locs) or not index["failed"].isdisjoint(locs))
+    ]
+    if uncovered or not index["covered"]:
+        raise RuntimeError(
+            "Reverification incomplete for " +
+            (", ".join(sorted(set(uncovered))) or "any requested location")
+        )
+    log.info("Reverify: %d primary searches, %d fallbacks, %d unique property IDs",
+             len(initial), len(fallback), len(index["by_pid"]))
+    return index
 
 
 def match_live_listing(
@@ -288,15 +381,7 @@ def match_live_listing(
     config: dict | None = None,
 ) -> tuple[bool, str, dict[str, Any]]:
     """Match a compiled property against a pre-fetched live for_sale index."""
-    by_pid = live_index.get("by_pid") or {}
-    by_addr = live_index.get("by_addr") or {}
-
-    pid = str(record.get("property_id") or "")
-    hit = by_pid.get(pid) if pid else None
-    if not hit:
-        key = _addr_key(record.get("address", ""), record.get("city", ""), record.get("zip", ""))
-        hit = by_addr.get(key)
-
+    hit = _live_hit(record, live_index)
     if not hit:
         return False, "reverify: not found in current for_sale search", {}
 
@@ -307,13 +392,11 @@ def match_live_listing(
         "status": status,
         "mls_status": mls,
         "flags": flags,
-        "list_price": hit.get("list_price"),
+        "list_price": _number(hit.get("list_price")),
         "href": hit.get("href"),
         "last_update_date": hit.get("last_update_date"),
     }
-    active, reason = is_verified_active(
-        {"status": status, "mls_status": mls, "flags": flags}, config,
-    )
+    active, reason = is_verified_active(hit, config)
     if not active:
         return False, f"reverify: {reason}", fresh
     return True, f"reverify active ({mls or status})", fresh
@@ -355,34 +438,23 @@ def reverify_properties(
     negative_index = build_negative_index(raw_records or [])
     kept: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
-    now = datetime.now(timezone.utc).isoformat()
-
     to_check = properties[:max_reverify] if max_reverify else properties
     log.info(
         "Re-verifying %d properties (url_check=%s, reverify=%s)...",
         len(to_check), check_urls, do_reverify,
     )
 
-    live_index: dict[str, dict] = {"by_pid": {}, "by_addr": {}}
-    if do_reverify and to_check:
-        locations: list[str] = []
-        seen_loc: set[str] = set()
-        for p in to_check:
-            for loc in (p.get("zip"), f"{p.get('city')}, IL" if p.get("city") else None):
-                if loc and str(loc) not in seen_loc:
-                    seen_loc.add(str(loc))
-                    locations.append(str(loc)[:40])
-        # Cap locations to avoid runaway API calls
-        locations = locations[:25]
-        log.info("Batch reverify: fetching for_sale for %d locations...", len(locations))
-        live_index = _index_live_for_sale(locations)
-        log.info(
-            "  live index: %d by property_id, %d by address",
-            len(live_index.get("by_pid") or {}),
-            len(live_index.get("by_addr") or {}),
-        )
+    live_index: dict[str, Any] = {}
+    if do_reverify:
+        candidates = [p for p in to_check if check_against_negatives(p, negative_index)[0]]
+        if candidates:
+            workers = max(1, int((config.get("scan") or {}).get("workers", 3)))
+            live_index = _reverify_index(candidates, workers)
 
-    for i, prop in enumerate(to_check):
+    blocked_hosts: set[str] = set()
+    now = datetime.now(timezone.utc).isoformat()
+    for i, prop in enumerate(properties):
+        in_scope = i < len(to_check)
         reasons: list[str] = []
         ok = True
 
@@ -391,25 +463,42 @@ def reverify_properties(
             ok = False
             reasons.append(neg_reason)
 
-        if ok and do_reverify:
+        if ok and (not in_scope or not do_reverify):
+            ok, local_reason = is_verified_active(prop, config)
+            if not ok:
+                reasons.append(local_reason)
+
+        if ok and in_scope and do_reverify:
             still, rev_reason, fresh = match_live_listing(prop, live_index, config)
             prop["reverify_note"] = rev_reason
             if fresh:
-                if fresh.get("mls_status"):
-                    prop["mls_status"] = fresh["mls_status"]
-                if fresh.get("status"):
-                    prop["status"] = fresh.get("mls_status") or fresh["status"]
-                if fresh.get("list_price"):
-                    prop["list_price"] = fresh["list_price"]
-            if not still:
-                ok = False
-                reasons.append(rev_reason)
-            else:
-                reasons.append(rev_reason)
+                prop["mls_status"] = fresh["mls_status"]
+                prop["status"] = fresh["mls_status"] or fresh["status"]
+                price = fresh.get("list_price")
+                if price and price != prop.get("list_price"):
+                    prop["list_price"] = price
+                    if prop.get("sqft"):
+                        prop["price_per_sqft"] = round(price / prop["sqft"], 2)
+                    if prop.get("acres") and prop.get("is_large_land"):
+                        prop["price_per_acre"] = round(price / prop["acres"], 2)
+                    if prop.get("original_list_price"):
+                        prop["total_reduced"] = max(0, prop["original_list_price"] - price)
+            ok = still
+            reasons.append(rev_reason)
 
-        if ok and check_urls:
+        if ok and in_scope and check_urls:
             url = prop.get("listing_url") or ""
-            alive, url_reason = check_listing_url(url, timeout=timeout)
+            try:
+                host = urlparse(url).hostname
+            except ValueError:
+                host = None
+            if host and host in blocked_hosts:
+                alive, url_reason = True, "skipped after host block (inconclusive)"
+            else:
+                alive, url_reason = check_listing_url(url, timeout=timeout)
+                if host and url_reason.startswith(("http 403", "http 429", "realtor block page")):
+                    blocked_hosts.add(host)
+                    log.warning("Stopping listing probes for %s: %s", host, url_reason)
             prop["url_check_note"] = url_reason
             if not alive:
                 ok = False
@@ -424,13 +513,15 @@ def reverify_properties(
         elif verdict == "needs_review":
             prop["needs_review"] = True
 
-        prop["last_seen_active_at"] = now if ok else prop.get("last_seen_active_at")
-        prop["verified_at"] = now if ok else prop.get("verified_at")
+        if ok and in_scope and do_reverify:
+            prop["last_seen_active_at"] = now
+            prop["verified_at"] = now
+            prop["verification_source"] = "realtor.com-reverified"
+        if not in_scope:
+            reasons.append("reverify skipped (cap)")
         prop["verification_note"] = "; ".join(reasons) if reasons else prop.get("verification_note", "")
 
         if ok:
-            if do_reverify:
-                prop["verification_source"] = "realtor.com-reverified"
             kept.append(prop)
         else:
             rejected.append({
@@ -439,16 +530,11 @@ def reverify_properties(
                 "rejected_at": now,
             })
 
-        if (i + 1) % 25 == 0:
+        if in_scope and (i + 1) % 25 == 0:
             log.info(
                 "  reverify progress: %d/%d (kept=%d, rejected=%d)",
                 i + 1, len(to_check), len(kept), len(rejected),
             )
-
-    if max_reverify and len(properties) > max_reverify:
-        for prop in properties[max_reverify:]:
-            prop["verification_note"] = (prop.get("verification_note") or "") + "; reverify skipped (cap)"
-            kept.append(prop)
 
     log.info("Reverify complete: kept=%d rejected=%d", len(kept), len(rejected))
     return kept, rejected

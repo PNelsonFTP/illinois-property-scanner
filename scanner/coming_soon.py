@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import json
 import logging
-import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -21,32 +21,14 @@ from scanner.fetch import fetch_town_listings, _merge_unique
 from scanner.geo import classify_town, enabled_towns, within_town_radius
 from scanner.links import attach_alt_links
 from scanner.normalize import normalize_realtor_record
-from scanner.status import normalize_status
+from scanner.status import INACTIVE_MLS_STATUSES, normalize_status
 
 log = logging.getLogger(__name__)
 
 COMING_SOON_PATH = PROJECT_ROOT / "data" / "coming_soon.json"
 
-_SOLD_OR_PENDING = {
-    "sold",
-    "closed",
-    "pending",
-    "contingent",
-    "under contract",
-    "active under contract",
-    "active contingent",
-    "off market",
-    "off-market",
-    "off_market",
-    "expired",
-    "withdrawn",
-    "cancelled",
-    "canceled",
-    "backup",
-    "take backup",
-    "kick out",
-    "kick-out",
-    "kick_out",
+_SOLD_OR_PENDING = (INACTIVE_MLS_STATUSES - {"coming soon"}) | {
+    "leased", "rented", "for_rent", "for rent",
 }
 
 
@@ -64,14 +46,16 @@ def is_coming_soon(record: dict[str, Any]) -> bool:
         normalized = normalize_status(field)
         if not normalized:
             continue
-        if normalized in {"coming soon", "coming_soon"} or "coming soon" in normalized:
+        if normalized.replace("_", " ").replace("-", " ").startswith("coming soon"):
             return True
     return False
 
 
 def _is_sold_or_pending(record: dict[str, Any], config: dict | None = None) -> bool:
     flags = record.get("flags") or {}
-    if flags.get("is_pending") or flags.get("is_contingent"):
+    if any(flags.get(key) for key in ("is_pending", "is_contingent", "is_sold", "is_off_market")):
+        return True
+    if record.get("_listing_type_query") in {"sold", "pending", "for_rent"}:
         return True
     inactive = set(_SOLD_OR_PENDING)
     if config:
@@ -115,45 +99,25 @@ def fetch_coming_soon(
             record["_coming_soon_fetch"] = True
         return kept
 
+    jobs = {}
     for town_name, town_cfg in towns.items():
-        location = town_cfg["search_location"]
         radius = town_cfg.get("radius_miles") or (
             rural_radius if town_name in (config.get("optional_towns") or {}) else default_radius
         )
-        batch = fetch_town_listings(
-            town_name,
-            location,
-            radius=radius,
-            exclude_pending=False,
-            listing_type="for_sale",
-            pass_name="coming-soon",
-            coming_soon=True,
-        )
-        kept = _keep(batch)
-        added = _merge_unique(all_records, seen, kept)
-        log.info("  %s coming-soon unique added: %d (of %d fetched)", town_name, added, len(batch))
+        for location in [town_cfg["search_location"], *town_cfg.get("zips", [])]:
+            jobs.setdefault((str(location), radius), town_name)
 
-        for zip_code in town_cfg.get("zips") or []:
-            zip_batch = fetch_town_listings(
-                town_name,
-                str(zip_code),
-                radius=radius,
-                exclude_pending=False,
-                listing_type="for_sale",
-                pass_name=f"coming-soon-zip-{zip_code}",
-                coming_soon=True,
-            )
-            zip_kept = _keep(zip_batch)
-            zip_added = _merge_unique(all_records, seen, zip_kept)
-            log.info(
-                "  %s coming-soon zip %s unique added: %d (of %d fetched)",
-                town_name,
-                zip_code,
-                zip_added,
-                len(zip_batch),
-            )
+    def fetch(job):
+        location, radius = job
+        return _keep(fetch_town_listings(
+            jobs[job], location, radius=radius, exclude_pending=False,
+            listing_type="for_sale", pass_name="coming-soon", coming_soon=True,
+        ))
 
-        time.sleep(0.25)
+    workers = min(3, max(1, int(scan_cfg.get("workers", 3))))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for batch in pool.map(fetch, jobs):
+            _merge_unique(all_records, seen, batch)
 
     log.info("Coming-soon raw fetch: %d unique", len(all_records))
     return all_records
@@ -221,6 +185,7 @@ def compile_coming_soon(
             "lot_size": rec.get("lot_size", ""),
             "year_built": rec.get("year_built"),
             "list_date": rec.get("list_date"),
+            "listing_date_source": rec.get("listing_date_source"),
             "status": rec.get("mls_status") or rec.get("status") or "Coming Soon",
             "mls_status": rec.get("mls_status", ""),
             "listing_source": rec.get("listing_source") or "Realtor.com",
@@ -233,6 +198,7 @@ def compile_coming_soon(
             "verification_source": "realtor.com-coming-soon",
             "verification_note": "coming soon",
             "is_coming_soon": True,
+            "coming_soon_date": raw.get("coming_soon_date"),
             "lat": rec.get("lat"),
             "lon": rec.get("lon"),
         }

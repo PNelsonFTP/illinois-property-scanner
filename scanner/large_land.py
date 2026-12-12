@@ -10,15 +10,17 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 import time
-from collections import Counter
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from scanner.config import PROJECT_ROOT
-from scanner.dedup import deduplicate
+from scanner.dedup import deduplicate, normalize_addr
 from scanner.fetch import _merge_unique, fetch_town_listings, save_raw
 from scanner.geo import (
     LAKE_HOLIDAY_CENTER,
@@ -57,13 +59,14 @@ _DIM_FEET = re.compile(
 )
 # Marketing / free text. Capture leading-dot fractions (".58 Acre"), not "58".
 _ACRES_TEXT = re.compile(
-    r"(?<![\d.])(\d{1,4}(?:,\d{3})*(?:\.\d+)?|\.\d+)\s*(?:acres?|ac\b)",
-    re.IGNORECASE,
+    r"(?<![\d.])(\d{1,4}(?:,\d{3})*(?:\.\d+)?|\.\d+)"
+    r"\s*(?:\+/-|±|\+|[-–])?\s*(?:acres?|ac)\b", re.I,
 )
 # Community amenity mentions that are NOT the subject lot size.
 _ACRES_AMENITY = re.compile(
-    r"\b\d{1,4}(?:\.\d+)?\s*-?\s*(?:acres?|ac)\s+"
-    r"(?:recreational\s+)?(?:lake|pond|park|golf|community|subdivision)\b",
+    r"\b\d{1,4}(?:,\d{3})*(?:\.\d+)?\s*(?:\+/-|±|\+|[-–])?\s*(?:acres?|ac)\s+"
+    r"(?:(?:recreational|private|state|public|community)\s+)?"
+    r"(?:lake|pond|park|golf|community|subdivision|preserve|forest preserve|open space)\b",
     re.IGNORECASE,
 )
 
@@ -76,14 +79,16 @@ _TRUSTED_ACRE_SOURCES = frozenset({
     "mls_dimensions_feet",
 })
 _LOT_CONTEXT = re.compile(
-    r"\b(?:lot|parcel|tract|site|acreage|vacant\s+land)\b",
+    r"\b(?:lot|parcel|tract|site|acreage|vacant\s+land)\b|"
+    r"\bthis\s+[\d.,+±/\s–-]+(?:acres?|ac)\s+(?:[\w-]+\s+){0,2}(?:farm|property)\b",
     re.IGNORECASE,
 )
 
 
 def _parse_float(value: str) -> float | None:
     try:
-        return float(value.replace(",", "").strip())
+        number = float(value.replace(",", "").strip())
+        return number if math.isfinite(number) else None
     except (TypeError, ValueError, AttributeError):
         return None
 
@@ -112,7 +117,7 @@ def _acres_from_dimensions_feet(dim_blob: str) -> float | None:
     sqft = nums[0] * nums[1]
     if sqft < 100:
         return None
-    return round(sqft / SQFT_PER_ACRE, 4)
+    return sqft / SQFT_PER_ACRE
 
 
 def _trusted_acres(raw: dict[str, Any]) -> tuple[float | None, str | None]:
@@ -127,21 +132,16 @@ def _trusted_acres(raw: dict[str, Any]) -> tuple[float | None, str | None]:
                 return acres, "mls_lot_size_acres"
 
     desc = raw.get("description") or {}
-    lot_sqft = desc.get("lot_sqft")
-    if lot_sqft:
-        try:
-            acres = float(lot_sqft) / SQFT_PER_ACRE
-            if acres > 0:
-                return round(acres, 4), "description_lot_sqft"
-        except (TypeError, ValueError):
-            pass
+    lot_sqft = _parse_float(str(desc.get("lot_sqft") or ""))
+    if lot_sqft and lot_sqft > 0:
+        return lot_sqft / SQFT_PER_ACRE, "description_lot_sqft"
 
     for line in lines:
         match = _LOT_SQFT_DETAIL.match(line)
         if match:
             sqft = _parse_float(match.group(1))
             if sqft and sqft > 0:
-                return round(sqft / SQFT_PER_ACRE, 4), "mls_lot_sqft"
+                return sqft / SQFT_PER_ACRE, "mls_lot_sqft"
 
     for line in lines:
         match = _DIM_ACRES.match(line)
@@ -196,7 +196,8 @@ def extract_acres_with_source(
     """Return (acres, source_tag). Rejects fractional-lot text misreads."""
     trusted, source = _trusted_acres(raw)
     if trusted is not None:
-        return round(trusted, 2), source
+        # Compare against configured thresholds before display rounding.
+        return trusted, source
 
     desc = raw.get("description") or {}
     text_bits = [
@@ -221,7 +222,7 @@ def extract_acres_with_source(
         # Marketing copy with an acre number but no lot/parcel/tract cue —
         # callers that publish large tracts should reject this source.
         acres = max(c[0] for c in candidates)
-        return round(acres, 2), "text_no_lot_cue"
+        return acres, "text_no_lot_cue"
 
     pool = lot_candidates
     # Prefer the smallest plausible subject-lot mention when values conflict
@@ -235,13 +236,13 @@ def extract_acres_with_source(
         if small and large:
             # Conflicting signals without MLS acres/sqft — trust the small lot.
             acres = min(small)
-            return round(acres, 2), "text_lot_conflict_prefer_small"
+            return acres, "text_lot_conflict_prefer_small"
         if small and not large:
             acres = max(small)
         elif large:
             acres = max(large)
 
-    return round(acres, 2), "text_description"
+    return acres, "text_description"
 
 
 def _land_cfg(config: dict) -> dict[str, Any]:
@@ -293,70 +294,42 @@ def fetch_large_land(config: dict) -> list[dict[str, Any]]:
     all_records: list[dict[str, Any]] = []
     seen: set[str] = set()
 
-    for county in land_cfg["counties"]:
-        batch = fetch_town_listings(
-            "_land_county",
-            county,
-            radius=None,
-            exclude_pending=exclude_pending,
-            property_type=property_types,
-            pass_name=f"large-land-county-{county}",
-        )
-        for record in batch:
-            record["_land_source"] = "realtor-county"
-        _merge_unique(all_records, seen, batch)
-        time.sleep(0.25)
-
-    for hub in land_cfg["hubs"]:
-        batch = fetch_town_listings(
-            "_land_hub",
-            hub,
-            radius=radius,
-            exclude_pending=exclude_pending,
-            property_type=property_types,
-            pass_name=f"large-land-hub-{hub}",
-        )
-        for record in batch:
-            record["_land_source"] = "realtor-hub"
-        _merge_unique(all_records, seen, batch)
-        time.sleep(0.25)
-
-    # Negative-check inventories (sold / pending) for the same footprint.
+    workers = min(3, max(1, int(scan_cfg.get("workers", 3))))
+    counties = list(dict.fromkeys(land_cfg["counties"]))
+    hubs = list(dict.fromkeys(land_cfg["hubs"]))
+    jobs = [(location, "for_sale") for location in counties + hubs]
     if scan_cfg.get("include_sold_pending_checks", True):
-        check_locations = list(dict.fromkeys(
-            [*land_cfg["counties"], *land_cfg["hubs"][:4]]
-        ))
-        for location in check_locations:
-            sold = fetch_town_listings(
-                "_land_neg",
-                location,
-                radius=None if "County" in location else radius,
-                listing_type="sold",
-                past_days=sold_days,
-                exclude_pending=False,
-                property_type=property_types,
-                pass_name=f"large-land-sold-{location}",
-            )
-            for record in sold:
-                record["_negative_check"] = "sold"
-                record["_land_source"] = "realtor-sold-check"
-            _merge_unique(all_records, seen, sold)
+        # Use all configured counties and repeat checks for
+        # the central hubs where city/ZIP and county search results differ.
+        for location in dict.fromkeys(counties + hubs[:4]):
+            jobs.extend(((location, "sold"), (location, "pending")))
 
-            pending = fetch_town_listings(
-                "_land_neg",
-                location,
-                radius=None if "County" in location else radius,
-                listing_type="pending",
-                past_days=pending_days,
-                exclude_pending=False,
-                property_type=property_types,
-                pass_name=f"large-land-pending-{location}",
-            )
-            for record in pending:
-                record["_negative_check"] = "pending"
-                record["_land_source"] = "realtor-pending-check"
-            _merge_unique(all_records, seen, pending)
-            time.sleep(0.2)
+    def fetch_location(job: tuple[str, str]) -> list[dict]:
+        location, kind = job
+        is_county = location in counties
+        negative = kind != "for_sale"
+        source = "county" if is_county else "hub"
+        label = kind if negative else source
+        batch = fetch_town_listings(
+            "_land_neg" if negative else f"_land_{source}",
+            location,
+            radius=None if is_county else radius,
+            listing_type=kind,
+            past_days={"sold": sold_days, "pending": pending_days}.get(kind),
+            exclude_pending=False if negative else exclude_pending,
+            property_type=property_types,
+            pass_name=f"large-land-{label}-{location}",
+        )
+        for record in batch:
+            if negative:
+                record["_negative_check"] = kind
+            record["_land_source"] = f"realtor-{kind}-check" if negative else f"realtor-{source}"
+        time.sleep(0.1 if negative else 0.25)
+        return batch
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for batch in pool.map(fetch_location, jobs):
+            _merge_unique(all_records, seen, batch)
 
     log.info(
         "Large-land fetch complete: %d raw records (center=%s, %.0f mi)",
@@ -392,6 +365,9 @@ def compile_large_land(
         if not active:
             stats["rejected_inactive"] += 1
             continue
+        if (rec.get("state") or "IL").strip().upper() not in {"IL", "ILLINOIS"}:
+            stats["rejected_out_of_state"] += 1
+            continue
 
         if rec.get("property_type") not in LAND_TYPES:
             # Keep unknown only when MLS description clearly says land/farm.
@@ -422,7 +398,7 @@ def compile_large_land(
                 stats["rejected_untrusted_acres"] += 1
                 continue
 
-        # Prefer listing coords; never publish city-center fallbacks.
+        # Prefer listing coordinates. Mark city-center estimates for review.
         coords_info = extract_coords_with_source(raw) or extract_coords_with_source(rec)
         if coords_info is None:
             stats["rejected_no_location"] += 1
@@ -454,7 +430,9 @@ def compile_large_land(
 
         price = rec.get("list_price")
         price_per_acre = round(price / acres, 2) if price and acres else None
-        needs_review = False
+        needs_review = coords_source == "city_center" or acres_source in {
+            "text_description", "mls_dimensions_feet",
+        }
 
         evidence = [
             f"{acres:g} acres",
@@ -495,6 +473,7 @@ def compile_large_land(
             ),
             "year_built": rec.get("year_built"),
             "list_date": rec.get("list_date"),
+            "listing_date_source": rec.get("listing_date_source"),
             "status": rec.get("mls_status") or rec.get("status") or "Active",
             "mls_status": rec.get("mls_status", ""),
             "listing_source": rec.get("listing_source") or "Realtor.com",
@@ -525,6 +504,22 @@ def compile_large_land(
 
     deduped = deduplicate(accepted)
     stats["duplicates_merged"] = len(accepted) - len(deduped)
+    # One tract can appear as both land and farm with distinct property IDs.
+    # Flag close matches without merging genuinely separate parcels on a road.
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for row in deduped:
+        if row["list_price"] and row["list_date"] and row["address"] and row["city"]:
+            key = (
+                normalize_addr(row["address"], row["city"], str(row["zip"])),
+                row["list_price"], row["acres"], str(row["list_date"])[:10],
+            )
+            groups[key].append(row)
+    for group in groups.values():
+        if len(group) > 1:
+            stats["possible_cross_listings"] += len(group)
+            for row in group:
+                row["needs_review"] = True
+                row["land_evidence"].append("Possible cross-listing. Check parcel IDs.")
     deduped.sort(
         key=lambda p: (
             -(p.get("acres") or 0),
@@ -548,15 +543,18 @@ def compile_large_land(
 def save_large_land(
     records: list[dict[str, Any]],
     path: Path | None = None,
+    *,
+    config: dict | None = None,
 ) -> Path:
     out = path or LARGE_LAND_PATH
     out.parent.mkdir(parents=True, exist_ok=True)
+    cfg = _land_cfg(config or {})
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(records),
         "center": "Lake Holiday, IL",
-        "min_acres": 20,
-        "radius_miles": 40,
+        "min_acres": cfg["min_acres"],
+        "radius_miles": cfg["radius_miles"],
         "records": records,
     }
     with open(out, "w") as handle:

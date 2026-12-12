@@ -12,21 +12,21 @@ STREET_REPLACEMENTS = [
     ("CIRCLE", "CIR"), ("PARKWAY", "PKWY"), ("TRAIL", "TRL"),
     ("NORTH", "N"), ("SOUTH", "S"), ("EAST", "E"), ("WEST", "W"),
 ]
+_STREET_NAMES = dict(STREET_REPLACEMENTS)
+_STREET_WORD = re.compile(r"\b(?:" + "|".join(_STREET_NAMES) + r")\b")
 
 
 def normalize_addr(address: str, city: str = "", zip_code: str = "") -> str:
     if not address:
         return ""
     addr = address.strip().upper()
-    addr = re.sub(r"\s+", " ", addr)
-    for full, short in STREET_REPLACEMENTS:
-        addr = re.sub(rf"\b{full}\b", short, addr)
-    addr = re.sub(r"[.,#]", "", addr)
-    # Keep unit numbers — different units are different properties
-    addr = re.sub(r"\b(APT|APARTMENT|UNIT|STE|SUITE|#)\s*", r"\1 ", addr)
+    addr = _STREET_WORD.sub(lambda m: _STREET_NAMES[m[0]], addr)
+    addr = re.sub(r"[.,]", "", addr)
+    # APT 3, Unit #3 and #3 identify the same unit, but never unit 4.
+    addr = re.sub(r"(?:\b(?:APT|APARTMENT|UNIT|STE|SUITE)\b\s*#?|#)\s*", " UNIT ", addr)
     addr = re.sub(r"\s+", " ", addr).strip()
     city = (city or "").upper().strip()
-    zip_code = (zip_code or "").strip()[:5]
+    zip_code = str(zip_code or "").strip()[:5]
     return f"{addr}|{city}|{zip_code}".strip("|")
 
 

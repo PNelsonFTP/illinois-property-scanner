@@ -1,64 +1,16 @@
 # Architecture
 
-## Entry points
+The morning entry point is `scripts/morning.py`. It runs the offline suite, the independent private auction watch and `scan.py refresh full`. Publication is optional. Data collection, matching, verification, ranking and rendering are deterministic Python and JavaScript operations with no language-model calls.
 
-| Entry | Role |
-|-------|------|
-| `scan.py` | Sequential fetch/compile; all modes; richest CLI flags |
-| `scripts/parallel_full_refresh.py` | Concurrent town-group fetch, then single-process compile + reverify; recommended for full refreshes |
+| Layer | Files and responsibilities |
+|---|---|
+| Orchestration | `scan.py` dispatches profiles and mode helpers. `scripts/parallel_full_refresh.py` coordinates one merged discovery and all requested views. |
+| Isolation | `scanner/pipeline.py` locks the checkout for the staged refresh, copies inputs and Python files, runs the worker, validates and promotes generated files with rollback on errors. |
+| Live data | `scanner/fetch.py` adapts HomeHarvest, bounds network work, tracks discovery health, preserves separate negative observations and writes compressed raw snapshots. The request cache lasts one run. |
+| Eligibility | `normalize.py`, `geo.py`, `status.py`, `verify.py` and `dedup.py` handle identity, location, current status, sales and contracts. |
+| Distressed | `distress.py`, `compile.py`, `public_records.py`, `lh_features.py`, `links.py` and `assessor.py` apply the configured rules and attach evidence and reference links. |
+| Other views | `new_listings.py` and `pool_listings.py` use merged discovery. `large_land.py`, `caves.py`, `wheaton_listings.py`, `coming_soon.py` and `apartments_rent.py` use specialized passes. |
+| Persistence | `audit.py`, `history.py` and `io_records.py` maintain local snapshots, rejection reasons, listing histories and changes. `scripts/reconcile_history.py` checks local history against Git. |
+| Presentation | `build_dashboard.py` embeds a reduced projection of all modes. `build_markdown.py` writes the distressed collection. Git preserves released datasets and reports. |
 
-Both rebuild markdown + dashboard unless `--no-markdown`.
-
-## Modules (`scanner/`)
-
-| Module | Responsibility |
-|--------|----------------|
-| `fetch.py` | HomeHarvest multi-pass discovery (city, ZIP, county, foreclosure, property types, sold/pending) |
-| `normalize.py` | Raw Realtor → internal schema |
-| `geo.py` | Town classification; Lake Holiday ≠ Sheridan; haversine helpers; city centers |
-| `distress.py` | Signal detection + scoring |
-| `status.py` | Active vs inactive MLS status |
-| `compile.py` | Distressed publish path |
-| `verify.py` | Negatives, batch reverify, URL probes |
-| `dedup.py` | Address-based merge |
-| `audit.py` | Staleness, change detection, rejection audits, snapshots |
-| `new_listings.py` | 7-day all-listings mode |
-| `pool_listings.py` | Pool evidence mode |
-| `large_land.py` | 20+ acre / 40 mi Lake Holiday mode |
-| `apartments_rent.py` | Apartments for rent (Wheaton + Somonauk / Lake Holiday) |
-| `links.py` | Zillow / Google / Redfin / LandWatch / LOA open URLs |
-| `config.py` | Paths + YAML loader |
-
-## Build scripts
-
-| Script | Input → Output |
-|--------|----------------|
-| `build_dashboard.py` | All mode datasets → `dashboard/distressed-property-dashboard.html` |
-| `build_markdown.py` | `v2_compiled.json` only → `distressed-properties/**` |
-
-## Data files
-
-| Path | Contents |
-|------|----------|
-| `v2_compiled.json` | Distressed listings |
-| `data/new_listings_7d.json` | `{ window_days, records }` |
-| `data/pool_listings.json` | `{ count, records }` |
-| `data/large_land.json` | `{ min_acres, radius_miles, records }` |
-| `data/apartments_rent.json` | Wheaton + Somonauk / Lake Holiday apartment rentals |
-| `data/last_scan.json` | Scan timestamp + counts |
-| `data/raw/*.json` | Raw fetches (gitignored) |
-| `data/history/` | Snapshots & change reports (gitignored) |
-| `data/audit/` | Rejection audits (gitignored) |
-
-## Geo model
-
-- **Core towns** (~3 mi default): Wheaton, Oswego, Sandwich, Somonauk, Lake Holiday
-- **Optional towns** (~6 mi default): Leland, Earlville, Waterman, Sheridan
-- Classification is primarily **city / subdivision / street heuristics**, not a hard post-filter haversine (except large land’s Lake Holiday ring)
-- Fetch radius is applied at the HomeHarvest query; compile maps cities into towns
-
-## Sources
-
-- **Primary inventory:** Realtor.com via HomeHarvest
-- **Open links:** Zillow / Google / Redfin preferred in the UI (Realtor deep-links often bot-block)
-- **Land specialty sites:** link-only cross-checks (scraping blocked)
+The [dataset map](../README.md#outputs) names the public files. `data/last_scan.json` records timing, coverage and counts. `data/changes_latest.json` contains per-mode deltas. `data/history/`, `data/raw/`, `data/preview/` and `data/audit/` are local. Regional cave inventory is filtered in memory. Do not treat public Git as a backup of local-only evidence.

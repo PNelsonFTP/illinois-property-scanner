@@ -13,7 +13,7 @@ The interactive dashboard (`dashboard/distressed-property-dashboard.html`) has e
 ## New to market (7 days)
 
 - **Purpose:** Everything newly listed (geo only — no distress scoring).
-- **Window:** `scan.new_listings_days` (default 7); override with `--new-days`. Applied locally from `list_date` or `last_status_change_date` (Realtor `past_days` is not used — it drops null list dates).
+- **Window:** `scan.new_listings_days` (default 7); override with `--new-days`. Applied locally from listing date, MLS detail date, status change or DOM, in that order.
 - **Geo:** MLS city or configured town ZIP is enough. A 3-mile city-center circle no longer drops real Oswego 60543 / Montgomery 60538 / south Wheaton 60189 homes.
 - **Output:** `data/new_listings_7d.json`.
 - **CLI:** `python scan.py --new-listings-only --include-optional`  
@@ -26,12 +26,12 @@ The interactive dashboard (`dashboard/distressed-property-dashboard.html`) has e
 - **Geo:** Same town classification as distressed (location toggles apply).
 - **Output:** `data/pool_listings.json`.
 - **CLI:** `python scan.py --pool-listings-only`  
-  Full / parallel refreshes use a dedicated city + ZIP pool fetch (`fetch_pool_listings`).
+  Full scans share residential inventory and sold/pending checks with new and distressed modes.
 
 ## Large land (20+ ac)
 
 - **Purpose:** Land and farm tracts **≥20 acres** within **40 miles of Lake Holiday, IL**.
-- **UI:** Town location panel is **hidden**. List is all-or-nothing for that ring (optional min-acres filter 20/40/80/160+).
+- **UI:** Town location panel is **hidden**. Use city, minimum-acreage and maximum-distance filters.
 - **Discovery:** Separate county + hub fetches (`config.yaml` → `large_land`), not the residential town list.
 - **Acreage:** Prefer trusted MLS fields; see [ACREAGE.md](ACREAGE.md).
 - **Cross-check links:** LandWatch / Lands of America / Zillow / Google (aggregators block scraping).
@@ -81,6 +81,6 @@ The interactive dashboard (`dashboard/distressed-property-dashboard.html`) has e
 |---------|------------|--------|-------|------------|-------|---------|-------------|------------|
 | Distress filter | Yes | No | No | No | No | No | No | No |
 | Town toggles | Yes | Yes | Yes | No (40 mi ring) | No (60189 drive ring) | No (Wheaton only) | Yes (geo) | No (2 rent areas) |
-| Deep reverify fetch | Yes (full path) | Light | Negatives only | Negatives only | Negatives only | Yes (live reverify) | No | No (rental status) |
+| Deep reverify fetch | Yes (full path) | Light | Negatives only | Yes | Yes | Yes (live reverify) | No | No (rental status) |
 | Markdown export | Yes | No | No | No | No | No | No | No |
 | Merged into for-sale modes | — | — | — | — | — | — | **No (quarantined)** | **No (rentals)** |

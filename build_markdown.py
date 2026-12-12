@@ -3,26 +3,53 @@
 
 from __future__ import annotations
 
+import html
 import json
 import os
-import shutil
+import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import quote, urlsplit
 
+from scanner.config import load_config
 from scanner.links import attach_alt_links
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 COMPILED = PROJECT_ROOT / "v2_compiled.json"
 BASE = PROJECT_ROOT / "distressed-properties"
 
-SCAN_DATE = os.environ.get("SCAN_DATE", "Unknown")
-SCAN_TIME = os.environ.get("SCAN_TIME", "")
 SCOPE = (
-    "Distressed listings only — core towns ~3 mi / optional towns ~6 mi "
-    "(Leland, Earlville, Waterman, Sheridan). Live-verified via Realtor.com MLS. "
-    "New / pools / large-land views are dashboard-only (not this markdown tree). "
-    "City = MLS city; Area = scanner nearest_target (e.g. Wildwood streets → Lake Holiday)."
+    "Distressed listings in configured towns. See the dashboard for other modes. "
+    "City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday)."
 )
+
+# Tags are emitted in both space- and hyphen-separated form by older scans.
+TAG_GROUPS = {
+    "foreclosure": {"foreclosure", "pre-foreclosure", "bank-owned", "reo"},
+    "as-is": {
+        "as-is", "fixer", "fixer-upper", "investor", "investor-special", "needs-work",
+        "good-bones", "handyman", "incomplete-remodel",
+    },
+    "auction": {"auction", "sheriff-sale", "tax-sale"},
+    "estate": {"estate", "estate-sale", "probate"},
+}
+
+
+def distressed_timestamp(path: Path | None = None) -> str:
+    """A partial mode refresh must not re-date the distressed inventory."""
+    metadata = path or PROJECT_ROOT / "data" / "last_scan.json"
+    meta = json.loads(metadata.read_text()) if metadata.exists() else {}
+    if meta.get("scan_date"):
+        date, time = meta["scan_date"], meta.get("scan_time")
+    else:
+        date, time = os.environ.get("SCAN_DATE", "Unknown"), os.environ.get("SCAN_TIME")
+    return f"{date} at {time}" if time else date
+
+
+def table_text(value) -> str:
+    """Treat MLS fields as single-line text, including Markdown table delimiters."""
+    text = " ".join(str(value if value is not None else "").splitlines())
+    return re.sub(r"([\\|`*\[\]])", r"\\\1", html.escape(text, quote=False))
 
 
 def load_data() -> list:
@@ -47,7 +74,16 @@ def fmt_dom(v):
 
 
 def fmt_link(url, label="Source"):
-    return f"[{label}]({url})" if url else "N/A"
+    if not url:
+        return "N/A"
+    try:
+        parts = urlsplit(url)
+        if parts.scheme not in ("http", "https") or not parts.hostname or parts.username is not None:
+            return "N/A"
+    except ValueError:
+        return "N/A"
+    target = quote(parts.geturl(), safe=":/?&=+%#@,.-_~")
+    return f"[{table_text(label)}]({target})"
 
 
 def fmt_city_area(d) -> tuple[str, str]:
@@ -61,12 +97,11 @@ def sort_props(props):
     return sorted(props, key=lambda d: (-(d.get("distress_score") or 0), -(d.get("dom") or 0)))
 
 
-def header_block(title, count):
-    ts = f"{SCAN_DATE} at {SCAN_TIME}" if SCAN_TIME else SCAN_DATE
+def header_block(title, count, ts):
     return (
         f"# {title}\n\n"
-        f"**Scan Date:** {ts}  \n"
-        f"**Scope:** {SCOPE}  \n"
+        f"**Scan Date:** {ts}<br>\n"
+        f"**Scope:** {SCOPE}<br>\n"
         f"**Properties:** {count}\n\n"
         f"*Links prefer Zillow/Google — Realtor.com deep-links often block after scanning.*\n\n"
     )
@@ -80,11 +115,11 @@ def make_table(props, num_offset=1):
     for i, d in enumerate(props, num_offset):
         city, area = fmt_city_area(d)
         rows.append(
-            f"| {i} | {d.get('address', 'Unknown')} | {city} | {area} "
-            f"| {fmt_price(d.get('list_price'))} | {d.get('property_type', '')} "
-            f"| {', '.join(d.get('distress_types', [])) or 'N/A'} "
-            f"| {fmt_dom(d.get('dom'))} | {d.get('distress_score', 'N/A')} "
-            f"| {d.get('status', 'N/A')} "
+            f"| {i} | {table_text(d.get('address', 'Unknown'))} | {table_text(city)} | {table_text(area)} "
+            f"| {fmt_price(d.get('list_price'))} | {table_text(d.get('property_type', ''))} "
+            f"| {table_text(', '.join(d.get('distress_types', [])) or 'N/A')} "
+            f"| {fmt_dom(d.get('dom'))} | {table_text(d.get('distress_score', 'N/A'))} "
+            f"| {table_text(d.get('status', 'N/A'))} "
             f"| {fmt_link(d.get('zillow_url'), 'Zillow')} "
             f"| {fmt_link(d.get('google_url'), 'Google')} "
             f"| {fmt_link(d.get('listing_url'), 'Realtor')} |"
@@ -119,7 +154,9 @@ def make_full_table(props, num_offset=1):
             ", ".join(d.get("distress_types", [])) or "N/A",
             v("distress_score"), v("listing_source"), v("status"),
             v("mls_status"), v("verified_at"),
-            (d.get("notes") or "").replace("|", "\\|").replace("\n", " ")[:200],
+            (d.get("notes") or "")[:200],
+        ]
+        row = [table_text(item) for item in row] + [
             fmt_link(d.get("zillow_url"), "Zillow"),
             fmt_link(d.get("google_url"), "Google"),
             fmt_link(d.get("listing_url"), "Realtor"),
@@ -128,26 +165,19 @@ def make_full_table(props, num_offset=1):
     return "\n".join(rows) + "\n"
 
 
-def write_file(path, content):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content)
-    print(f"  Wrote: {path}")
-
-
 def is_foreclosure(d):
-    tags = [t.lower() for t in d.get("distress_types", [])]
-    src = (d.get("listing_source") or "").lower()
-    return any("foreclosure" in t for t in tags) or "auction" in src
+    return has_tag(d, "foreclosure") or is_auction(d)
+
+
+def has_tag(d, group):
+    return any(
+        t.lower().strip().replace(" ", "-") in TAG_GROUPS[group]
+        for t in d.get("distress_types", [])
+    )
 
 
 def is_as_is(d):
-    tags = [t.lower() for t in d.get("distress_types", [])]
-    kws = ["as-is", "as is", "fixer", "investor", "needs work", "good bones"]
-    return any(any(kw in tag for kw in kws) for tag in tags)
-
-
-def is_high_dom(d):
-    return (d.get("dom") or 0) >= 90
+    return has_tag(d, "as-is")
 
 
 def is_price_reduced(d):
@@ -155,83 +185,85 @@ def is_price_reduced(d):
 
 
 def is_land(d):
-    return d.get("property_type") == "Land"
+    return d.get("property_type") in ("Land", "Farm")
 
 
 def is_auction(d):
     src = (d.get("listing_source") or "").lower()
-    return "auction" in src or "auction" in (d.get("status") or "").lower()
+    return has_tag(d, "auction") or "auction" in src or "auction" in (d.get("status") or "").lower()
 
 
 def main():
     data = load_data()
-    if BASE.exists():
-        shutil.rmtree(BASE)
+    ts = table_text(distressed_timestamp())
+    config = load_config()
+    high_dom = int(config["distress"]["high_dom_days"])
+    by_town = Counter(d["nearest_target"] for d in data)
+    core = config["towns"]
+    optional = [town for town in config.get("optional_towns", {}) if town in by_town]
+    extra = sorted(set(by_town).difference(core, optional))
+    area_map = {}
+    for town in [*core, *optional, *extra]:
+        slug = re.sub(r"[^a-z0-9]+", "-", town.lower()).strip("-")
+        if not slug or slug in area_map:
+            raise ValueError(f"Missing or duplicate area filename for {town!r}")
+        area_map[slug] = town
 
-    for subdir in ["", "by-area", "by-type", "by-score", "raw"]:
-        (BASE / subdir).mkdir(parents=True, exist_ok=True)
+    # Finish rendering every page before replacing any prior report.
+    pages = {}
 
-    area_map = {
-        "wheaton": "Wheaton", "oswego": "Oswego", "sandwich": "Sandwich",
-        "somonauk": "Somonauk", "lake-holiday": "Lake Holiday",
-        "leland": "Leland", "earlville": "Earlville",
-        "waterman": "Waterman", "sheridan": "Sheridan",
-    }
-    # Only emit area files for towns that appear in data (or always for core five)
-    core = {"Wheaton", "Oswego", "Sandwich", "Somonauk", "Lake Holiday"}
-    present = {d.get("nearest_target") for d in data}
-    area_map = {k: v for k, v in area_map.items() if v in core or v in present}
+    def add_page(name, title, props, table=make_table):
+        pages[name] = header_block(title, len(props), ts) + table(sort_props(props))
 
-    print("Building by-area files...")
     for slug, town in area_map.items():
-        props = sort_props([d for d in data if d.get("nearest_target") == town])
-        write_file(BASE / "by-area" / f"{slug}.md", header_block(f"Distressed Properties — {town}, IL", len(props)) + make_table(props))
+        props = [d for d in data if d.get("nearest_target") == town]
+        add_page(f"by-area/{slug}.md", f"Distressed Properties — {table_text(town)}, IL", props)
 
-    print("Building by-type files...")
     type_filters = {
         ("foreclosure", "Foreclosures & Bank-Owned / Auction"): is_foreclosure,
         ("as-is-fixer", "As-Is / Fixer / Investor Opportunities"): is_as_is,
-        ("high-dom", "High Days-on-Market (DOM ≥ 90)"): is_high_dom,
+        ("high-dom", f"High Days-on-Market (DOM ≥ {high_dom})"): lambda d: (d.get("dom") or 0) >= high_dom,
         ("price-reduced", "Price-Reduced Listings"): is_price_reduced,
-        ("land", "Land / Vacant Lots"): is_land,
+        ("land", "Land / Farms / Vacant Lots"): is_land,
         ("auction", "Auction Listings"): is_auction,
     }
     for (slug, title), fn in type_filters.items():
-        props = sort_props([d for d in data if fn(d)])
-        write_file(BASE / "by-type" / f"{slug}.md", header_block(f"Distressed Properties — {title}", len(props)) + make_table(props))
+        add_page(f"by-type/{slug}.md", f"Distressed Properties — {title}", [d for d in data if fn(d)])
 
-    print("Building by-score files...")
-    high_props = sort_props([d for d in data if (d.get("distress_score") or 0) >= 4])
-    write_file(BASE / "by-score" / "high-4-plus.md", header_block("High-Score Distressed Properties (Score 4+)", len(high_props)) + make_table(high_props))
-    write_file(BASE / "by-score" / "all-scored.md", header_block("All Scored Properties", len(data)) + make_table(sort_props(data)))
-
-    print("Building raw/all-properties.md...")
-    write_file(BASE / "raw" / "all-properties.md", header_block("All Properties — Full Data", len(data)) + make_full_table(sort_props(data)))
-
-    print("Building _index.md...")
+    high_props = [d for d in data if (d.get("distress_score") or 0) >= 4]
+    add_page("by-score/high-4-plus.md", "High-Score Distressed Properties (Score 4+)", high_props)
+    add_page("by-score/all-scored.md", "All Scored Properties", data)
+    add_page("raw/all-properties.md", "All Properties — Full Data", data, make_full_table)
     total = len(data)
-    by_town = Counter(d["nearest_target"] for d in data)
     verified = sum(1 for d in data if "realtor.com" in (d.get("verification_source") or ""))
     reverified = sum(1 for d in data if d.get("verification_source") == "realtor.com-reverified")
     stale = sum(1 for d in data if d.get("is_stale"))
-    ts = f"{SCAN_DATE} at {SCAN_TIME}" if SCAN_TIME else SCAN_DATE
 
     idx = f"# Distressed Properties Index — Illinois\n\n"
-    idx += f"**Scan Date:** {ts}  \n"
-    idx += f"**Scope:** {SCOPE}  \n"
-    idx += f"**Total Properties:** {total}  \n"
-    idx += f"**Live-Verified:** {verified}/{total}  \n"
-    idx += f"**Re-verified:** {reverified}/{total}  \n"
+    idx += f"**Scan Date:** {ts}<br>\n"
+    idx += f"**Scope:** {SCOPE}<br>\n"
+    idx += f"**Total Properties:** {total}<br>\n"
+    idx += f"**Live-Verified:** {verified}/{total}<br>\n"
+    idx += f"**Re-verified:** {reverified}/{total}<br>\n"
     idx += f"**Stale:** {stale}\n\n"
     idx += "## Summary Statistics\n\n### By Town (nearest_target)\n\n| Town | Count |\n|------|-------|\n"
     for town, cnt in sorted(by_town.items(), key=lambda x: -x[1]):
-        idx += f"| {town} | {cnt} |\n"
+        idx += f"| {table_text(town)} | {cnt} |\n"
     idx += f"\n## Top 10 Properties by Distress Score\n\n{make_table(sort_props(data)[:10])}"
     idx += "\n## Quick Links\n\n"
     for slug, town in area_map.items():
-        idx += f"- [by-area/{slug}.md](by-area/{slug}.md) — {town} ({by_town.get(town, 0)} properties)\n"
-    write_file(BASE / "_index.md", idx)
-    print("Done!")
+        idx += f"- [by-area/{slug}.md](by-area/{slug}.md) — {table_text(town)} ({by_town.get(town, 0)} properties)\n"
+    pages["_index.md"] = idx
+    for name, content in pages.items():
+        path = BASE / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    # Remove obsolete generated area reports only. Never delete the whole tree.
+    for path in (BASE / "by-area").glob("*.md"):
+        if path.stem not in area_map and path.read_text().startswith("# Distressed Properties — "):
+            path.unlink()
+    print(f"Wrote {len(pages)} Markdown reports for {total} listings.")
 
 
 if __name__ == "__main__":

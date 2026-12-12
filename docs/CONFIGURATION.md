@@ -4,7 +4,8 @@
 
 | Key | Meaning |
 |-----|---------|
-| `radius_miles` | Default town search radius |
+| `workers` | Discovery workers, default 3. Per-mode regional workers are capped at 3. |
+| `radius_miles` | Distance check for listings outside the trusted town ZIPs. Area queries themselves are named boundaries. |
 | `rural_radius_miles` | Default for optional towns |
 | `exclude_pending` | HomeHarvest for-sale exclude_pending |
 | `include_optional_towns` | Enable optional towns (default true): Leland, Earlville, Waterman, Sheridan, Yorkville, Plano, Hinckley |
@@ -22,7 +23,7 @@
 | `include_coming_soon` | Gate quarantined coming-soon stream (`data/coming_soon.json`) |
 | `include_apartments_rent` | Gate apartments-for-rent mode (`data/apartments_rent.json`) |
 
-Note: `include_land` / `include_mobile` top-level-style flags are historical; typed passes are driven by `distress_passes`.
+The `include_land` and `include_mobile` flags gate their matching typed passes under `distress_passes`.
 
 ## `large_land`
 
@@ -48,7 +49,7 @@ Wheaton + Somonauk / Lake Holiday `for_rent` hubs. Sandwich is not a search hub;
 
 | Key | Meaning |
 |-----|---------|
-| `sold_lookback_days` / `pending_lookback_days` | Negative inventory windows |
+| `sold_lookback_days` | Sold window in days. All current pending or contingent listings are checked regardless of contract length. |
 | `dead_link_timeout_sec` | URL probe timeout |
 | `consensus_min_sources` | Reserved; not fully enforced today |
 | `require_reverify` | Reserved; reverify is gated by `scan.reverify_after_compile` |

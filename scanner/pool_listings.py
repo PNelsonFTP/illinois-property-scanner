@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import logging
 import re
-import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,11 +16,12 @@ from typing import Any
 
 from scanner.config import PROJECT_ROOT
 from scanner.dedup import deduplicate
-from scanner.fetch import fetch_town_listings, _merge_unique
-from scanner.geo import classify_town, enabled_towns, within_town_radius
+from scanner.fetch import fetch_all_towns
+from scanner.geo import classify_town, within_town_radius
 from scanner.links import attach_alt_links
 from scanner.normalize import normalize_realtor_record
 from scanner.status import is_verified_active
+from scanner.verify import build_negative_index, check_against_negatives
 
 log = logging.getLogger(__name__)
 
@@ -40,77 +40,36 @@ def fetch_pool_listings(
     Mirrors ``fetch_new_listings`` but without ``past_days`` — full active
     inventory. County sweeps run when ``scan.include_county_searches`` is true.
     """
-    scan_cfg = config.get("scan", {})
-    default_radius = scan_cfg.get("radius_miles", 3)
-    rural_radius = scan_cfg.get("rural_radius_miles", 6)
-    exclude_pending = scan_cfg.get("exclude_pending", True)
-    include_counties = scan_cfg.get("include_county_searches", False)
+    # Use the same city, ZIP, county and negative checks as a full run.
+    # Scope changes locally so a later distressed scan still runs every pass.
+    scan_cfg = {
+        "include_county_searches": False,
+        **(config.get("scan") or {}),
+        "include_foreclosure_search": False,
+        "include_distress_passes": False,
+    }
+    return fetch_all_towns(
+        {**config, "scan": scan_cfg}, include_optional=include_optional, towns_filter=towns_filter
+    )
 
-    towns = enabled_towns(config, include_optional=include_optional)
-    if towns_filter:
-        wanted = {t.lower() for t in towns_filter}
-        towns = {k: v for k, v in towns.items() if k.lower() in wanted}
-
-    all_records: list[dict[str, Any]] = []
-    seen: set[str] = set()
-
-    for town_name, town_cfg in towns.items():
-        location = town_cfg["search_location"]
-        radius = town_cfg.get("radius_miles") or (
-            rural_radius if town_name in (config.get("optional_towns") or {}) else default_radius
-        )
-        batch = fetch_town_listings(
-            town_name,
-            location,
-            radius=radius,
-            exclude_pending=exclude_pending,
-            listing_type="for_sale",
-            pass_name="pool",
-        )
-        for record in batch:
-            record["_pool_listings_fetch"] = True
-        added = _merge_unique(all_records, seen, batch)
-        log.info("  %s pool unique added: %d", town_name, added)
-
-        for zip_code in town_cfg.get("zips") or []:
-            zip_batch = fetch_town_listings(
-                town_name,
-                str(zip_code),
-                radius=radius,
-                exclude_pending=exclude_pending,
-                listing_type="for_sale",
-                pass_name=f"pool-zip-{zip_code}",
-            )
-            for record in zip_batch:
-                record["_pool_listings_fetch"] = True
-            zip_added = _merge_unique(all_records, seen, zip_batch)
-            log.info("  %s pool zip %s unique added: %d", town_name, zip_code, zip_added)
-
-        time.sleep(0.25)
-
-    if include_counties:
-        for county in config.get("counties") or []:
-            county_batch = fetch_town_listings(
-                "_county",
-                county,
-                radius=None,
-                exclude_pending=exclude_pending,
-                listing_type="for_sale",
-                pass_name=f"pool-county-{county}",
-            )
-            for record in county_batch:
-                record["_pool_listings_fetch"] = True
-            county_added = _merge_unique(all_records, seen, county_batch)
-            log.info("  county %s pool unique added: %d", county, county_added)
-            time.sleep(0.25)
-
-    log.info("Pool listings raw fetch: %d unique", len(all_records))
-    return all_records
 
 _PRIVATE_POOL_TEXT = re.compile(
-    r"\b(private|backyard|heated|indoor|in[- ]?ground|above[- ]?ground) pool\b",
+    r"\b(?:private|backyard|heated|indoor|in[- ]?ground|above[- ]?ground|"
+    r"salt[- ]?water|infinity|lap)\s+(?:swimming\s+)?pool\b(?!\s+table)",
     re.IGNORECASE,
 )
+_POOL_HYPOTHETICAL = re.compile(
+    r"\b(?:no|without|former|remove[ds]?|room for|space for|perfect for|ideal for|"
+    r"potential for|add(?:ing)?|build(?:ing)?|install(?:ing)?|future|could fit|"
+    r"enough for|possibility of|plans? for|ready for|imagine|dream of)"
+    r"(?:\s+[\w-]+){0,4}\s*$",
+    re.I,
+)
+_COMMUNITY_CONTEXT = re.compile(
+    r"\b(?:community|clubhouse|neighborhood|association|hoa|shared|residents?)\b",
+    re.I,
+)
+_NO_POOL = re.compile(r"\b(?:no pool|pool table|pool features:\s*(?:none|no|n/a))\b", re.I)
 
 
 def detect_pool_evidence(raw: dict[str, Any]) -> tuple[str | None, list[str]]:
@@ -118,6 +77,7 @@ def detect_pool_evidence(raw: dict[str, Any]) -> tuple[str | None, list[str]]:
     tags = {str(tag).lower() for tag in (raw.get("tags") or [])}
     private = "swimming_pool" in tags
     community = "community_swimming_pool" in tags
+    no_private = False
     evidence: list[str] = []
 
     if private:
@@ -132,8 +92,17 @@ def detect_pool_evidence(raw: dict[str, Any]) -> tuple[str | None, list[str]]:
         for value in detail.get("text") or []:
             text = str(value).strip()
             low = text.lower()
+            if _NO_POOL.search(low):
+                if low.startswith("pool features:"):
+                    no_private = True
+                continue
             if low.startswith("pool features:"):
-                private = True
+                if _COMMUNITY_CONTEXT.search(low):
+                    community = True
+                elif low.removeprefix("pool features:").strip():
+                    private = True
+                else:
+                    continue
                 evidence.append(text)
             elif low in {"in ground pool", "indoor pool", "above ground pool"}:
                 private = True
@@ -143,16 +112,29 @@ def detect_pool_evidence(raw: dict[str, Any]) -> tuple[str | None, list[str]]:
                     "homeowners association",
                     "amenities and community features",
                 }
-                and "pool" in low
+                and re.search(r"\bpools?\b", low)
             ):
                 community = True
                 evidence.append(text)
 
     description = str((raw.get("description") or {}).get("text") or "")
-    match = _PRIVATE_POOL_TEXT.search(description)
-    if match:
+    for match in _PRIVATE_POOL_TEXT.finditer(description):
+        prefix = re.split(r"[.!?\n]", description[:match.start()])[-1][-90:]
+        if _POOL_HYPOTHETICAL.search(prefix):
+            continue
+        if _COMMUNITY_CONTEXT.search(prefix):
+            # Clubhouse/private residents' pool is not a backyard pool.
+            continue
+        if re.match(r"\s+(?:has been |was )?(?:removed|filled in)\b", description[match.end():], re.I):
+            continue
         private = True
         evidence.append(match.group(0))
+        break
+
+    if no_private:
+        private = False
+        evidence = [item for item in evidence if item != "MLS feature: swimming pool"
+                    and not _PRIVATE_POOL_TEXT.fullmatch(item)]
 
     # Keep compact, stable evidence for the dashboard.
     evidence = list(dict.fromkeys(evidence))[:5]
@@ -174,6 +156,7 @@ def compile_pool_listings(
     stats: Counter = Counter()
     accepted: list[dict[str, Any]] = []
     now = datetime.now(timezone.utc).isoformat()
+    negatives = build_negative_index(raw_records)
 
     for raw in raw_records:
         if raw.get("_negative_check"):
@@ -194,6 +177,9 @@ def compile_pool_listings(
         active, reason = is_verified_active(rec, config)
         if not active:
             stats["rejected_inactive"] += 1
+            continue
+        if negatives and not check_against_negatives(rec, negatives)[0]:
+            stats["rejected_negative_inventory"] += 1
             continue
 
         if rec.get("property_type") not in RESIDENTIAL_TYPES:
@@ -232,6 +218,7 @@ def compile_pool_listings(
             "lot_size": rec.get("lot_size", ""),
             "year_built": rec.get("year_built"),
             "list_date": rec.get("list_date"),
+            "listing_date_source": rec.get("listing_date_source"),
             "status": rec.get("mls_status") or rec.get("status") or "Active",
             "mls_status": rec.get("mls_status", ""),
             "listing_source": rec.get("listing_source") or "Realtor.com",

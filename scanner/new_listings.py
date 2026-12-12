@@ -7,19 +7,19 @@ from __future__ import annotations
 
 import json
 import logging
-import time
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
 
-from scanner.config import PROJECT_ROOT, RAW_DIR
+from scanner.config import PROJECT_ROOT
 from scanner.dedup import deduplicate
-from scanner.fetch import fetch_town_listings, _merge_unique, _record_key
-from scanner.geo import classify_town, within_town_radius, enabled_towns
+from scanner.fetch import fetch_all_towns
+from scanner.geo import classify_town, within_town_radius
 from scanner.links import attach_alt_links
 from scanner.normalize import normalize_realtor_record
 from scanner.status import is_verified_active
+from scanner.verify import build_negative_index, check_against_negatives
 
 log = logging.getLogger(__name__)
 
@@ -33,19 +33,10 @@ def _parse_list_date(value: Any) -> datetime | None:
     try:
         if s.endswith("Z"):
             s = s[:-1] + "+00:00"
-        return datetime.fromisoformat(s)
+        dt = datetime.fromisoformat(s)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except ValueError:
         return None
-
-
-def _days_on_market_from_list_date(list_date: Any) -> int | None:
-    dt = _parse_list_date(list_date)
-    if not dt:
-        return None
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    age = datetime.now(timezone.utc) - dt
-    return max(0, int(age.total_seconds() // 86400))
 
 
 def fetch_new_listings(
@@ -62,66 +53,17 @@ def fetch_new_listings(
     the distress discovery set; ``compile_new_listings`` keeps rows whose
     list / status-change date or DOM falls in the window.
     """
-    scan_cfg = config.get("scan", {})
-    default_radius = scan_cfg.get("radius_miles", 3)
-    rural_radius = scan_cfg.get("rural_radius_miles", 6)
-    exclude_pending = scan_cfg.get("exclude_pending", True)
-    include_counties = scan_cfg.get("include_county_searches", False)
-
-    towns = enabled_towns(config, include_optional=include_optional)
-    if towns_filter:
-        wanted = {t.lower() for t in towns_filter}
-        towns = {k: v for k, v in towns.items() if k.lower() in wanted}
-
-    all_records: list[dict[str, Any]] = []
-    seen: set[str] = set()
-
-    for town_name, town_cfg in towns.items():
-        location = town_cfg["search_location"]
-        radius = town_cfg.get("radius_miles") or (
-            rural_radius if town_name in (config.get("optional_towns") or {}) else default_radius
-        )
-        batch = fetch_town_listings(
-            town_name,
-            location,
-            radius=radius,
-            exclude_pending=exclude_pending,
-            listing_type="for_sale",
-            pass_name=f"new-{days}d",
-        )
-        added = _merge_unique(all_records, seen, batch)
-        log.info("  %s new-%dd unique added: %d", town_name, days, added)
-
-        for zip_code in town_cfg.get("zips") or []:
-            zip_batch = fetch_town_listings(
-                town_name,
-                str(zip_code),
-                radius=radius,
-                exclude_pending=exclude_pending,
-                listing_type="for_sale",
-                pass_name=f"new-{days}d-zip-{zip_code}",
-            )
-            zip_added = _merge_unique(all_records, seen, zip_batch)
-            log.info("  %s new-%dd zip %s unique added: %d", town_name, days, zip_code, zip_added)
-
-        time.sleep(0.25)
-
-    if include_counties:
-        for county in config.get("counties") or []:
-            county_batch = fetch_town_listings(
-                "_county",
-                county,
-                radius=None,
-                exclude_pending=exclude_pending,
-                listing_type="for_sale",
-                pass_name=f"new-{days}d-county-{county}",
-            )
-            county_added = _merge_unique(all_records, seen, county_batch)
-            log.info("  county %s new-%dd unique added: %d", county, days, county_added)
-            time.sleep(0.25)
-
-    log.info("New listings raw fetch: %d unique (window=%sd applied at compile)", len(all_records), days)
-    return all_records
+    # Use the same city, ZIP, county and negative checks as a full run.
+    # Scope changes locally so a later distressed scan still runs every pass.
+    scan_cfg = {
+        "include_county_searches": False,
+        **(config.get("scan") or {}),
+        "include_foreclosure_search": False,
+        "include_distress_passes": False,
+    }
+    return fetch_all_towns(
+        {**config, "scan": scan_cfg}, include_optional=include_optional, towns_filter=towns_filter
+    )
 
 
 def compile_new_listings(
@@ -131,17 +73,21 @@ def compile_new_listings(
     days: int = 7,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """
-    Compile new listings with ONLY:
+    Compile new listings using:
     - in enabled town / radius (classify_town)
-    - verified active (not pending/sold)
-    - list_date within last `days` (or past_days API result + DOM fallback)
+    - active status and any supplied sold/pending negatives
+    - list_date within last `days` (status-change date, then DOM as fallback)
 
     No distress scoring or distress signal requirements.
     """
     stats: Counter = Counter()
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    if days < 1:
+        raise ValueError("New listing window must be positive")
+    as_of = datetime.now(timezone.utc)
+    cutoff = as_of - timedelta(days=days)
     accepted: list[dict[str, Any]] = []
-    now = datetime.now(timezone.utc).isoformat()
+    now = as_of.isoformat()
+    negatives = build_negative_index(raw_records)
 
     for raw in raw_records:
         if raw.get("_negative_check"):
@@ -167,25 +113,31 @@ def compile_new_listings(
             stats["rejected_inactive"] += 1
             continue
 
-        list_date = rec.get("list_date") or rec.get("last_status_change_date")
-        dt = _parse_list_date(list_date)
-        age_days = _days_on_market_from_list_date(list_date)
-        dom = rec.get("dom")
+        if negatives and not check_against_negatives(rec, negatives)[0]:
+            stats["rejected_negative_inventory"] += 1
+            continue
 
-        # Prefer list_date / last_status_change. If those are missing, DOM or a
-        # dedicated new-* fetch pass can still qualify. Do not treat a stale
-        # list_date as new just because DOM looks low (stale MRED DOM).
-        in_window = False
+        # A new-* fetch is a full-inventory query. Its label is never proof
+        # of recency. Prefer actual list date even when DOM looks newer.
+        list_date = rec.get("list_date")
+        source = rec.get("listing_date_source")
+        dt = _parse_list_date(list_date)
+        if dt is None:
+            list_date = raw.get("last_status_change_date")
+            dt = _parse_list_date(list_date)
+            source = "last_status_change_date"
+        dom = rec.get("dom")
         if dt is not None:
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
+            if dt > as_of:
+                stats["rejected_future_date"] += 1
+                continue
+            age_days = (as_of - dt).days
             in_window = dt >= cutoff
-        elif dom is not None:
+        elif dom is not None and dom >= 0:
+            source = "dom"
+            list_date = None
+            age_days = dom
             in_window = dom <= days
-        elif age_days is not None:
-            in_window = age_days <= days
-        elif raw.get("_fetch_pass", "").startswith("new-"):
-            in_window = True
         else:
             stats["rejected_unknown_date"] += 1
             continue
@@ -217,6 +169,8 @@ def compile_new_listings(
             "lot_size": rec.get("lot_size", ""),
             "year_built": rec.get("year_built"),
             "list_date": list_date,
+            "listing_date_source": source,
+            "is_new_construction": bool((raw.get("flags") or {}).get("is_new_construction")),
             "days_since_listed": age_days,
             "status": rec.get("mls_status") or rec.get("status") or "Active",
             "mls_status": rec.get("mls_status", ""),
@@ -247,7 +201,7 @@ def compile_new_listings(
     # Sort newest first
     def sort_key(p):
         dt = _parse_list_date(p.get("list_date"))
-        ts = dt.timestamp() if dt else 0
+        ts = (dt or (as_of - timedelta(days=p["days_since_listed"]))).timestamp()
         return (-ts, p.get("list_price") or 0)
 
     deduped.sort(key=sort_key)
@@ -258,12 +212,16 @@ def compile_new_listings(
     return deduped, dict(stats)
 
 
-def save_new_listings(records: list[dict[str, Any]], path: Path | None = None) -> Path:
+def save_new_listings(
+    records: list[dict[str, Any]], path: Path | None = None, *, days: int | None = None
+) -> Path:
     out = path or NEW_LISTINGS_PATH
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "window_days": records[0].get("new_listing_window_days", 7) if records else 7,
+        "window_days": days if days is not None else (
+            records[0].get("new_listing_window_days", 7) if records else 7
+        ),
         "count": len(records),
         "records": records,
     }

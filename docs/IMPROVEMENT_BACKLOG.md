@@ -1,3 +1,7 @@
+# Historical August 2026 review
+
+The current deferred work and findings are in [Maintenance review](TAKEOVER.md). The original review below is retained for context.
+
 # Improvement backlog (25)
 
 Synthesized from a multi-agent review (documentation audit, data quality, presentation, functionality) against the August 2026 codebase. Grouped by theme; ordered roughly by impact within each group.

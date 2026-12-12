@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -11,20 +12,49 @@ DISTRESS_KEYWORDS = [
     "investor special", "estate sale", "probate", "motivated", "must sell",
     "cash only", "cash-only", "needs work", "handyman", "below market",
     "distress", "incomplete remodel", "good bones", "vacant", "abandoned",
-    "wholesale", "assignment", "tax lien", "tax deed",
+    "wholesale", "assignment", "tax lien", "tax deed", "auction",
 ]
 
-STRONG_DISTRESS_KEYWORDS = [
-    "foreclosure", "bank owned", "bank-owned", "reo", "pre-foreclosure",
-    "short sale", "as-is", "as is", "fixer-upper", "fixer upper",
-    "needs work", "handyman", "incomplete remodel", "cash only",
-    "probate", "estate sale", "tax lien", "vacant", "abandoned",
-]
+# Match whole terms once. "reo" inside "stereo" and "as is" in "as island"
+# are not evidence. Accept MLS spelling variants such as AS/IS and short-sale.
+_KEYWORD_PATTERN = re.compile(
+    r"\b(?:"
+    + "|".join(
+        re.sub(r"[ -]", lambda _: r"[\s/\-–—]+", term)
+        for term in sorted(set(DISTRESS_KEYWORDS), key=len, reverse=True)
+    ) + r")\b"
+)
+_NEGATED = re.compile(
+    r"\b(?:not|no|without|neither|isn't|isn’t)\s+"
+    r"(?:(?:a|an|in|being|sold|offered)\s+)*"
+    r"(?:(?:foreclosure|short sale|reo)\s+(?:or|nor|and)\s+(?:a\s+)?)?$"
+)
+
+
+def _keyword_tags(text: str) -> set[str]:
+    tags: set[str] = set()
+    for hit in _KEYWORD_PATTERN.finditer(text.lower()):
+        tag = re.sub(r"[\s/\-–—]+", "-", hit[0])
+        before = hit.string[max(0, hit.start() - 60):hit.start()]
+        after = hit.string[hit.end():hit.end() + 50]
+        if _NEGATED.search(before):
+            continue
+        if tag == "as-is" and re.search(r"\b(?:left|leave|kept|keep|remain)\s+$", before):
+            continue
+        if tag == "vacant" and (
+            re.search(r"\b(?:if|adjacent|neighboring|neighbouring|adjoining|nearby)\s+$", before)
+            or re.match(r"\s+(?:lot|land|parcel)\s+(?:next|on the other|on the opposite|across|adjacent)", after)
+        ):
+            continue
+        tags.add(tag)
+    return tags
+
 
 STRONG_TAGS = {
     "foreclosure", "reo", "bank-owned", "bank owned", "pre-foreclosure",
     "short sale", "short-sale", "tax-lien", "tax lien", "tax-deed",
     "auction", "as-is", "as is", "fixer", "fixer-upper", "needs work",
+    "needs-work", "cash-only", "incomplete-remodel",
     "handyman", "probate", "estate", "estate-sale", "vacant", "abandoned",
     "public-record", "tax-sale", "sheriff-sale", "sheriff sale", "tax sale",
 }
@@ -32,16 +62,16 @@ STRONG_TAGS = {
 AS_IS_TAGS = {
     "as-is", "as is", "fixer", "fixer-upper", "needs work", "handyman",
     "incomplete remodel", "good bones", "cash only", "cash-only",
+    "incomplete-remodel", "needs-work", "good-bones",
 }
 
 
 def _safe_float(v: Any) -> float | None:
     if v is None:
         return None
-    if isinstance(v, (int, float)):
-        return float(v)
     try:
-        return float(str(v).replace("$", "").replace(",", "").strip())
+        value = float(v) if isinstance(v, (int, float)) else float(str(v).replace("$", "").replace(",", "").strip())
+        return value if math.isfinite(value) else None
     except ValueError:
         return None
 
@@ -70,7 +100,7 @@ def extract_original_price(details: list[dict] | None) -> float | None:
     for block in details:
         for line in block.get("text", []):
             if "original list price" in line.lower():
-                m = re.search(r":\s*([\d,]+)", line)
+                m = re.search(r":\s*\$?\s*([\d,]+(?:\.\d+)?)", line)
                 if m:
                     return _safe_float(m.group(1))
     return None
@@ -100,7 +130,7 @@ def estimate_acres(record: dict[str, Any]) -> float | None:
             return float(m.group(1).replace(",", ""))
         except ValueError:
             pass
-    m = re.search(r"([\d,]+)\s*sq\s*ft", lot, re.I)
+    m = re.search(r"([\d,]+(?:\.\d+)?)\s*sq\s*ft", lot, re.I)
     if m:
         try:
             return float(m.group(1).replace(",", "")) / 43560.0
@@ -116,16 +146,21 @@ def estimate_acres(record: dict[str, Any]) -> float | None:
 
 
 def build_text_blob(record: dict[str, Any]) -> str:
-    parts = [
-        record.get("notes") or "",
-    ]
     desc = record.get("description")
-    if isinstance(desc, dict):
-        parts.append(desc.get("text") or "")
-    elif desc:
-        parts.append(str(desc))
+    text = (desc.get("text") if isinstance(desc, dict) else desc) or ""
+    notes = record.get("notes") or ""
+    parts = [text]
+    if notes and not text.startswith(notes):
+        parts.append(notes)
     for block in record.get("details") or []:
-        parts.extend(block.get("text") or [])
+        # Driving and parking instructions may say "if vacant". Agent and
+        # owner data must not contribute to a property's distress score.
+        if block.get("category") == "Agent Only Data":
+            continue
+        parts.extend(
+            line for line in block.get("text") or []
+            if not line.lower().startswith(("directions:", "owner name:"))
+        )
     for kw in record.get("distress_keywords") or []:
         parts.append(str(kw))
     return " ".join(p for p in parts if p).lower()
@@ -160,7 +195,7 @@ def is_land_type(ptype: str) -> bool:
 def has_as_is_signal(tags: set[str], text: str) -> bool:
     if tags & AS_IS_TAGS:
         return True
-    return any(t in text for t in ("as-is", "as is", "fixer", "needs work", "handyman"))
+    return bool(_keyword_tags(text) & AS_IS_TAGS)
 
 
 def _meaningful_price_cut(
@@ -197,12 +232,13 @@ def meets_publish_composite(
     text = text or ""
     cuts = int(price_reductions or 0)
 
-    if tagset & STRONG_TAGS or any(k in text for k in STRONG_DISTRESS_KEYWORDS):
+    tagset.update(_keyword_tags(text))
+    if tagset & STRONG_TAGS:
         return True
     # Stale listing + any recorded cut is a real seller-motivation pair.
     if "high-dom" in tagset and "price-reduced" in tagset:
         return True
-    if "high-dom" in tagset and has_as_is_signal(tagset, text):
+    if "high-dom" in tagset and bool(tagset & AS_IS_TAGS):
         return True
     # Meaningful cut alone (no high DOM) still counts — tiny trims do not.
     if "price-reduced" in tagset and _meaningful_price_cut(
@@ -211,14 +247,7 @@ def meets_publish_composite(
         min_publish_reduction_pct=min_cut,
     ):
         return True
-    if score >= min_score and (
-        "price-reduced" in tagset or has_as_is_signal(tagset, text) or "high-dom" in tagset
-    ):
-        if "high-dom" in tagset and "price-reduced" in tagset:
-            return True
-        if score >= max(min_score, 5) and has_as_is_signal(tagset, text):
-            return True
-    return False
+    return score >= max(min_score, 5) and bool(tagset & AS_IS_TAGS)
 
 
 def detect_distress_signals(record: dict[str, Any], config: dict | None = None) -> dict[str, Any]:
@@ -248,14 +277,12 @@ def detect_distress_signals(record: dict[str, Any], config: dict | None = None) 
             tags.add(str(dt).lower().strip())
 
     # Text keyword scan (no bare "investor")
-    for kw in DISTRESS_KEYWORDS:
-        if kw not in text:
-            continue
+    for kw in sorted(_keyword_tags(text)):
         # "below market" on sub-threshold vacant lots is noise — Large land mode owns tracts.
-        if kw == "below market" and is_land_type(ptype):
+        if kw == "below-market" and is_land_type(ptype):
             if acres is None or acres < min_land_acres:
                 continue
-        tags.add(kw.replace(" ", "-") if " " in kw else kw)
+        tags.add(kw)
         reasons.append(f"keyword: {kw}")
 
     # Foreclosure flag / source
@@ -275,7 +302,11 @@ def detect_distress_signals(record: dict[str, Any], config: dict | None = None) 
     reduction_pct: float | None = None
     if orig and list_price and orig > list_price:
         reduction_pct = (orig - list_price) / orig
-        if reduction_pct >= cfg.get("min_price_reduction_pct", 0.02):
+        if (
+            reduction_pct >= cfg.get("min_price_reduction_pct", 0.02)
+            or "high-dom" in tags
+            or cuts >= 2
+        ):
             tags.add("price-reduced")
             reasons.append(f"price reduced {reduction_pct:.0%}")
             cuts = max(cuts, 1)
@@ -300,13 +331,7 @@ def detect_distress_signals(record: dict[str, Any], config: dict | None = None) 
         reasons.append(f"mobile under ${mobile_max:,} with DOM")
 
     # Strong keyword / legal-status override for flip exclusion
-    has_strong = (
-        any(k in text for k in STRONG_DISTRESS_KEYWORDS)
-        or bool(tags & STRONG_TAGS)
-        or "foreclosure" in tags
-        or "auction" in tags
-        or "probate" in tags
-    )
+    has_strong = bool(tags & STRONG_TAGS)
     is_flip = is_not_distressed_flip(text, config)
 
     # Renovated / turnkey / flip language: do not publish without a strong
@@ -331,7 +356,6 @@ def detect_distress_signals(record: dict[str, Any], config: dict | None = None) 
     publish_ok = meets_publish_composite(
         tags,
         score=score_preview,
-        text=text,
         config=config,
         reduction_pct=reduction_pct,
         price_reductions=cuts,
@@ -355,15 +379,16 @@ def detect_distress_signals(record: dict[str, Any], config: dict | None = None) 
 
 def calculate_score(record: dict[str, Any], tags: list[str] | None = None) -> int:
     """Weighted distress score 1-10."""
-    tagset = {t.lower() for t in (tags or record.get("distress_types") or [])}
-    text = build_text_blob(record)
+    tagset = {t.lower() for t in (tags if tags is not None else record.get("distress_types") or [])}
+    if tags is None:
+        tagset.update(_keyword_tags(build_text_blob(record)))
     score = 0
 
-    if any(t in tagset for t in ["foreclosure", "reo", "bank-owned", "bank owned", "auction"]) or "foreclosure" in text:
+    if any(t in tagset for t in ["foreclosure", "reo", "bank-owned", "bank owned", "auction"]):
         score += 3
-    if "pre-foreclosure" in tagset or "pre-foreclosure" in text:
+    if "pre-foreclosure" in tagset:
         score += 2
-    if "short sale" in tagset or "short sale" in text or "short-sale" in tagset:
+    if "short sale" in tagset or "short-sale" in tagset:
         score += 2
     if any(t in tagset for t in ["tax-lien", "tax lien", "tax-deed"]):
         score += 3
@@ -388,16 +413,12 @@ def calculate_score(record: dict[str, Any], tags: list[str] | None = None) -> in
     if any(t in tagset for t in ["below-market", "below market"]):
         score += 2
 
-    as_is = [
-        "as-is", "as is", "fixer", "fixer-upper", "cash only", "needs work",
-        "good bones", "incomplete remodel",
-    ]
-    if any(t in tagset for t in as_is) or any(t in text for t in as_is):
+    if tagset & AS_IS_TAGS:
         score += 2
 
     if any(t in tagset for t in ["vacant", "abandoned"]):
         score += 2
-    if "motivated" in text:
+    if "motivated" in tagset:
         score += 1
 
     return min(max(score, 1), 10)

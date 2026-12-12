@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import logging
+import re
 import threading
 import time
+from concurrent.futures import Future
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,17 +38,68 @@ def inject_coming_soon_or_filter(query: str) -> str:
     return query
 
 
+# Request only fields consumed by the scanner. Exclude contacts, photo galleries,
+# broker metadata and unrelated valuations from bulk downloads and raw archives.
+_SEARCH_FIELDS = """{
+    count total results {
+        listing_id property_id href list_date status mls_status pending_date last_sold_date
+        last_status_change_date last_update_date list_price list_price_max list_price_min
+        tags details { category text parent_category } units { list_price }
+        flags { is_contingent is_pending is_new_construction }
+        description { type sqft beds baths_full baths_half lot_sqft year_built text }
+        hoa { fee } primary_photo(https: true) { href }
+        location {
+            address { line unit city state_code postal_code coordinate { lon lat } }
+            county { name }
+        }
+    }
+}"""
+
+
 def _ensure_coming_soon_patch() -> None:
     from homeharvest.core.scrapers.realtor import RealtorScraper
+    from homeharvest.core.scrapers.realtor.queries import GENERAL_RESULTS_QUERY
 
     if getattr(RealtorScraper, "_dps_coming_soon_patched", False):
         return
     original = RealtorScraper._graphql_post
 
     def patched(self, query: str, variables: dict, operation_name: str):
-        if getattr(_COMING_SOON_FETCH, "enabled", False) and isinstance(query, str):
+        if operation_name == "GetHomeSearch" and not self.extra_property_data:
+            query = query.replace(GENERAL_RESULTS_QUERY, _SEARCH_FIELDS)
+        if getattr(_COMING_SOON_FETCH, "enabled", False) and operation_name == "GetHomeSearch":
             query = inject_coming_soon_or_filter(query)
-        return original(self, query, variables, operation_name)
+            query = re.sub(r"\bflags\s*\{", "flags { is_coming_soon ", query)
+        # Paginated searches spawn their own thread pools. Cap actual HTTP work
+        # too, and retry only transient upstream failures on the affected page.
+        for attempt in range(5):
+            with _HTTP_LIMIT:
+                response = original(self, query, variables, operation_name)
+            errors = (response or {}).get("errors") or []
+            if not errors or attempt == 4:
+                break
+            message = str(errors[0].get("message") or "").lower()
+            if not any(word in message for word in ("aborted", "timeout", "timed out", "temporarily unavailable")):
+                break
+            log.warning("Transient error, retrying %s for %s", operation_name, self.location)
+            with _LOCK:
+                _FETCH_HEALTH["retries"] += 1
+            time.sleep(2 ** attempt)
+        if operation_name == "Search_suggestions" and errors:
+            raise RuntimeError("Location lookup failed")
+        if operation_name == "GetHomeSearch":
+            # HomeHarvest 0.8.18 otherwise turns an invalid query into zero results.
+            search = ((response or {}).get("data") or {}).get("homeSearch")
+            if not isinstance(search, dict) or not isinstance(search.get("results"), list):
+                errors = (response or {}).get("errors") or [{}]
+                raise RuntimeError(f"Invalid home search response: {str(errors[0].get('message'))[:200]}")
+            if response.get("errors"):
+                raise RuntimeError("Partial home search response with GraphQL errors")
+            if not variables.get("offset") and search.get("total", 0) > self.limit:
+                log.warning("Source result cap: %s has %s rows, limit %s", self.location, search["total"], self.limit)
+                with _LOCK:
+                    _TRUNCATED.add(self.location)
+        return response
 
     RealtorScraper._graphql_post = patched
     RealtorScraper._dps_coming_soon_patched = True
@@ -63,27 +117,84 @@ def coming_soon_or_filter():
 
 log = logging.getLogger(__name__)
 
-# Module-level fetch health counters (reset at start of each discovery run).
-_FETCH_HEALTH: dict[str, int] = {
-    "calls": 0,
-    "failed": 0,
-    "empty": 0,
-    "ok": 0,
-}
+# One CLI run owns the cache. Never share inventory across mornings or with
+# the independent reverify fetches. Keep large regional queries out of memory.
+_LOCK = threading.Lock()
+_FETCH_HEALTH = dict.fromkeys(("calls", "failed", "empty", "ok", "reused", "retries"), 0)
+_EVENTS: list[dict] = []
+_TRUNCATED: set[str] = set()
+_CACHE: dict[str, Future] | None = None
+_LIMIT = threading.BoundedSemaphore(3)
+_HTTP_LIMIT = threading.BoundedSemaphore(6)
 
 
 def reset_fetch_health() -> None:
-    for k in _FETCH_HEALTH:
-        _FETCH_HEALTH[k] = 0
+    with _LOCK:
+        _FETCH_HEALTH.update(dict.fromkeys(_FETCH_HEALTH, 0))
+        _EVENTS.clear()
+        _TRUNCATED.clear()
+
+
+@contextmanager
+def discovery_session(workers: int):
+    global _CACHE, _LIMIT, _HTTP_LIMIT
+    if _CACHE is not None:
+        raise RuntimeError("Discovery already running")
+    reset_fetch_health()
+    _ensure_coming_soon_patch()
+    _LIMIT = threading.BoundedSemaphore(max(1, workers))
+    _HTTP_LIMIT = threading.BoundedSemaphore(max(1, 2 * workers))
+    _CACHE = {}
+    try:
+        yield
+    finally:
+        _CACHE = None
 
 
 def get_fetch_health() -> dict[str, int]:
-    return dict(_FETCH_HEALTH)
+    with _LOCK:
+        return dict(_FETCH_HEALTH)
+
+
+def fetch_report() -> dict:
+    with _LOCK:
+        return {"health": dict(_FETCH_HEALTH), "queries": list(_EVENTS),
+                "truncated": sorted(_TRUNCATED)}
+
+
+def _request(kwargs: dict, *, coming_soon: bool, cacheable: bool) -> list[dict]:
+    # A shared future prevents two workers sending the same ZIP search.
+    cache = _CACHE if cacheable else None
+    if cache is not None:
+        key = json.dumps([coming_soon, kwargs], sort_keys=True)
+        ticket = Future()
+        with _LOCK:
+            result = cache.setdefault(key, ticket)
+            if result is not ticket:
+                _FETCH_HEALTH["reused"] += 1
+        if result is not ticket:
+            return result.result()
+    try:
+        with _LIMIT:
+            if coming_soon:
+                with coming_soon_or_filter():
+                    rows = scrape_property(**kwargs)
+            else:
+                rows = scrape_property(**kwargs)
+        if not isinstance(rows, list):
+            raise ValueError("Unexpected listing response")
+        if cache is not None:
+            ticket.set_result(rows)
+        return rows
+    except BaseException as exc:
+        if cache is not None:
+            ticket.set_exception(exc)
+        raise
 
 
 def is_fetch_catastrophic(records: list[dict[str, Any]] | None = None) -> bool:
     """True when discovery produced no usable inventory after multiple failures."""
-    health = _FETCH_HEALTH
+    health = get_fetch_health()
     if health["failed"] < 3:
         return False
     if records is None:
@@ -106,6 +217,8 @@ def fetch_town_listings(
     pass_name: str = "for_sale",
     coming_soon: bool = False,
 ) -> list[dict[str, Any]]:
+    if _CACHE is None:
+        _ensure_coming_soon_patch()
     if coming_soon:
         exclude_pending = False
     kwargs: dict[str, Any] = {
@@ -113,16 +226,21 @@ def fetch_town_listings(
         "listing_type": listing_type,
         "return_type": "raw",
         "exclude_pending": exclude_pending if listing_type == "for_sale" else False,
-        "extra_property_data": True,
+        # The base search includes MLS details, units and primary photo already.
+        "extra_property_data": False,
+        # Keep all pages of the thread-local coming-soon hook in this thread.
+        "parallel": not coming_soon,
         "limit": 10000,
     }
     if radius:
-        kwargs["radius"] = radius
+        kwargs["radius"] = float(radius)
     if foreclosure:
         kwargs["foreclosure"] = True
     if property_type:
-        kwargs["property_type"] = property_type
-    if past_days is not None:
+        kwargs["property_type"] = [property_type] if isinstance(property_type, str) else property_type
+    # HomeHarvest sets an unsupported sort=pending_date with past_days.
+    # All *currently* pending/contingent homes are negatives, even on long contracts.
+    if past_days is not None and listing_type != "pending":
         kwargs["past_days"] = past_days
     if lot_sqft_min is not None:
         kwargs["lot_sqft_min"] = lot_sqft_min
@@ -131,43 +249,46 @@ def fetch_town_listings(
         "Fetching %s [%s] (type=%s, foreclosure=%s, radius=%s, coming_soon=%s)...",
         search_location, pass_name, listing_type, foreclosure, radius, coming_soon,
     )
-    _FETCH_HEALTH["calls"] += 1
+    started = time.monotonic()
+    error = None
     try:
-        if coming_soon:
-            with coming_soon_or_filter():
-                results = scrape_property(**kwargs)
-        else:
-            results = scrape_property(**kwargs)
-    except Exception as e:
-        _FETCH_HEALTH["failed"] += 1
-        log.warning("Fetch failed for %s [%s]: %s", search_location, pass_name, e)
-        return []
-
-    if not results:
-        _FETCH_HEALTH["empty"] += 1
-        log.info("  -> 0 listings (empty)")
-        return []
-
-    _FETCH_HEALTH["ok"] += 1
-    for r in results:
-        r["_fetch_town"] = town_name
-        r["_fetch_location"] = search_location
-        r["_fetch_foreclosure"] = foreclosure
-        r["_fetch_pass"] = pass_name
-        r["_listing_type_query"] = listing_type
-    log.info("  -> %d listings", len(results))
-    return results
+        results = _request(kwargs, coming_soon=coming_soon,
+                           cacheable=not pass_name.startswith(("caves-", "large-land-")))
+    except Exception as exc:
+        error = str(exc)[:300] or type(exc).__name__
+        log.warning("Fetch failed for %s [%s]: %s", search_location, pass_name, error)
+        results = []
+    outcome = "failed" if error else "ok" if results else "empty"
+    with _LOCK:
+        _FETCH_HEALTH["calls"] += 1
+        _FETCH_HEALTH[outcome] += 1
+        _EVENTS.append({"town": town_name, "location": search_location, "pass": pass_name,
+                        "type": listing_type, "count": len(results), "error": error,
+                        "seconds": round(time.monotonic() - started, 2)})
+    # Downstream code annotates rows by pass. Never mutate the cache.
+    return [dict(r, _fetch_town=town_name, _fetch_location=search_location,
+                 _fetch_foreclosure=foreclosure, _fetch_pass=pass_name,
+                 _listing_type_query=listing_type) for r in results]
 
 
 def _record_key(record: dict[str, Any]) -> str | None:
     pid = record.get("property_id") or record.get("listing_id") or record.get("href")
-    return str(pid) if pid else None
+    stream = record.get("_negative_check") or record.get("_listing_type_query") or "for_sale"
+    return f"{stream}:{pid}" if pid else None
 
 
 def _merge_unique(all_records: list, seen: set[str], batch: list) -> int:
     added = 0
     for record in batch:
         key = _record_key(record)
+        if record.get("_fetch_foreclosure") and not record.get("_negative_check"):
+            # Positive results from the dedicated foreclosure query add
+            # information even when a broader city/ZIP search found them first.
+            match = record
+            if key and key in seen:
+                match = next(r for r in all_records if _record_key(r) == key)
+            match["_fetch_foreclosure"] = True
+            match["flags"] = {**(match.get("flags") or {}), "is_foreclosure": True}
         if key and key in seen:
             continue
         if key:
@@ -201,7 +322,9 @@ def fetch_all_towns(
     include_distress = scan_cfg.get("include_distress_passes", True)
     include_sold_pending = scan_cfg.get("include_sold_pending_checks", True)
 
-    reset_fetch_health()
+    if _CACHE is None:
+        reset_fetch_health()
+        _ensure_coming_soon_patch()
     towns = enabled_towns(config, include_optional=include_optional)
     if towns_filter:
         wanted = {t.lower() for t in towns_filter}
@@ -229,19 +352,13 @@ def fetch_all_towns(
         )
         log.info("  %s for_sale unique added: %d", town_name, added)
 
-        # Pass 2: foreclosure (retry without radius if empty)
+        # Area searches ignore radius. Repeating an empty search without it adds no inventory.
         if include_foreclosure:
             fc = fetch_town_listings(
                 town_name, location, radius=radius,
                 exclude_pending=exclude_pending, foreclosure=True,
                 pass_name="foreclosure",
             )
-            if not fc:
-                fc = fetch_town_listings(
-                    town_name, location, radius=None,
-                    exclude_pending=exclude_pending, foreclosure=True,
-                    pass_name="foreclosure-noradius",
-                )
             _merge_unique(all_records, seen, fc)
 
         # Pass 3: ZIP searches
@@ -264,6 +381,8 @@ def fetch_all_towns(
                 if name == "price_reduced":
                     continue  # filtered post-fetch
                 ptype = dpass.get("property_type")
+                if name in {"land", "mobile"} and not scan_cfg.get(f"include_{name}", True):
+                    continue
                 if not ptype:
                     continue
                 _merge_unique(
@@ -277,23 +396,18 @@ def fetch_all_towns(
 
         # Pass 5: sold + pending inventories for negative checks
         if include_sold_pending:
-            sold = fetch_town_listings(
-                town_name, location, radius=radius,
-                listing_type="sold", past_days=sold_days,
-                exclude_pending=False, pass_name="sold-check",
-            )
-            for r in sold:
-                r["_negative_check"] = "sold"
-            _merge_unique(all_records, seen, sold)
-
-            pending = fetch_town_listings(
-                town_name, location, radius=radius,
-                listing_type="pending", past_days=pending_days,
-                exclude_pending=False, pass_name="pending-check",
-            )
-            for r in pending:
-                r["_negative_check"] = "pending"
-            _merge_unique(all_records, seen, pending)
+            check_locations = [location]
+            if include_zips:
+                check_locations.extend(str(z) for z in town_cfg.get("zips") or [])
+            for place in dict.fromkeys(check_locations):
+                for kind, days in (("sold", sold_days), ("pending", pending_days)):
+                    rows = fetch_town_listings(
+                        town_name, place, radius=radius, listing_type=kind, past_days=days,
+                        exclude_pending=False, pass_name=f"{kind}-check",
+                    )
+                    for row in rows:
+                        row["_negative_check"] = kind
+                    _merge_unique(all_records, seen, rows)
 
         time.sleep(0.3)  # be polite between towns
 
@@ -336,13 +450,13 @@ def save_raw(records: list[dict], label: str = "realtor-live") -> Path | None:
         return None
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    path = RAW_DIR / f"{label}-{ts}.json"
+    path = RAW_DIR / f"{label}-{ts}.json.gz"
     payload = {
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "count": len(records),
         "records": records,
     }
-    with open(path, "w") as f:
-        json.dump(payload, f, indent=2, default=str)
+    with gzip.open(path, "wt", compresslevel=2, encoding="utf-8") as f:
+        f.write(json.dumps(payload, separators=(",", ":"), default=str))
     log.info("Saved raw data to %s", path)
     return path

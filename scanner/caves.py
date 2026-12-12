@@ -12,6 +12,7 @@ import logging
 import re
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -19,7 +20,7 @@ from typing import Any
 from scanner.config import PROJECT_ROOT
 from scanner.dedup import deduplicate
 from scanner.fetch import _merge_unique, fetch_town_listings
-from scanner.geo import CITY_CENTER_COORDS, extract_coords_with_source, haversine_miles
+from scanner.geo import extract_coords_with_source, haversine_miles
 from scanner.links import attach_alt_links
 from scanner.normalize import normalize_realtor_record
 from scanner.status import is_verified_active
@@ -41,17 +42,17 @@ _STRONG_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bcave\s+home\b", re.I), "Cave"),
     (re.compile(r"\bcave\s+house\b", re.I), "Cave"),
     (re.compile(r"\bcave\s+dwelling\b", re.I), "Cave"),
-    (re.compile(r"\bnatural\s+cave\b", re.I), "Cave"),
-    (re.compile(r"\blimestone\s+cave\b", re.I), "Cave"),
-    (re.compile(r"\bcave\s+on\s+(the\s+)?(property|lot|land)\b", re.I), "Cave"),
+    (re.compile(r"\bnatural\s+caves?\b", re.I), "Cave"),
+    (re.compile(r"\blimestone\s+caves?\b", re.I), "Cave"),
+    (re.compile(r"\bcaves?\s+on\s+(the\s+)?(property|lot|land)\b", re.I), "Cave"),
     (re.compile(r"\bunderground\s+bunker\b", re.I), "Bunker"),
     (re.compile(r"\bbomb\s+shelter\b", re.I), "Bunker"),
     (re.compile(r"\bfallout\s+shelter\b", re.I), "Bunker"),
     (re.compile(r"\btornado\s+bunker\b", re.I), "Bunker"),
     (re.compile(r"\bstorm\s+bunker\b", re.I), "Bunker"),
-    (re.compile(r"\bunderground\s+home\b", re.I), "Underground home"),
+    (re.compile(r"\bunderground\s+(?:home|house|dwelling)\b", re.I), "Underground home"),
     (re.compile(r"\bearth[\s-]?sheltered\b", re.I), "Underground home"),
-    (re.compile(r"\bberm\s+home\b", re.I), "Underground home"),
+    (re.compile(r"\bberm(?:ed)?[\s-]+(?:home|house)\b", re.I), "Underground home"),
     (re.compile(r"\bhobbit\s+home\b", re.I), "Underground home"),
     (re.compile(r"\bsubterranean\s+(home|living|dwelling|quarters)\b", re.I), "Underground home"),
     (re.compile(r"\bunderground\s+living\s+quarters\b", re.I), "Underground home"),
@@ -175,9 +176,9 @@ def _text_blob(raw: dict[str, Any], normalized: dict[str, Any] | None = None) ->
                 parts.append(str(line))
     for tag in raw.get("tags") or []:
         parts.append(str(tag).replace("_", " "))
-    if normalized:
-        parts.append(str(normalized.get("notes") or ""))
-        parts.append(str(normalized.get("lot_size") or ""))
+    if normalized and normalized.get("notes") and not desc:
+        parts.append(str(normalized["notes"]))
+    parts.append(str(raw.get("lot_size") or (normalized or {}).get("lot_size") or ""))
     return "\n".join(p for p in parts if p)
 
 
@@ -191,7 +192,7 @@ def detect_cave_bunker_evidence(
     strength is ``strong`` or ``weak``. No match → (None, [], "").
     """
     blob = _text_blob(raw, normalized)
-    if not blob.strip():
+    if not _has_feature_hint(blob):
         return None, [], ""
 
     # Address kept for Bunker Hill street-name rejection (not scanned for matches).
@@ -280,91 +281,83 @@ def within_drive_band(
     return False
 
 
+# Keep this superset in sync with the strong and weak expressions above.
+# The hub sweep can exceed a gigabyte. Drop obvious non-candidates before
+# retaining their photos, details and marketing text in the combined list.
+_FEATURE_HINTS = (
+    "cave", "bunker", "shelter", "underground", "berm", "hobbit",
+    "subterranean", "cellar",
+)
+
+
+def _has_feature_hint(blob: str) -> bool:
+    lowered = blob.lower()
+    return any(word in lowered for word in _FEATURE_HINTS)
+
+
+def _compact_negative(row: dict[str, Any], kind: str) -> dict[str, Any]:
+    """Keep identifiers, dates, status and address needed by the negative index."""
+    keys = (
+        "property_id", "listing_id", "href", "address", "city", "zip", "state",
+        "pending_date", "last_sold_date", "last_status_change_date", "list_date",
+        "status", "mls_status", "flags", "_listing_type_query", "_fetch_location",
+    )
+    compact = {key: row[key] for key in keys if key in row}
+    compact["location"] = {"address": (row.get("location") or {}).get("address") or {}}
+    compact["_negative_check"] = kind
+    compact["_caves_source"] = f"realtor-{kind}-check"
+    return compact
+
+
 def fetch_caves_listings(config: dict) -> list[dict[str, Any]]:
-    """Fetch for_sale inventory from regional hubs + light negative checks."""
+    """Fetch independent hubs in parallel and merge results in configured order."""
     caves_cfg = _caves_cfg(config)
     scan_cfg = config.get("scan") or {}
     verify_cfg = config.get("verification") or {}
     exclude_pending = scan_cfg.get("exclude_pending", True)
     radius = float(caves_cfg["hub_radius_miles"])
-    sold_days = verify_cfg.get("sold_lookback_days", 90)
-    pending_days = verify_cfg.get("pending_lookback_days", 30)
+    workers = min(3, max(1, int(scan_cfg.get("workers", 3))))
+    hubs = list(dict.fromkeys(caves_cfg["hubs"]))
+
+    def fetch_hub(hub: str) -> tuple[list[dict], list[dict]]:
+        candidates: list[dict] = []
+        negatives: list[dict] = []
+        passes = [("", None)]
+        if caves_cfg.get("include_land_pass", True):
+            passes.append(("-land", ["land", "farm"]))
+        for suffix, types in passes:
+            # Release the full response before starting the next query.
+            for row in fetch_town_listings(
+                "_caves_hub", hub, radius=radius, exclude_pending=exclude_pending,
+                listing_type="for_sale", property_type=types,
+                pass_name=f"caves-hub-{hub}{suffix}",
+            ):
+                if detect_cave_bunker_evidence(row)[0]:
+                    row["_caves_source"] = f"realtor-hub{suffix}"
+                    candidates.append(row)
+        time.sleep(0.2)
+        # The same city query defines both inventory and negative coverage.
+        # No property can publish from a hub with no matching evidence.
+        if candidates and scan_cfg.get("include_sold_pending_checks", True):
+            for kind, days in (("sold", 90), ("pending", 30)):
+                for row in fetch_town_listings(
+                    "_caves_neg", hub, radius=radius, listing_type=kind,
+                    past_days=verify_cfg.get(f"{kind}_lookback_days", days),
+                    exclude_pending=False, pass_name=f"caves-{kind}-{hub}",
+                ):
+                    negatives.append(_compact_negative(row, kind))
+            time.sleep(0.15)
+        return candidates, negatives
 
     all_records: list[dict[str, Any]] = []
     seen: set[str] = set()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for hub, (candidates, negatives) in zip(hubs, pool.map(fetch_hub, hubs)):
+            added = _merge_unique(all_records, seen, candidates)
+            _merge_unique(all_records, seen, negatives)
+            log.info("  caves hub %s unique candidates: %d", hub, added)
 
-    for hub in caves_cfg["hubs"]:
-        batch = fetch_town_listings(
-            "_caves_hub",
-            hub,
-            radius=radius,
-            exclude_pending=exclude_pending,
-            listing_type="for_sale",
-            pass_name=f"caves-hub-{hub}",
-        )
-        for record in batch:
-            record["_caves_source"] = "realtor-hub"
-        added = _merge_unique(all_records, seen, batch)
-        log.info("  caves hub %s unique added: %d", hub, added)
-
-        # Land/farm pass — caves and bunkers often sit on acreage listings.
-        if not caves_cfg.get("include_land_pass", True):
-            time.sleep(0.2)
-            continue
-        land_batch = fetch_town_listings(
-            "_caves_hub",
-            hub,
-            radius=radius,
-            exclude_pending=exclude_pending,
-            listing_type="for_sale",
-            property_type=["land", "farm"],
-            pass_name=f"caves-hub-{hub}-land",
-        )
-        for record in land_batch:
-            record["_caves_source"] = "realtor-hub-land"
-        land_added = _merge_unique(all_records, seen, land_batch)
-        log.info("  caves hub %s land/farm unique added: %d", hub, land_added)
-        time.sleep(0.2)
-
-    # Negative checks on all configured hubs.
-    if scan_cfg.get("include_sold_pending_checks", True):
-        check_hubs = list(caves_cfg["hubs"])
-        for hub in check_hubs:
-            sold = fetch_town_listings(
-                "_caves_neg",
-                hub,
-                radius=radius,
-                listing_type="sold",
-                past_days=sold_days,
-                exclude_pending=False,
-                pass_name=f"caves-sold-{hub}",
-            )
-            for record in sold:
-                record["_negative_check"] = "sold"
-                record["_caves_source"] = "realtor-sold-check"
-            _merge_unique(all_records, seen, sold)
-
-            pending = fetch_town_listings(
-                "_caves_neg",
-                hub,
-                radius=radius,
-                listing_type="pending",
-                past_days=pending_days,
-                exclude_pending=False,
-                pass_name=f"caves-pending-{hub}",
-            )
-            for record in pending:
-                record["_negative_check"] = "pending"
-                record["_caves_source"] = "realtor-pending-check"
-            _merge_unique(all_records, seen, pending)
-            time.sleep(0.15)
-
-    log.info(
-        "Caves fetch complete: %d raw records (origin=%s, hub_r=%.0f mi)",
-        len(all_records),
-        caves_cfg.get("origin_label"),
-        radius,
-    )
+    log.info("Caves fetch: %d candidates and checks, %d hubs", len(all_records), len(hubs))
     return all_records
 
 
@@ -413,18 +406,12 @@ def compile_caves_listings(
 
         coord_info = extract_coords_with_source(raw) or extract_coords_with_source(rec)
         if coord_info is None:
-            # Last resort: city name in CITY_CENTER_COORDS
-            city = (rec.get("city") or "").strip().lower()
-            if city in CITY_CENTER_COORDS:
-                lat, lon = CITY_CENTER_COORDS[city]
-                coord_info = (lat, lon, "city_center")
-            else:
-                stats["rejected_no_location"] += 1
-                continue
+            stats["rejected_no_location"] += 1
+            continue
 
         lat, lon, coords_source = coord_info
         miles = haversine_miles(ZIP_60189_CENTER[0], ZIP_60189_CENTER[1], lat, lon)
-        hours = estimate_drive_hours(lat, lon, highway_mph=highway_mph)
+        hours = round(miles / (highway_mph if highway_mph > 0 else 55), 2)
 
         if not within_drive_band(
             hours, strength, max_hours=max_hours, exceptional_max_hours=exceptional_max
@@ -455,6 +442,7 @@ def compile_caves_listings(
             "lot_size": rec.get("lot_size", ""),
             "year_built": rec.get("year_built"),
             "list_date": rec.get("list_date"),
+            "listing_date_source": rec.get("listing_date_source"),
             "status": rec.get("mls_status") or rec.get("status") or "Active",
             "mls_status": rec.get("mls_status", ""),
             "listing_source": rec.get("listing_source") or "Realtor.com",
@@ -493,7 +481,7 @@ def compile_caves_listings(
     deduped.sort(
         key=lambda p: (
             0 if p.get("preferred_band") else 1,
-            p.get("drive_hours_from_60189") or 99,
+            p["drive_hours_from_60189"],
             strength_rank.get(p.get("evidence_strength") or "", 9),
             p.get("list_price") is None,
             p.get("list_price") or 0,

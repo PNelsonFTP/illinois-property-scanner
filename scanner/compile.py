@@ -11,9 +11,8 @@ from typing import Any
 from scanner.assessor import attach_assessor_links
 from scanner.audit import write_rejection_audit
 from scanner.config import COMPILED_PATH, LEGACY_RAW_GLOB, PROJECT_ROOT, load_config
-from scanner.dedup import deduplicate
+from scanner.dedup import deduplicate, normalize_addr
 from scanner.distress import (
-    calculate_score,
     detect_distress_signals,
     estimate_acres,
     is_land_type,
@@ -52,6 +51,7 @@ def compile_records(
     *,
     include_legacy: bool = False,
     include_public_records: bool = False,
+    write_audit: bool = True,
     config: dict | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int], list[dict[str, Any]]]:
     """
@@ -84,9 +84,32 @@ def compile_records(
             stats["legacy_normalized"] += 1
 
     if include_public_records:
-        for rec in load_public_records():
-            normalized.append(rec)
+        # County notices are leads. They can add evidence to a unique live
+        # listing, but cannot establish that a home is currently for sale.
+        by_address: dict[str, list[dict]] = {}
+        for rec in normalized:
+            if rec.get("_raw_source") == "realtor.com" and is_verified_active(rec, config)[0]:
+                key = normalize_addr(rec["address"], rec["city"], rec["zip"])
+                by_address.setdefault(key, []).append(rec)
+        for lead in load_public_records():
             stats["public_records_loaded"] += 1
+            key = normalize_addr(lead["address"], lead["city"], lead["zip"])
+            matches = by_address.get(key, [])
+            if (
+                lead["state"].lower() in ("il", "illinois")
+                and lead["city"] and len(lead["zip"]) >= 5 and len(matches) == 1
+            ):
+                matches[0]["distress_types"] = ["public-record"]
+                matches[0]["needs_review"] = True
+                stats["public_records_matched"] += 1
+            else:
+                stats["unverified_public_record"] += 1
+                rejections.append({
+                    "address": lead["address"], "city": lead["city"], "zip": lead["zip"],
+                    "reason": "unverified_public_record",
+                    "detail": "no unique active MLS match by address, city and ZIP",
+                    "source_file": lead.get("_source_file"),
+                })
 
     accepted: list[dict[str, Any]] = []
     verified_at = datetime.now(timezone.utc).isoformat()
@@ -125,11 +148,7 @@ def compile_records(
             continue
 
         is_live = rec.get("_raw_source") == "realtor.com"
-        is_public = rec.get("_raw_source") == "public-record"
-        if is_public:
-            active, reason = True, "public-record import"
-            rec["verification_source"] = "public-record"
-        elif is_live:
+        if is_live:
             active, reason = is_verified_active(rec, config)
             rec["verification_source"] = "realtor.com-live"
         else:
@@ -166,15 +185,13 @@ def compile_records(
         if acres is None:
             acres = estimate_acres(rec)
 
-        # Vacant lots / farms under threshold → Large land mode only.
-        # Public-record CSV rows often omit acres; don't auto-reject those.
-        if is_land_type(ptype) and not is_public:
+        if is_land_type(ptype):
             if acres is None or acres < min_land_acres:
                 stats["rejected_small_vacant_lot"] += 1
                 rejections.append({
                     "address": addr, "city": rec.get("city"),
                     "reason": "small_vacant_lot",
-                    "detail": f"land/farm under {min_land_acres:g} acres (use Large land mode)",
+                    "detail": f"land/farm below {min_land_acres:g} acres or acreage unknown",
                 })
                 continue
 
@@ -194,9 +211,9 @@ def compile_records(
         if distress.get("original_list_price"):
             rec["original_list_price"] = distress["original_list_price"]
 
-        rec["distress_score"] = calculate_score(rec, distress["tags"])
-        rec["verified_at"] = verified_at if (is_live or is_public) else rec.get("verified_at")
-        rec["last_seen_active_at"] = verified_at if (is_live or is_public) else rec.get("last_seen_active_at")
+        rec["distress_score"] = distress["score_preview"]
+        rec["verified_at"] = verified_at if is_live else rec.get("verified_at")
+        rec["last_seen_active_at"] = verified_at if is_live else rec.get("last_seen_active_at")
         rec["status"] = rec.get("mls_status") or rec.get("status") or "Active"
         rec["verification_note"] = reason
 
@@ -259,6 +276,7 @@ def compile_records(
             "lot_rent_monthly": rec.get("lot_rent_monthly"),
             "subdivision": rec.get("subdivision"),
             "list_date": rec.get("list_date"),
+            "listing_date_source": rec.get("listing_date_source"),
         }
         attach_alt_links(entry)
         attach_assessor_links(entry)
@@ -279,7 +297,8 @@ def compile_records(
         prop["id"] = i + 1
 
     stats["final_count"] = len(final)
-    write_rejection_audit(rejections, label="compile")
+    if write_audit:
+        write_rejection_audit(rejections, label="compile")
     return final, dict(stats), rejections
 
 

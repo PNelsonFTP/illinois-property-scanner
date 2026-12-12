@@ -16,6 +16,7 @@
 # Large-land acreage trust rules: docs/ACREAGE.md
 
 scan:
+  workers: 3
   radius_miles: 3
   rural_radius_miles: 6
   exclude_pending: true
@@ -84,6 +85,14 @@ large_land:
     - "Kendall County, IL"
     - "Grundy County, IL"
     - "Lee County, IL"
+    - "Kane County, IL"
+    - "DuPage County, IL"
+    - "Will County, IL"
+    - "Bureau County, IL"
+    - "Ogle County, IL"
+    - "Winnebago County, IL"
+    - "McHenry County, IL"
+    - "Livingston County, IL"
   hubs:
     - "Lake Holiday, IL"
     - "Sandwich, IL"
@@ -147,13 +156,13 @@ caves_bunkers:
     - "Grand Rapids, MI"
     - "Ann Arbor, MI"
     - "Lansing, MI"
-  # Land/farm hub pass is implemented in caves.py by another agent; config flag only.
+  # These are area searches. City names do not imply a complete radius search.
   include_land_pass: true
 
 verification:
   require_reverify: true
   sold_lookback_days: 90
-  pending_lookback_days: 30
+  # Pending checks include all current contracts, even those older than 30 days.
   dead_link_timeout_sec: 12
   consensus_min_sources: 1
 

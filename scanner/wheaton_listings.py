@@ -44,6 +44,8 @@ def _wheaton_cfg(config: dict) -> dict[str, Any]:
 def _is_wheaton_listing(rec: dict[str, Any], cfg: dict[str, Any]) -> bool:
     city = (rec.get("city") or "").strip().lower()
     zip_code = str(rec.get("zip") or "").strip()[:5]
+    if (rec.get("state") or "IL").strip().upper() not in {"IL", "ILLINOIS"}:
+        return False
     allowed_cities = {c.strip().lower() for c in cfg.get("cities") or _DEFAULT_CITIES}
     allowed_zips = {str(z).strip()[:5] for z in cfg.get("zips") or _DEFAULT_ZIPS}
     # City labels bleed (Carol Stream 60188 often says "Wheaton"). ZIP wins.
@@ -99,48 +101,19 @@ def fetch_wheaton_listings(config: dict) -> list[dict[str, Any]]:
         time.sleep(0.2)
 
     if scan_cfg.get("include_sold_pending_checks", True):
-        sold = fetch_town_listings(
-            "Wheaton",
-            location,
-            radius=radius,
-            listing_type="sold",
-            past_days=sold_days,
-            exclude_pending=False,
-            pass_name="wheaton-sold",
-        )
-        for record in sold:
-            record["_negative_check"] = "sold"
-            record["_wheaton_source"] = "realtor-sold-check"
-        _merge_unique(all_records, seen, sold)
-
-        pending = fetch_town_listings(
-            "Wheaton",
-            location,
-            radius=radius,
-            listing_type="pending",
-            past_days=pending_days,
-            exclude_pending=False,
-            pass_name="wheaton-pending",
-        )
-        for record in pending:
-            record["_negative_check"] = "pending"
-            record["_wheaton_source"] = "realtor-pending-check"
-        _merge_unique(all_records, seen, pending)
-
-        for zip_code in (wcfg.get("zips") or [])[:2]:
-            sold_z = fetch_town_listings(
-                "Wheaton",
-                str(zip_code),
-                radius=radius,
-                listing_type="sold",
-                past_days=sold_days,
-                exclude_pending=False,
-                pass_name=f"wheaton-sold-zip-{zip_code}",
-            )
-            for record in sold_z:
-                record["_negative_check"] = "sold"
-                record["_wheaton_source"] = "realtor-sold-check"
-            _merge_unique(all_records, seen, sold_z)
+        # Apply both checks to every city/ZIP used for active discovery.
+        for area in dict.fromkeys([location, *(str(z) for z in wcfg.get("zips") or [])]):
+            suffix = "" if area == location else f"-zip-{area}"
+            for kind, days in (("sold", sold_days), ("pending", pending_days)):
+                checks = fetch_town_listings(
+                    "Wheaton", area, radius=radius, listing_type=kind,
+                    past_days=days, exclude_pending=False,
+                    pass_name=f"wheaton-{kind}{suffix}",
+                )
+                for record in checks:
+                    record["_negative_check"] = kind
+                    record["_wheaton_source"] = f"realtor-{kind}-check"
+                _merge_unique(all_records, seen, checks)
             time.sleep(0.15)
 
     log.info(
@@ -217,6 +190,7 @@ def compile_wheaton_listings(
             "lot_size": rec.get("lot_size", ""),
             "year_built": rec.get("year_built"),
             "list_date": rec.get("list_date"),
+            "listing_date_source": rec.get("listing_date_source"),
             "status": rec.get("mls_status") or rec.get("status") or "Active",
             "mls_status": rec.get("mls_status", ""),
             "listing_source": rec.get("listing_source") or "Realtor.com",
@@ -225,6 +199,7 @@ def compile_wheaton_listings(
             "notes": (rec.get("notes") or "")[:500],
             "property_id": rec.get("property_id"),
             "listing_id": rec.get("listing_id"),
+            "coords_source": coord_info[2] if coord_info else None,
             "lat": rec.get("lat") if rec.get("lat") is not None else (
                 coord_info[0] if coord_info else None
             ),

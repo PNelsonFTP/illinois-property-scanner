@@ -144,23 +144,23 @@ def _combined_place_text(record: dict[str, Any], hints: dict[str, str]) -> str:
 
 
 def is_lake_holiday_area(record: dict[str, Any], hints: dict[str, str] | None = None) -> bool:
-    hints = hints or extract_location_hints(record)
+    if not _illinois(record):
+        return False
+    if hints is None:
+        hints = extract_location_hints(record)
     city = (record.get("city") or "").strip().lower()
-    place = _combined_place_text(record, hints)
-
     if city == "lake holiday":
         return True
+    # Wildwood is also a common street/subdivision name outside this community.
+    if city == "sheridan" or (
+        city not in ("sandwich", "somonauk") and listing_zip(record) not in ("60548", "60552")
+    ):
+        return False
+    place = _combined_place_text(record, hints)
     for marker in LAKE_HOLIDAY_NEIGHBORHOODS:
         if marker in place:
             return True
-    if "lake holiday" in place:
-        return True
-
     if city == "sandwich":
-        addr = (record.get("address") or "").lower()
-        wildwood_streets = ("meadowlark", "hickory ln", "poplar dr", "cedar ln", "cardinal ln")
-        if any(s in addr for s in wildwood_streets):
-            return True
         for marker in LAKE_HOLIDAY_STREET_MARKERS:
             if marker in place:
                 return True
@@ -197,6 +197,17 @@ def haversine_miles(
     return 2 * radius * math.asin(math.sqrt(a))
 
 
+def _illinois(record: dict[str, Any]) -> bool:
+    """Town and centroid tables are IL-only. Keep older rows lacking a state."""
+    nested = (record.get("location") or {}).get("address") or {}
+    state = str(record.get("state") or nested.get("state_code") or "").strip().lower()
+    return state in ("", "il", "illinois")
+
+
+def _valid_coords(lat: float, lon: float) -> bool:
+    return -90 <= lat <= 90 and -180 <= lon <= 180 and (lat, lon) != (0, 0)
+
+
 def extract_coords_with_source(
     record: dict[str, Any],
 ) -> tuple[float, float, str] | None:
@@ -212,7 +223,8 @@ def extract_coords_with_source(
             source = record.get("coords_source")
             if source not in ("listing", "city_center"):
                 source = "listing"
-            return lat, lon, source
+            if _valid_coords(lat, lon) and (source == "listing" or _illinois(record)):
+                return lat, lon, source
         except (TypeError, ValueError):
             pass
 
@@ -223,12 +235,13 @@ def extract_coords_with_source(
         lat, lon = coord.get("lat"), coord.get("lon")
         if lat is not None and lon is not None:
             try:
-                return float(lat), float(lon), "listing"
+                if _valid_coords(float(lat), float(lon)):
+                    return float(lat), float(lon), "listing"
             except (TypeError, ValueError):
                 pass
 
     city = (record.get("city") or "").strip().lower()
-    if city in CITY_CENTER_COORDS:
+    if city in CITY_CENTER_COORDS and _illinois(record):
         lat, lon = CITY_CENTER_COORDS[city]
         return lat, lon, "city_center"
     return None
@@ -264,7 +277,8 @@ def town_zip_set(town_name: str, config: dict | None = None) -> set[str]:
 def _zip_to_towns(config: dict | None) -> dict[str, list[tuple[str, str]]]:
     """Map ZIP → [(town, county), ...] from enabled town configs."""
     mapping: dict[str, list[tuple[str, str]]] = {}
-    towns = enabled_towns(config or {}, include_optional=True)
+    cfg = config or {}
+    towns = enabled_towns(cfg, include_optional=cfg.get("_include_optional"))
     for name, zone in towns.items():
         county = zone.get("county", "")
         for zip_code in zone.get("zips") or []:
@@ -313,6 +327,8 @@ def within_town_radius(
     to reject city-name bleed (Carol Stream labeled Wheaton, Somonauk St
     in Sycamore) when the ZIP is not one of the town's ZIPs.
     """
+    if not _illinois(record):
+        return False
     config = config or {}
     towns = enabled_towns(config, include_optional=True)
     zone = towns.get(town_name)
@@ -404,6 +420,8 @@ def classify_town(record: dict[str, Any], config: dict | None = None) -> tuple[s
     Lake Holiday takes priority over Sandwich for Wildwood streets.
     Sheridan is its own town when optional towns are enabled; otherwise excluded.
     """
+    if not _illinois(record):
+        return None, None
     hints = extract_location_hints(record)
     city = (record.get("city") or "").strip().lower()
     city_map = _active_city_map(config)
@@ -444,10 +462,13 @@ def classify_town(record: dict[str, Any], config: dict | None = None) -> tuple[s
     if city:
         return _classify_by_zip(zip_code, zip_map)
 
-    # Address-embedded city only when MLS city is blank
-    addr = (record.get("address") or "").lower()
+    # When MLS city is blank prefer the ZIP. Street names alone cannot
+    # establish a city (e.g. "Somonauk St" outside Somonauk).
+    if zip_code:
+        return _classify_by_zip(zip_code, zip_map)
+    addr = (record.get("address") or "").lower().partition(",")[2].strip()
     for key, (town, county) in city_map.items():
-        if re.search(rf"\b{re.escape(key)}\b", addr):
+        if re.match(rf"{re.escape(key)}(?:\s*,|\s+il\b|$)", addr):
             if town == "Lake Holiday" or is_lake_holiday_area(record, hints):
                 return "Lake Holiday", county
             if town in (

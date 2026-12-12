@@ -19,6 +19,8 @@ logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 if __name__ == "__main__":
     config = load_config()
-    final, stats = compile_records([], include_legacy=True, config=config)
-    save_compiled(final)
+    final, stats, _ = compile_records([], include_legacy=True, config=config, write_audit=False)
+    preview = Path(__file__).resolve().parent / "data/preview/legacy.json"
+    preview.parent.mkdir(parents=True, exist_ok=True)
+    save_compiled(final, preview)
     print_summary(final, stats)

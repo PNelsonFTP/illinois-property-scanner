@@ -10,3 +10,8 @@ data/audit/
 .env.*
 credentials*.json
 *.pem
+data/public_records/*.csv
+data/.staging/
+data/.refresh.lock
+data/preview/
+.pytest_cache/
