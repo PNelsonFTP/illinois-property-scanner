@@ -53,6 +53,12 @@ The eight modes can overlap. Changes in thresholds, geographies and verification
 | 6 | Successful regional discovery can resume for up to 15 minutes after interruption. Live status and negative checks run again. HomeHarvest calls now have scoped timeouts and latency measurements. | Other modes restart from fresh data. |
 | 7 | [Encrypted local backups](EVIDENCE.md), restore verification, contact redaction and publication checks are in place. | Early public Git objects remain accessible. A second failure domain and independent key custody are still needed. |
 
+## Follow-up collection on December 12
+
+The final full scan took 221 seconds before publication. It completed 371 discovery calls without a final failure or reported cap. Regional discovery covered 34 cities and 24 counties. The counties added 4,857 IDs to the 49,440 distinct observed IDs. The 28 active regional results included two verified listings for one house, leaving 27 offerings. Both listing URLs remain available. Land checks matched 142 of 155 supplied PIN references and replaced eight city markers.
+
+Compared with the first release that day, the revised scanner retained 53 of 56 distressed listings. Three had cumulative days that qualified under the previous calculation while their current listing days fell below the threshold. Five more records qualified for the seven-day window. The in-app change indicator compares consecutive scans, including unpublished local verification passes.
+
 ## Remaining work in priority order
 
 | Priority | Follow-up | Why it remains open |

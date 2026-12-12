@@ -57,6 +57,7 @@ from scanner.fetch import (
 from scanner.geo import enabled_towns
 from scanner.caves import (
     compile_caves_listings,
+    consolidate_verified_homes,
     fetch_caves_listings,
     print_caves_summary,
     save_caves_listings,
@@ -263,6 +264,9 @@ def _run_caves_listings(
     stats["final_count"] = len(kept)
     for i, record in enumerate(kept):
         record["id"] = i + 1
+    kept = consolidate_verified_homes(kept)
+    stats["final_count"] = len(kept)
+    stats["cross_listing_copies"] = stats["validation_kept"] - len(kept)
     save_caves_listings(kept, config=config)
     print_caves_summary(kept, stats)
     return kept, stats

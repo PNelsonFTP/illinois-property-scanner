@@ -134,7 +134,7 @@ DISPLAY_FIELDS = frozenset("""
     days_since_listed is_new_construction rent_area feature_type cave_evidence evidence_strength
     drive_hours_from_60189 miles_from_60189 preferred_band coords_source pool_type
     pool_evidence price_per_acre miles_from_lake_holiday land_evidence landwatch_url
-    lands_of_america_url coming_soon_date
+    lands_of_america_url coming_soon_date alternate_listings
 """.split())
 
 
@@ -691,6 +691,10 @@ function historyBlock(p){{
   const ph=p.price_history||[];
   const dh=p.dom_history||[];
   let html=parcelBlock(p);
+  (p.alternate_listings||[]).forEach(item=>{{
+    const href=safeHttpUrl(item.listing_url);
+    if(href)html+='<div class="hist"><a target="_blank" rel="noopener noreferrer" href="'+e(href)+'">Alternate listing for this home</a></div>';
+  }});
   if(p.listing_transition==='later_listing')html+='<div class="hist">New listing ID · listed '+e(p.days_after_prior_observation)+'d after previous listing last seen on '+e(p.prior_last_seen)+'</div>';
   if(p.listing_transition==='id_change_unconfirmed')html+='<div class="hist">Listing ID changed · relisting unconfirmed</div>';
   if(ph.length){{

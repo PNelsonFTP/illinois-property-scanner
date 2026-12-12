@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from scanner.config import PROJECT_ROOT
-from scanner.dedup import deduplicate
+from scanner.dedup import deduplicate, normalize_addr
 from scanner.fetch import _merge_unique, _record_key, fetch_town_listings
 from scanner.geo import extract_coords_with_source, haversine_miles
 from scanner.links import attach_alt_links
@@ -609,6 +609,47 @@ def compile_caves_listings(
     out["exceptional_max_hours"] = exceptional_max
     out["origin_zip"] = caves_cfg["origin_zip"]
     return deduped, out
+
+
+def consolidate_verified_homes(rows: list[dict]) -> list[dict]:
+    """Resolve separately verified copies of an identical house offering.
+
+    Different property IDs are retained as evidence. Never merge land by road
+    name, apartments by building, or lots that merely share a description.
+    """
+    unique = []
+    indices = {}
+    for row in rows:
+        address = normalize_addr(row.get("address"), row.get("city"), row.get("zip"))
+        details = tuple(row.get(k) for k in (
+            "state", "city", "zip", "list_price", "sqft", "beds", "baths",
+            "lot_size", "year_built", "listed_local_date", "feature_type",
+        ))
+        notes = " ".join((row.get("notes") or "").casefold().split())
+        if (row.get("property_type") != "SFH" or not re.match(r"^\d", address)
+                or not all(details) or len(notes) < 150 or not row.get("property_id")
+                or not row.get("listing_id") or not row.get("reverify_note", "").startswith("reverify active")):
+            unique.append(row)
+            continue
+        key = address, details, notes
+        if key not in indices:
+            indices[key] = len(unique)
+            unique.append(row)
+            continue
+        idx = indices[key]
+        current = unique[idx]
+        # Deterministic identity when the feed changes its row order.
+        first, second = sorted((current, row), key=lambda x: str(x["property_id"]))
+        combined = dict(first)
+        combined["alternate_listings"] = list(current.get("alternate_listings", [])) + [
+            {k: second.get(k) for k in ("property_id", "listing_id", "listing_url")}]
+        combined["needs_review"] = True
+        combined["cave_evidence"] = [*row.get("cave_evidence", []),
+            "Multiple matching listings for this house. Check the map marker."]
+        unique[idx] = combined
+    for i, row in enumerate(unique, 1):
+        row["id"] = i
+    return unique
 
 
 def save_caves_listings(

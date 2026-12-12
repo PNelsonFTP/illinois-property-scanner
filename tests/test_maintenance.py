@@ -178,3 +178,19 @@ def test_private_review_withholds_stale_auction_leads():
         {"address": "1 First St", "city": "Park", "status": "scheduled", "county": "Kane",
          "sale_at": "2026-12-15T09:00:00-06:00", "source_url": "https://example.org"}])
     assert "1 First St" in review_text(meta, watch, [], {})
+
+
+def test_verified_syndicated_cave_house_requires_strong_identity():
+    from scanner.caves import consolidate_verified_homes
+    a = dict(address="14 Oak Lane", city="Example", state="IL", zip="61000",
+             listing_id="22", property_id="abc", property_type="SFH", sqft=2000, beds=4, baths=3,
+             year_built=1995, lot_size="42000 sq ft", list_price=300000, listed_local_date="2026-11-19",
+             feature_type="Cave", reverify_note="reverify active (Active)", notes="A natural cave " * 16)
+    b = dict(a, address="14 Oak Ln", property_id="def", listing_id="44")
+    for items in ([a, b], [b, a]):
+        only, = consolidate_verified_homes(items)
+        assert only["property_id"] == "abc" and only["alternate_listings"][0]["property_id"] == "def"
+        assert only["needs_review"]
+    for change in ({"property_type": "Farm"}, {"lot_size": "50000 sq ft"},
+                   {"reverify_note": ""}, {"address": "14 Oak Ln #4"}, {"notes": ""}):
+        assert len(consolidate_verified_homes([a, dict(b, **change)])) == 2

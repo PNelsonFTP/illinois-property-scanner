@@ -38,3 +38,7 @@ Each successful staged run with `coverage_audit` enabled produces a private `dat
 | `county_queries` | Logical county searches including any checkpoint hits and negative checks |
 
 The published list includes evidence retained after verification. It can contain different offers for overlapping tracts. The geography is selective. Descriptions may omit a feature or describe a nearby attraction, and a listing can remain undiscovered outside the configured partitions. Drive hours use straight-line distance divided by 55 mph and can substantially underestimate road time near the Great Lakes.
+
+## Overlapping listings
+
+Recheck individual listings before consolidating distinct property IDs for a single-family home. The rule requires a matching numbered address, city, ZIP, state, date, price, feature, home details, lot size and identical substantial remarks. The dashboard retains alternate links and flags the map location for review. This rule never collapses separate land tracts or apartment units.
