@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:23:21.014564+00:00",
+  "generated_at": "2026-12-12T17:55:11.723849+00:00",
   "count": 77,
   "center": "Lake Holiday, IL",
   "min_acres": 20,
@@ -23,6 +23,14 @@
       "acres": 239.74,
       "acres_source": "mls_lot_size_acres",
       "dom": 19,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 19,
+      "listed_local_date": "2026-07-13",
+      "elapsed_listing_days": 152,
+      "parcel_pins": [
+        "111616300006"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -38,8 +46,8 @@
       "notes": "Located just east of Amboy in highly desirable Lee County, Illinois, this exceptional 239+/- acre mixed-use farm offers an outstanding combination of productive farmland, mature timber, water features, and exceptional recreational opportunities. With approximately 135+/- acres of productive row crop ground, this property provides built-in income while offering outstanding potential for hunting, recreation, habitat enhancement, and future investment. Conveniently positioned with quick access to Interstate 39 and Interstate 88, the property is easily accessible while maintaining the privacy and rural setting buyers seek. The farm is divided into several sections located along Inlet Road, creating multiple access points and allowing for flexib",
       "property_id": "9663508367",
       "listing_id": "2998435798",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 28.9,
@@ -54,7 +62,11 @@
         "coords: listing",
         "10,443,074 sq ft",
         "source: realtor-county",
-        "Possible cross-listing. Check parcel IDs."
+        "Possible cross-listing. Check parcel IDs.",
+        "Another active listing shares an MLS PIN in this county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area",
+        "MLS point outside mapped parcel boundaries"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -63,10 +75,17 @@
       "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=Inlet+Rd+Amboy+IL+61310",
       "landwatch_url": "https://www.landwatch.com/search?q=Amboy+IL+land+for+sale+239.74+acres",
       "lands_of_america_url": "https://www.landsofamerica.com/search/?q=Amboy%2C+IL&filters=propertyType:land,farm",
+      "possible_cross_listing": true,
       "id": 1,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "shared_parcel": true,
+      "parcel_source_url": "https://gis.leecountyil.gov/leecogis/rest/services/Parcel_Polygons/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 37.33,
+      "parcel_contains_listing_point": false,
+      "parcel_check": "matched"
     },
     {
       "address": "Inlet Rd",
@@ -86,6 +105,16 @@
       "acres": 239.74,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-07-13",
+      "elapsed_listing_days": 152,
+      "parcel_pins": [
+        "111616300006",
+        "111616300005",
+        "111617400001"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -101,8 +130,8 @@
       "notes": "",
       "property_id": "9419690826",
       "listing_id": "2998436167",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 28.9,
@@ -117,7 +146,10 @@
         "coords: listing",
         "10,443,074 sq ft",
         "source: realtor-county",
-        "Possible cross-listing. Check parcel IDs."
+        "Possible cross-listing. Check parcel IDs.",
+        "Another active listing shares an MLS PIN in this county",
+        "County map matched 3/3 PINs",
+        "MLS point outside mapped parcel boundaries"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -126,10 +158,17 @@
       "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=Inlet+Rd+Amboy+IL+61310",
       "landwatch_url": "https://www.landwatch.com/search?q=Amboy+IL+land+for+sale+239.74+acres",
       "lands_of_america_url": "https://www.landsofamerica.com/search/?q=Amboy%2C+IL&filters=propertyType:land,farm",
+      "possible_cross_listing": true,
       "id": 2,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "shared_parcel": true,
+      "parcel_source_url": "https://gis.leecountyil.gov/leecogis/rest/services/Parcel_Polygons/MapServer/0",
+      "parcel_matches": 3,
+      "parcel_acres": 235.89,
+      "parcel_contains_listing_point": false,
+      "parcel_check": "matched"
     },
     {
       "address": "Peace Rd",
@@ -149,6 +188,20 @@
       "acres": 226.83,
       "acres_source": "mls_lot_size_acres",
       "dom": 3666,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 3666,
+      "listed_local_date": "2017-12-16",
+      "elapsed_listing_days": 3283,
+      "parcel_pins": [
+        "0813400008",
+        "0813200014",
+        "0813400003",
+        "0813400019",
+        "0813400020",
+        "0918300002",
+        "0918100013"
+      ],
+      "parcel_list_incomplete": true,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -164,8 +217,8 @@
       "notes": "8 parcels totaling 226+ acres. Over 3000 linier feet of frontage on Peace Rd. Future access possible from County Farm, Enterprise, and Peace. Located near the DeKalb airport. Zoned AG. Note; 25 acres are annexed into DeKalb with a HI PD-I future zoning, remaining acreage is not annexed. Property is in the Enterprise zone. Potential future use as industrial, office research, or transportation.",
       "property_id": "8640774848",
       "listing_id": "608352983",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 21.1,
@@ -179,7 +232,9 @@
         "21.1 mi from Lake Holiday",
         "coords: city_center",
         "9,880,715 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 7/7 PINs",
+        "MLS parcel list may be incomplete"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -191,7 +246,10 @@
       "id": 3,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 7,
+      "parcel_check": "partial"
     },
     {
       "address": "2790 N 4201st Rd",
@@ -210,7 +268,18 @@
       "price_per_acre": 15000.0,
       "acres": 222.3,
       "acres_source": "mls_lot_size_acres",
-      "dom": 371,
+      "dom": 8,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 371,
+      "listed_local_date": "2026-04-24",
+      "elapsed_listing_days": 232,
+      "parcel_pins": [
+        "1037403000",
+        "1002100000",
+        "1003203000",
+        "1038312000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -226,8 +295,8 @@
       "notes": "",
       "property_id": "9847668344",
       "listing_id": "2994493435",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 6.3,
@@ -241,7 +310,8 @@
         "6.3 mi from Lake Holiday",
         "coords: listing",
         "9,683,388 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 4/4 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -253,7 +323,12 @@
       "id": 4,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 4,
+      "parcel_acres": 222.29,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "17677 Buzzell Rd",
@@ -273,6 +348,14 @@
       "acres": 218.2,
       "acres_source": "mls_lot_size_acres",
       "dom": 2,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 2,
+      "listed_local_date": "2026-11-12",
+      "elapsed_listing_days": 30,
+      "parcel_pins": [
+        "0601300004"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -288,22 +371,25 @@
       "notes": "218.20 acres, m/l, located approximately 5 miles northeast of Sycamore, Illinois on the north side of Buzzell Rd. This level to moderately sloping farm has an estimated 216.08 FSA/Eff. crop acres with a PI of 133.50. Buildings on the property include: - 50' x 96' pole frame machine shed - Old wooden shed - 27' diameter grain bin - Old grain bin foundation The outbuildings and grain bin are accessed by a township road. Contact agent for details. This is an attractive farm in a scenic location near Sycamore, Illinois.",
       "property_id": "8817607923",
       "listing_id": "3003560065",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 30.1,
       "lat": 42.056513,
       "lon": -88.604833,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "218.2 acres",
         "acres via mls_lot_size_acres",
         "30.1 mi from Lake Holiday",
         "coords: listing",
         "9,504,792 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area",
+        "MLS point outside mapped parcel boundaries"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -315,7 +401,12 @@
       "id": 5,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 73.56,
+      "parcel_contains_listing_point": false,
+      "parcel_check": "matched"
     },
     {
       "address": "194 Acres W Holt Rd",
@@ -334,7 +425,18 @@
       "price_per_acre": 37500.0,
       "acres": 194.0,
       "acres_source": "mls_lot_size_acres",
-      "dom": 375,
+      "dom": 9,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 375,
+      "listed_local_date": "2026-05-12",
+      "elapsed_listing_days": 214,
+      "parcel_pins": [
+        "0933400002",
+        "0934300004",
+        "0303100001",
+        "0304200005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -350,8 +452,8 @@
       "notes": "Up for sale is this 194 acre farm property near Minooka Illinois. This property is annexed into the Village of Minooka and is currently zoned M-1 Industrial. Frontage on both Holt Rd. & Interstate 80. In an area of BIG Box distribution centers. QUICK and Easy access to all Metro-Chicago and all parts Midwest via I-80 and nearby I-55. Currently being farmed. Priced to sell. Earn generous farm cash rents while holding. Great southwest suburban metro-Chicago investment/development opportunity Property includes all of Kendall County PIN, all of Kendall County PIN, all of Grundy County PIN and part of Grundy County PIN. Taxes are estimated. Copy of survey is in attached photos. Motivated seller will consider all serious offers. SEE and COMPARE. ",
       "property_id": "9085947102",
       "listing_id": "2995247402",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 25.5,
@@ -365,7 +467,8 @@
         "25.5 mi from Lake Holiday",
         "coords: city_center",
         "8,450,640 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/4 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -377,7 +480,10 @@
       "id": 6,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 2,
+      "parcel_check": "partial"
     },
     {
       "address": "27900 US Route 6",
@@ -397,6 +503,15 @@
       "acres": 171.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 28,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 28,
+      "listed_local_date": "2026-11-24",
+      "elapsed_listing_days": 18,
+      "parcel_pins": [
+        "1722300001",
+        "1721400004"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -412,22 +527,25 @@
       "notes": "This 171-acre property in Bureau County, Illinois, offers an outstanding combination of recreational opportunities, agricultural income, and quality wildlife habitat. Featuring approximately 75 tillable acres, the property provides a strong agricultural component while the remaining acreage offers excellent habitat and hunting opportunities. Established food plots, two elevated hunting blinds, and four ladder stands are strategically positioned throughout the property, creating an excellent setup for pursuing mature whitetails. Brush Creek adds a natural feature to the landscape and water source, while the excellent interior trail system provides convenient access throughout the property for hunting, wildlife management, and recreational us",
       "property_id": "9330518472",
       "listing_id": "3003918144",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 37.5,
       "lat": 41.36300836,
       "lon": -89.33248496,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "171 acres",
         "acres via mls_lot_size_acres",
         "37.5 mi from Lake Holiday",
         "coords: listing",
         "7,448,760 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs",
+        "Check advertised tract against full parcel area",
+        "MLS point outside mapped parcel boundaries"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -439,7 +557,12 @@
       "id": 7,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer/29",
+      "parcel_matches": 2,
+      "parcel_acres": 115.76,
+      "parcel_contains_listing_point": false,
+      "parcel_check": "matched"
     },
     {
       "address": "W Clare Rd",
@@ -459,6 +582,14 @@
       "acres": 162.59,
       "acres_source": "mls_lot_size_acres",
       "dom": 175,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 175,
+      "listed_local_date": "2026-05-06",
+      "elapsed_listing_days": 220,
+      "parcel_pins": [
+        "0423200005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -474,22 +605,25 @@
       "notes": "162.59 acres, m/l, located a 1/2 mile west of Clare, Illinois on the north side of West Clare Rd. This gently rolling farm has 156.60 FSA/Eff. crop acres with a PI of 121.10. This is a well-maintained DeKalb County farm that has been in a no-till operation for many years.",
       "property_id": "9542260207",
       "listing_id": "2994887801",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 28.2,
       "lat": 42.019348,
       "lon": -88.84411,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "162.59 acres",
         "acres via mls_lot_size_acres",
         "28.2 mi from Lake Holiday",
         "coords: listing",
         "7,082,420 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area",
+        "MLS point outside mapped parcel boundaries"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -501,7 +635,12 @@
       "id": 8,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 13.34,
+      "parcel_contains_listing_point": false,
+      "parcel_check": "matched"
     },
     {
       "address": "14620 W Laraway Rd",
@@ -521,6 +660,15 @@
       "acres": 151.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 1157,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1157,
+      "listed_local_date": "2023-07-26",
+      "elapsed_listing_days": 1235,
+      "parcel_pins": [
+        "1508283000030000",
+        "1508284000010000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -536,8 +684,8 @@
       "notes": "151 Acres in New Lenox, one of the fastest growing Southwest suburbs of Chicago. Excellent New Lenox grade schools and Lincoln-way high school. Both considered some of the best in the state. Frontage on Laraway road, just west of Cedar. Zoned agriculture, but comprehensive plan calls for mixed use residential allowing for higher density. Two Metra stations, Laraway road station is just half a mile east. The main station is at Cedar and Rt. 30 in New Lenox, about 2.6 miles north. Easy access to I-80, I-55, I-355 and I-57. Excellent shopping district along Rt. 30.",
       "property_id": "9582658109",
       "listing_id": "2958078610",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.6,
@@ -551,7 +699,8 @@
         "38.6 mi from Lake Holiday",
         "coords: listing",
         "6,577,560 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 2/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -563,7 +712,12 @@
       "id": 9,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 2,
+      "parcel_acres": 152.08,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "551 W Kennedy Rd",
@@ -583,6 +737,16 @@
       "acres": 105.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-04-21",
+      "elapsed_listing_days": 235,
+      "parcel_pins": [
+        "0224182000210000",
+        "0224182010250000",
+        "0224182010260000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -598,8 +762,8 @@
       "notes": "",
       "property_id": "8763275889",
       "listing_id": "2994372655",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 35.2,
@@ -613,7 +777,8 @@
         "35.2 mi from Lake Holiday",
         "coords: listing",
         "4,573,800 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 3/3 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -625,7 +790,12 @@
       "id": 10,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 3,
+      "parcel_acres": 104.75,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Rt 47 Rt 71 Hwy Lot 1",
@@ -645,6 +815,15 @@
       "acres": 102.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 128,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 128,
+      "listed_local_date": "2026-06-19",
+      "elapsed_listing_days": 176,
+      "parcel_pins": [
+        "0505400003",
+        "0504300037"
+      ],
+      "parcel_list_incomplete": true,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -660,8 +839,8 @@
       "notes": "Commercial land for sale in Yorkville, +/-102 acres at IL 47 & IL 71 with power already at the line: a 34.5 kV ComEd feed on the east boundary and a ComEd substation directly across IL 71. +/-90 acres zoned M-1 Limited Manufacturing, +/-2,990 ft of combined highway frontage, and city water, sewer, gas and fiber at the site. Large industrial ground with utilities in place is getting hard to find in Kendall County. This site sits at the northeast quadrant of IL 47 and IL 71 on Yorkville's south side, next to Fox Industrial Park, with four-lane frontage on both highways. IDOT's 2025 counts show 11,900 vehicles a day on IL 47 and 9,300 on IL 71. POWER AND UTILITIES - Electric: 34.5 kV bilateral ComEd line along the east boundary; ComEd substati",
       "property_id": "9053745476",
       "listing_id": "2997477980",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 13.0,
@@ -675,7 +854,9 @@
         "13.0 mi from Lake Holiday",
         "coords: city_center",
         "4,443,120 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs",
+        "MLS parcel list may be incomplete"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -687,7 +868,10 @@
       "id": 11,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 2,
+      "parcel_check": "partial"
     },
     {
       "address": "7PARCELS Peace Rd",
@@ -707,6 +891,19 @@
       "acres": 101.4,
       "acres_source": "mls_lot_size_acres",
       "dom": 2968,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 2968,
+      "listed_local_date": "2018-03-23",
+      "elapsed_listing_days": 3186,
+      "parcel_pins": [
+        "0907400006",
+        "0813200030",
+        "0918100010",
+        "0918100020",
+        "0918100028",
+        "0918100032"
+      ],
+      "parcel_list_incomplete": true,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -722,8 +919,8 @@
       "notes": "101+acres located on three corners of Peace Rd and Barber Greene. Annexed into DeKalb. Zoned light Industrial. Current use is AG. Crop rented. Gas, Water and Fiber on Peace Rd. Sanitary Sewer on Barber Greene. Will divide. Stop light intersection. ADT 16,200. Enterprise Zone.",
       "property_id": "8846350723",
       "listing_id": "630710127",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 21.1,
@@ -737,7 +934,9 @@
         "21.1 mi from Lake Holiday",
         "coords: city_center",
         "4,416,984 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 6/6 PINs",
+        "MLS parcel list may be incomplete"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -749,7 +948,10 @@
       "id": 12,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 6,
+      "parcel_check": "partial"
     },
     {
       "address": "4141 E 2603rd Rd",
@@ -769,6 +971,12 @@
       "acres": 101.0,
       "acres_source": "mls_lot_size_acres",
       "dom": null,
+      "dom_basis": null,
+      "cumulative_dom": null,
+      "listed_local_date": "2025-06-23",
+      "elapsed_listing_days": 537,
+      "parcel_pins": [],
+      "parcel_list_incomplete": true,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -784,22 +992,23 @@
       "notes": "101 acres along the Fox River just minutes from Sheridan, IL. Features over 1,400 ft of river frontage, two lakes (5 & 8 acres), 16 tillable acres, and a mix of open and wooded ground. Zoned Manufacturing with a special use permit. Plans completed for a 174-lot campground, but no infrastructure in place-ideal for a private estate, retreat, or future development.The property spans approximately 101 acres of diverse terrain along the Fox River. It features over 1,400 feet of river frontage, two scenic lakes measuring roughly 5 and 8 acres, and about 16 acres of open, tillable ground. The land is a mix of gently rolling topography, wooded areas with mature timber, and open meadows. This property offers strong recreational value with over 1,400",
       "property_id": "7203124886",
       "listing_id": "2983445962",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 6.4,
       "lat": 41.53315,
       "lon": -88.689291,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "101 acres",
         "acres via mls_lot_size_acres",
         "6.4 mi from Lake Holiday",
         "coords: listing",
         "4,399,560 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "MLS parcel identifier missing or unrecognized"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -811,7 +1020,8 @@
       "id": 13,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_check": "no_pin"
     },
     {
       "address": "E 103rd Rd",
@@ -830,7 +1040,15 @@
       "price_per_acre": 64730.29,
       "acres": 96.4,
       "acres_source": "mls_lot_size_acres",
-      "dom": 1093,
+      "dom": 62,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1093,
+      "listed_local_date": "2026-03-28",
+      "elapsed_listing_days": 259,
+      "parcel_pins": [
+        "1705112000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -846,8 +1064,8 @@
       "notes": "PRIME DEVELOPMENT ACREAGE (96+/-) Positioned just off Interstate 80 at Exit 73, this Expansive 96+/- Acre Development Tract offers exceptional visibility, access, and longterm growth potential in one of the region's most active commercial corridors. Adjacent to Interstate 80-Exit 75/RTE 251 and Interstate 39 is (3) Miles to the East. This location sits at the crossroads of two major transportation corridors serving Central Illinois, Chicagoland, and the Broader Midwest Distribution Network. With immediate interstate access and strong regional draw, the site is well suited for large scale commercial, industrial, hospitality, or mixed-use development. Its proximity to the Illinois Valley Regional Airport adds an additional layer of connectivi",
       "property_id": "9571842643",
       "listing_id": "2993039325",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 29.5,
@@ -861,7 +1079,8 @@
         "29.5 mi from Lake Holiday",
         "coords: listing",
         "4,199,184 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -873,7 +1092,12 @@
       "id": 14,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 92.97,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Faxon Rd",
@@ -892,7 +1116,17 @@
       "price_per_acre": 44628.79,
       "acres": 95.23,
       "acres_source": "mls_lot_size_acres",
-      "dom": 630,
+      "dom": 29,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 630,
+      "listed_local_date": "2026-09-09",
+      "elapsed_listing_days": 94,
+      "parcel_pins": [
+        "0220100011",
+        "0217300007",
+        "0219200002"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -908,8 +1142,8 @@
       "notes": "Significant Price Reduction. Bring in all offers. Owner is motivated. This site is Unit 3 of the \"Whispering Meadows\" Development. This is zoned, annexed and engineered. Ready to go.",
       "property_id": "9188233447",
       "listing_id": "3000573290",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 13.0,
@@ -923,7 +1157,9 @@
         "13.0 mi from Lake Holiday",
         "coords: city_center",
         "4,148,219 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 3/3 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -935,7 +1171,11 @@
       "id": 15,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 3,
+      "parcel_acres": 105.01,
+      "parcel_check": "matched"
     },
     {
       "address": "43W916 US Highway 20",
@@ -954,7 +1194,17 @@
       "price_per_acre": 40000.0,
       "acres": 85.0,
       "acres_source": "mls_lot_size_acres",
-      "dom": 868,
+      "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 868,
+      "listed_local_date": "2026-10-08",
+      "elapsed_listing_days": 65,
+      "parcel_pins": [
+        "0230100007",
+        "0219300002",
+        "0219300003"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -970,8 +1220,8 @@
       "notes": "Rare opportunity to acquire approximately 85 acres with substantial frontage along US Highway 20 in the growing Hampshire market of Kane County, Illinois. The property is situated near established and expanding residential development, including Crown Community Development's Prairie Ridge projects! The offering consists of approximately 50+ acres currently in agricultural production, 16 acres of wooded land, and additional acreage improved with an existing residence, garage, and outbuilding. The property provides potential for residential development, a longer-term land investment, or continued agricultural use! Currently zoned agricultural, the property may offer opportunities for future annexation and rezoning, subject to municipal review",
       "property_id": "9721857390",
       "listing_id": "3001668580",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 34.3,
@@ -985,7 +1235,8 @@
         "34.3 mi from Lake Holiday",
         "coords: listing",
         "3,702,600 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (2025 layer) matched 3/3 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -997,7 +1248,12 @@
       "id": 16,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0",
+      "parcel_matches": 3,
+      "parcel_acres": 85.41,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "1301 Silver Cross Blvd",
@@ -1017,6 +1273,15 @@
       "acres": 83.2,
       "acres_source": "mls_lot_size_acres",
       "dom": 4083,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 4083,
+      "listed_local_date": "2015-05-15",
+      "elapsed_listing_days": 4229,
+      "parcel_pins": [
+        "1508082000030000",
+        "1508084000170000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1032,8 +1297,8 @@
       "notes": "Many potential uses for this large parcel in New Lenox. Approximately 1 mile to the Rt. 6 & I-355 interchange, adjacent to Silver Cross Hospital. Over half mile of frontage on Silver Cross Blvd. and frontage on Francis road. Many potential uses, Medical Office, Assisted Living, Apartments, Condos. Bring us your plan.",
       "property_id": "9723852640",
       "listing_id": "596756499",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 37.3,
@@ -1047,7 +1312,8 @@
         "37.3 mi from Lake Holiday",
         "coords: listing",
         "3,624,192 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 2/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1059,7 +1325,12 @@
       "id": 17,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 2,
+      "parcel_acres": 79.68,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "14604 W Bruce Rd",
@@ -1078,7 +1349,16 @@
       "price_per_acre": 50000.0,
       "acres": 83.19,
       "acres_source": "mls_lot_size_acres",
-      "dom": 3234,
+      "dom": 8,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 3234,
+      "listed_local_date": "2026-06-15",
+      "elapsed_listing_days": 180,
+      "parcel_pins": [
+        "1605284000040000",
+        "1605284000060000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1094,8 +1374,8 @@
       "notes": "83.19 Acres. Seller is willing to divide property into reasonable size parcels. Currently zoned A1. Can be rezoned for other potential uses such as residential, commercial, RV park, landscaping, recreational, horses barns. Plenty of space to be creative. Located near the I355/I80/I55. Hospital, and new 50+ million dollar New Lenox sports complex is minutes away. Call listing agent to bounce off ideas and brain storm for potential uses! Additional acreage could be available to purchase if needed.",
       "property_id": "7916105336",
       "listing_id": "2997303844",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 37.6,
@@ -1109,7 +1389,8 @@
         "37.6 mi from Lake Holiday",
         "coords: listing",
         "3,623,756 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 2/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1121,7 +1402,12 @@
       "id": 18,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 2,
+      "parcel_acres": 79.79,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "15218 Harmony Rd Lot 2",
@@ -1141,6 +1427,15 @@
       "acres": 80.6,
       "acres_source": "mls_lot_size_acres",
       "dom": 350,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 350,
+      "listed_local_date": "2025-08-21",
+      "elapsed_listing_days": 478,
+      "parcel_pins": [
+        "1735400009",
+        "1735400008"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1156,22 +1451,24 @@
       "notes": "For the first time in decades, this long-time family-owned property is being offered to the market. Featuring 80 acres of prime land, the potential here is unmatched. Located approximately 2 miles from Huntley High School and offering convenient access to the I-90 Expressway, this site is ideally situated for future development. Its size, location, and accessibility make it one of the most desirable opportunities in McHenry County. Investors and developers are encouraged to bring their vision-this property offers incredible possibilities in a rapidly growing community.",
       "property_id": "9256304045",
       "listing_id": "2985449451",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.4,
       "lat": 42.161205,
       "lon": -88.495117,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "80.6 acres",
         "acres via mls_lot_size_acres",
         "38.4 mi from Lake Holiday",
         "coords: listing",
         "3,510,936 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs",
+        "MLS point outside mapped parcel boundaries"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1183,7 +1480,12 @@
       "id": 19,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services1.arcgis.com/6iYC5AXXYapRVNzl/ArcGIS/rest/services/McHenry_County_TaxParcels/FeatureServer/0",
+      "parcel_matches": 2,
+      "parcel_acres": 79.53,
+      "parcel_contains_listing_point": false,
+      "parcel_check": "matched"
     },
     {
       "address": "N 24th Rd",
@@ -1203,6 +1505,14 @@
       "acres": 80.2,
       "acres_source": "mls_lot_size_acres",
       "dom": 92,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 92,
+      "listed_local_date": "2026-08-29",
+      "elapsed_listing_days": 105,
+      "parcel_pins": [
+        "2803100000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1218,22 +1528,23 @@
       "notes": "An efficient, well-balanced row-crop farm in Grand Rapids Township (T28), one of the most purely agricultural townships in one of the most productive corn-growing counties in the United States. Grand Rapids Township covers 35.6 square miles with a population of under 300 - this is farm country, not a neighborhood in waiting. Of the 80.2 total acres, 74 are tillable, carrying a Productivity Index of 121.2 across a soil profile led by Bryce, Swygert, Rutland, Mokena, and Proctor. For the operator, this one simply works. The tract is the West Half of the Northwest Quarter of Section 3-32-4 - a clean half-quarter running a quarter mile wide by a half mile deep, with straight boundaries and no odd corners to nurse. Access on two sides means equi",
       "property_id": "9698495311",
       "listing_id": "3000201660",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 24.3,
       "lat": 41.277641,
       "lon": -88.759435,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "80.2 acres",
         "acres via mls_lot_size_acres",
         "24.3 mi from Lake Holiday",
         "coords: listing",
         "3,493,512 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 0/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1245,7 +1556,10 @@
       "id": 20,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 0,
+      "parcel_check": "unmatched"
     },
     {
       "address": "3158 E 8th Rd",
@@ -1265,6 +1579,14 @@
       "acres": 80.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-10-30",
+      "elapsed_listing_days": 43,
+      "parcel_pins": [
+        "1228107000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1280,8 +1602,8 @@
       "notes": "**80 ACRES OF OPPORTUNITY IN THE HEART OF THE ILLINOIS RIVER VALLEY!** Discover the perfect combination of privacy, natural beauty, and endless possibilities just minutes from historic North Utica, Starved Rock State Park, and Matthiessen State Park. Whether you envision building a magnificent country estate, creating a private family retreat, expanding your agricultural portfolio, or exploring future development opportunities, this exceptional 80-acre property offers the space and flexibility to bring your vision to life. Elevated terrain provides breathtaking 360-degree panoramic views, while picturesque Pecumsaugan Creek meanders through the property, creating a peaceful natural setting for outdoor recreation, wildlife watching, and rela",
       "property_id": "9157162672",
       "listing_id": "3002714889",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 22.7,
@@ -1295,7 +1617,8 @@
         "22.7 mi from Lake Holiday",
         "coords: listing",
         "3,484,800 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1307,7 +1630,12 @@
       "id": 21,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 74.55,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "E 2551st Rd",
@@ -1327,6 +1655,15 @@
       "acres": 75.0,
       "acres_source": "text_description",
       "dom": null,
+      "dom_basis": null,
+      "cumulative_dom": null,
+      "listed_local_date": "2026-10-16",
+      "elapsed_listing_days": 57,
+      "parcel_pins": [
+        "2717136000",
+        "2417207000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": 0,
       "baths": null,
       "sqft": null,
@@ -1342,8 +1679,8 @@
       "notes": "Located near Marseilles in LaSalle County, Illinois, this 75+/- acre all-timber property offers a strong combination of whitetail habitat, mature hardwood timber, diverse terrain, recreational opportunities and potential for a future building site. For buyers searching for hunting land in LaSalle County or a wooded recreational property in north-central Illinois, this tract is a must-see! The property consists primarily of hardwood timber, with an impressive assortment of mature oak trees.",
       "property_id": "9630455919",
       "listing_id": "3001916243",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 20.2,
@@ -1356,7 +1693,8 @@
         "acres via text_description",
         "20.2 mi from Lake Holiday",
         "coords: listing",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1368,7 +1706,10 @@
       "id": 22,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_check": "partial"
     },
     {
       "address": "2927 Peoria St",
@@ -1388,6 +1729,14 @@
       "acres": 72.48,
       "acres_source": "mls_lot_size_acres",
       "dom": 387,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 387,
+      "listed_local_date": "2025-06-09",
+      "elapsed_listing_days": 551,
+      "parcel_pins": [
+        "1705412000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1403,22 +1752,24 @@
       "notes": "Great development location near all major north Peru development and shopping centers.",
       "property_id": "9663650142",
       "listing_id": "2982884728",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 29.1,
       "lat": 41.356952,
       "lon": -89.130585,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "72.48 acres",
         "acres via mls_lot_size_acres",
         "29.1 mi from Lake Holiday",
         "coords: listing",
         "3,157,229 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "MLS point outside mapped parcel boundaries"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1430,7 +1781,12 @@
       "id": 23,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 71.56,
+      "parcel_contains_listing_point": false,
+      "parcel_check": "matched"
     },
     {
       "address": "70 Acres Galligan Rd",
@@ -1450,6 +1806,22 @@
       "acres": 70.46,
       "acres_source": "mls_lot_size_acres",
       "dom": 648,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 648,
+      "listed_local_date": "2025-01-07",
+      "elapsed_listing_days": 704,
+      "parcel_pins": [
+        "0214226001",
+        "0214226002",
+        "0214230001",
+        "0214276001",
+        "0214277001",
+        "0214426001",
+        "0214427005",
+        "0214480001",
+        "0214499001"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1465,22 +1837,24 @@
       "notes": "Prime 70.46 acres Industrial/Commercial land (Please note, 4 acres is currently under contract, so balance is approximately 66 acres) Northern Kane County. \"Golden Corridor/Northwest Tollway\". I-90 full interchange 3.4 miles to the west and I-90 full interchange 4.2 miles to the east. Surveyed, Platted property includes 162 Industrial zoned lots plus 5 Commercial zoned lots, plus 1 lot zoned P and 1 lot zoned R1. Location is awesome! 1.9 miles to Randall Road Corridor \"Artery for Commerce\" with Restaurants, Grocery Stores, Shopping. \"State approved private air strip\", 30.2 miles to O'Hare airport via I-90. Property has potential railroad access. Metra 5.2 (Big Timber Elgin Metra Station). Total 169 lots. Prime Kane county land zoned mainly ",
       "property_id": "9910410710",
       "listing_id": "2976970852",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.1,
       "lat": 42.123604,
       "lon": -88.378503,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "70.46 acres",
         "acres via mls_lot_size_acres",
         "38.1 mi from Lake Holiday",
         "coords: listing",
         "3,069,238 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (2025 layer) matched 9/9 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1492,7 +1866,12 @@
       "id": 24,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0",
+      "parcel_matches": 9,
+      "parcel_acres": 27.59,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "S Route 52 Hwy",
@@ -1512,6 +1891,15 @@
       "acres": 69.53,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-08-11",
+      "elapsed_listing_days": 123,
+      "parcel_pins": [
+        "1412062000180000",
+        "1412062000160000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1527,8 +1915,8 @@
       "notes": "69.53 Acres | Prime Route 52 Frontage | Manhattan/Joliet, Illinois Exceptional opportunity to acquire 69.53 acres of productive farmland with significant future development potential, ideally located at the southeast corner of Route 52/Manhattan Road and Delaney Road in unincorporated Will County. Currently vacant farmland and zoned A-1 Agricultural, the property features good drainage and a strong Soil Productivity Index (PI) of 124.4. Its extensive road frontage, strategic location, and proximity to major transportation and employment hubs make this an attractive investment for agricultural use today with potential for future commercial development. The property consists of two parcels being sold together as a package: PIN 14-12-06-200-01",
       "property_id": "9752085320",
       "listing_id": "2999540043",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 37.4,
@@ -1542,7 +1930,8 @@
         "37.4 mi from Lake Holiday",
         "coords: listing",
         "3,028,727 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 2/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1554,7 +1943,12 @@
       "id": 25,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 2,
+      "parcel_acres": 68.15,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Towpath Rd",
@@ -1574,6 +1968,14 @@
       "acres": 68.67,
       "acres_source": "mls_lot_size_acres",
       "dom": 367,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 367,
+      "listed_local_date": "2025-11-26",
+      "elapsed_listing_days": 381,
+      "parcel_pins": [
+        "1909403000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1589,8 +1991,8 @@
       "notes": "68.67-acre development opportunity in the heart of LaSalle County's growing I-80/I-39 logistics corridor. This property consists of two contiguous parcels (19-09-403-000; 19-16-200-000) with excellent access, strong frontage along Towpath Road, and direct adjacency to an active CSX Transportation rail line, offering potential for future rail-served uses (subject to CSX approval and applicable zoning approvals). The site features approximately 50-55 usable acres outside of flood hazard zones, with the remaining acreage located within the canal/floodplain area providing natural buffer space, green space, and stormwater management potential. Currently zoned A-1 Agricultural in unincorporated LaSalle County, the property offers flexibility for ",
       "property_id": "9004413649",
       "listing_id": "2989019665",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 25.4,
@@ -1604,7 +2006,9 @@
         "25.4 mi from Lake Holiday",
         "coords: city_center",
         "2,991,265 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1616,7 +2020,11 @@
       "id": 26,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 40.15,
+      "parcel_check": "matched"
     },
     {
       "address": "6621 State Route 71",
@@ -1636,6 +2044,18 @@
       "acres": 65.34,
       "acres_source": "mls_lot_size_acres",
       "dom": 3,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 3,
+      "listed_local_date": "2026-12-09",
+      "elapsed_listing_days": 3,
+      "parcel_pins": [
+        "0224300016",
+        "0223400002",
+        "0224151010",
+        "0224300001",
+        "0224300019"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1651,8 +2071,8 @@
       "notes": "65 Acres of Endless Possibilities - An Exceptional Equestrian Estate in Yorkville! Comprising five parcels, this remarkable property offers a rare combination of expansive acreage, equestrian facilities, recreational amenities, and multiple residential accommodations. Whether you envision a private equestrian estate, a multigenerational retreat, or a peaceful countryside lifestyle, the possibilities are endless. Designed with equestrian living in mind, the property features two expansive multi-stall barns, an indoor riding arena, fenced paddocks, a large workshop, and additional outbuildings, with extensive facilities already in place, this property offers an ideal setting for horse enthusiasts. Beyond the equestrian facilities, enjoy pictu",
       "property_id": "9525615409",
       "listing_id": "3004269733",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 16.6,
@@ -1666,7 +2086,8 @@
         "16.6 mi from Lake Holiday",
         "coords: listing",
         "2,846,210 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 5/5 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1678,7 +2099,12 @@
       "id": 27,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 5,
+      "parcel_acres": 66.23,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Coal City acreage",
@@ -1698,6 +2124,14 @@
       "acres": 65.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 389,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 389,
+      "listed_local_date": "2025-06-09",
+      "elapsed_listing_days": 551,
+      "parcel_pins": [
+        "0902400005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1713,8 +2147,8 @@
       "notes": "This \"L\" shaped property can be annexed to either Coal City or Diamond. Ideal residential subdivision site. Utilities are available from either community. The site is next to an old Kennedy Homes subdivision in Coal City, Richards Subdivision. Nestled in the heart of Grundy County, the Coal City/Diamond, IL area offers the perfect blend of small-town charm and modern convenience. With its strong community spirit, top-rated schools, and easy access to I-55, this thriving region is an ideal place for families and businesses alike. Residents enjoy scenic parks, local dining, and a rich history rooted in the area's coal mining heritage. Whether you're looking for a peaceful neighborhood or a prime location for development, Coal City and Diamond",
       "property_id": "9655140299",
       "listing_id": "2982906711",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 32.5,
@@ -1728,7 +2162,8 @@
         "32.5 mi from Lake Holiday",
         "coords: listing",
         "2,831,400 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1740,7 +2175,12 @@
       "id": 28,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.grundyco.org/arcgis/rest/services/CountyWebsiteMaps/CountyParcelsBaseLayer_ParcelFabric_SPIE/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 65.51,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "17N753 Widmayer Rd",
@@ -1759,7 +2199,15 @@
       "price_per_acre": 39062.5,
       "acres": 64.0,
       "acres_source": "mls_lot_size_acres",
-      "dom": 545,
+      "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 545,
+      "listed_local_date": "2026-09-25",
+      "elapsed_listing_days": 78,
+      "parcel_pins": [
+        "0114100002"
+      ],
+      "parcel_list_incomplete": false,
       "beds": 4,
       "baths": 2.5,
       "sqft": null,
@@ -1775,8 +2223,8 @@
       "notes": "64 acres of PRIME DEVELOPMENT land in the GROWTH zone of Hampshire, Illinois. This historic dairy farm still boasts of having a charming farmhouse (over 100 yrs old and completely remodeled in the 1970s), a large dairy barn, a tool barn, and a smokehouse. The site has a middle section of about 20 acres peppered with trees, two scenic stocked ponds and includes the improvements, which are \"bookended\" by approximately 20 acres to the north and 20 acres to the south consisting of tilled farmland. Excitingly, the Property backs up on the east side to the recently developed Tamms Farm neighborhood (Lennar) and two newer Hampshire Schools properties including the high school and various sports fields. Despite the lengthy border of Tamms Farm, onl",
       "property_id": "9160341477",
       "listing_id": "3001117340",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 35.6,
@@ -1790,7 +2238,8 @@
         "35.6 mi from Lake Holiday",
         "coords: listing",
         "2,787,840 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (2025 layer) matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1802,7 +2251,12 @@
       "id": 29,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 63.7,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "New Lenox acreage",
@@ -1822,6 +2276,15 @@
       "acres": 63.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 342,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 342,
+      "listed_local_date": "2025-08-21",
+      "elapsed_listing_days": 478,
+      "parcel_pins": [
+        "1508092000040000",
+        "1508092020150000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1837,22 +2300,24 @@
       "notes": "",
       "property_id": "9848574331",
       "listing_id": "2985557151",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.1,
       "lat": 41.533395,
       "lon": -87.973144,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "63 acres",
         "acres via mls_lot_size_acres",
         "38.1 mi from Lake Holiday",
         "coords: listing",
         "2,744,280 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 2/2 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1864,7 +2329,12 @@
       "id": 30,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 2,
+      "parcel_acres": 98.19,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Ridge Lot 1 and Jones Rd",
@@ -1883,7 +2353,15 @@
       "price_per_acre": 80000.0,
       "acres": 62.77,
       "acres_source": "mls_lot_size_acres",
-      "dom": 1195,
+      "dom": 63,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1195,
+      "listed_local_date": "2026-05-22",
+      "elapsed_listing_days": 204,
+      "parcel_pins": [
+        "0912300014"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1899,8 +2377,8 @@
       "notes": "",
       "property_id": "9708869707",
       "listing_id": "2995854358",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 25.5,
@@ -1914,7 +2392,8 @@
         "25.5 mi from Lake Holiday",
         "coords: city_center",
         "2,734,261 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 0/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1926,7 +2405,10 @@
       "id": 31,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 0,
+      "parcel_check": "unmatched"
     },
     {
       "address": "60.8 Main St W",
@@ -1946,6 +2428,14 @@
       "acres": 60.8,
       "acres_source": "mls_lot_size_acres",
       "dom": 287,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 287,
+      "listed_local_date": "2026-01-24",
+      "elapsed_listing_days": 322,
+      "parcel_pins": [
+        "1831200019"
+      ],
+      "parcel_list_incomplete": true,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -1961,22 +2451,24 @@
       "notes": "60.8 acres Development Land. Contiguous to Huntley city limits. Sun City Huntley is this parcels Eastern boundary. Same family ownership for well over 100 years. Total of 149 acres offered in 3 parcels",
       "property_id": "9258250107",
       "listing_id": "2990636326",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 39.3,
       "lat": 42.165115,
       "lon": -88.453935,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "60.8 acres",
         "acres via mls_lot_size_acres",
         "39.3 mi from Lake Holiday",
         "coords: listing",
         "2,648,448 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "MLS parcel list may be incomplete"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -1988,7 +2480,10 @@
       "id": 32,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services1.arcgis.com/6iYC5AXXYapRVNzl/ArcGIS/rest/services/McHenry_County_TaxParcels/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_check": "partial"
     },
     {
       "address": "Route 23",
@@ -2008,6 +2503,15 @@
       "acres": 59.38,
       "acres_source": "mls_lot_size_acres",
       "dom": 1822,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1822,
+      "listed_local_date": "2021-07-12",
+      "elapsed_listing_days": 1979,
+      "parcel_pins": [
+        "0812426002",
+        "0907300005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2023,22 +2527,23 @@
       "notes": "59.38 Acres. Frontage on Rt 23 & Barber Greene. Surrounded by retail and LT. Zoned AG. Future use Commercial. Requires annexation to DeKalb. Utilities nearby. Potential future access from Wirsing. Located in Enterprise Zone. Land leased for crops.",
       "property_id": "9490666341",
       "listing_id": "2931655556",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 21.1,
-      "lat": 41.9295,
-      "lon": -88.7504,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 22.8,
+      "lat": 41.9562309,
+      "lon": -88.7181503,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "59.38 acres",
         "acres via mls_lot_size_acres",
-        "21.1 mi from Lake Holiday",
-        "coords: city_center",
         "2,586,593 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs",
+        "22.8 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2050,7 +2555,11 @@
       "id": 33,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 2,
+      "parcel_acres": 57.61,
+      "parcel_check": "matched"
     },
     {
       "address": "25710 S Parkside Dr",
@@ -2069,7 +2578,16 @@
       "price_per_acre": 37074.49,
       "acres": 59.34,
       "acres_source": "mls_lot_size_acres",
-      "dom": 761,
+      "dom": 206,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 761,
+      "listed_local_date": "2026-03-02",
+      "elapsed_listing_days": 285,
+      "parcel_pins": [
+        "0410192000140000",
+        "0410192000150000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2085,22 +2603,23 @@
       "notes": "THIS 60+/- ACRES WOULD BE A PERFECT ADDITION TO A CHANNAHON SUBDIVISION~OR A LARGE YARD FOR CUSTOM FAMILY HOME~CURRENTLY FARM LAND AND ZONED AGRICULTURE~PROPOSED SUBDIVISION PLAT AVAILABLE~SELLER LOOKING AT ALL REASONABLE OFFERS",
       "property_id": "8464491654",
       "listing_id": "2992036909",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 28.1,
       "lat": 41.415107,
       "lon": -88.235767,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "59.34 acres",
         "acres via mls_lot_size_acres",
         "28.1 mi from Lake Holiday",
         "coords: listing",
         "2,584,850 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 0/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2112,7 +2631,10 @@
       "id": 34,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 0,
+      "parcel_check": "unmatched"
     },
     {
       "address": "Lakewood Dr",
@@ -2132,6 +2654,15 @@
       "acres": 58.51,
       "acres_source": "mls_lot_size_acres",
       "dom": 1094,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1094,
+      "listed_local_date": "2023-06-07",
+      "elapsed_listing_days": 1284,
+      "parcel_pins": [
+        "0505407001",
+        "0505428027"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2147,22 +2678,23 @@
       "notes": "An outstanding opportunity to develop approximately 58.5 acres including 42 wooded and waterfront lots for single family homes, along with 5 outlots. This development is located in the extremely desirable community of Morris, where one will experience small town living at its very best. Morris is located at the crossroads of I80 & Rt 47, making it easy to live within a small town community yet commute with ease.",
       "property_id": "9117064769",
       "listing_id": "2956487563",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 23.5,
-      "lat": 41.3573,
-      "lon": -88.4212,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 22.4,
+      "lat": 41.3601467,
+      "lon": -88.4518769,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "58.51 acres",
         "acres via mls_lot_size_acres",
-        "23.5 mi from Lake Holiday",
-        "coords: city_center",
         "2,548,696 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs",
+        "22.4 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2174,7 +2706,11 @@
       "id": 35,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.grundyco.org/arcgis/rest/services/CountyWebsiteMaps/CountyParcelsBaseLayer_ParcelFabric_SPIE/MapServer/0",
+      "parcel_matches": 2,
+      "parcel_acres": 58.59,
+      "parcel_check": "matched"
     },
     {
       "address": "2753rd Rd",
@@ -2193,7 +2729,18 @@
       "price_per_acre": 20000.0,
       "acres": 56.82,
       "acres_source": "mls_lot_size_acres",
-      "dom": 373,
+      "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 373,
+      "listed_local_date": "2026-09-04",
+      "elapsed_listing_days": 99,
+      "parcel_pins": [
+        "1544103000",
+        "1544308000",
+        "1544406000",
+        "1545300000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2209,22 +2756,23 @@
       "notes": "Discover an exceptional opportunity with this 51-acre parcel located adjacent to the historic I&M Canal. Zoned for industrial use and located I the Canal TIF, this versatile property offers a rare blend of development potential and natural beauty, making it ideal for a wide range of possibilities. Whether you're envisioning an industrial use or a unique recreational destination such as a campground or adventure park, this site delivers. The property's proximity to the canal provides scenic views and potential trail access, while its industrial zoning supports a broad range of commercial and industrial operations. With convenient access to major roadways and utilities nearby, this site is primed for investment. Whether you're looking to expa",
       "property_id": "9728078908",
       "listing_id": "3000425854",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 20.8,
-      "lat": 41.3456,
-      "lon": -88.8426,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 20.0,
+      "lat": 41.344865,
+      "lon": -88.7877621,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "56.82 acres",
         "acres via mls_lot_size_acres",
-        "20.8 mi from Lake Holiday",
-        "coords: city_center",
         "2,475,079 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 4/4 PINs",
+        "20.0 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2236,7 +2784,11 @@
       "id": 36,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 4,
+      "parcel_acres": 58.18,
+      "parcel_check": "matched"
     },
     {
       "address": "743 Progress Pkwy",
@@ -2256,6 +2808,14 @@
       "acres": 54.3,
       "acres_source": "mls_lot_size_acres",
       "dom": 365,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 365,
+      "listed_local_date": "2025-06-27",
+      "elapsed_listing_days": 533,
+      "parcel_pins": [
+        "1905200002"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2271,8 +2831,8 @@
       "notes": "",
       "property_id": "9560854871",
       "listing_id": "2983606532",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 28.5,
@@ -2286,7 +2846,9 @@
         "28.5 mi from Lake Holiday",
         "coords: city_center",
         "2,365,308 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2298,7 +2860,11 @@
       "id": 37,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 5.31,
+      "parcel_check": "matched"
     },
     {
       "address": "Ballards Is",
@@ -2318,6 +2884,14 @@
       "acres": 52.44,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-11-29",
+      "elapsed_listing_days": 13,
+      "parcel_pins": [
+        "2937200000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2333,8 +2907,8 @@
       "notes": "52.44 acre Clarks Island on the Illinois River currently zoned unimproved commercial, located in unincorporated Marseilles right next to Illini Park and East of the lock and damn. Only access is by boat and potential uses to be determined and verified by LaSalle Count building and zoning. Property is a flood zone.",
       "property_id": "9950342448",
       "listing_id": "3003998537",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 20.3,
@@ -2348,7 +2922,9 @@
         "20.3 mi from Lake Holiday",
         "coords: city_center",
         "2,284,286 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2360,7 +2936,11 @@
       "id": 38,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 31.44,
+      "parcel_check": "matched"
     },
     {
       "address": "52 Acres Church Rd",
@@ -2380,6 +2960,14 @@
       "acres": 52.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 8,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 8,
+      "listed_local_date": "2026-08-12",
+      "elapsed_listing_days": 122,
+      "parcel_pins": [
+        "1728400008"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2395,22 +2983,24 @@
       "notes": "52 acres zoned E-1, estate in unincorporated McHenry County. 1600' of frontage on Church Road. Potential additional access off Fieldstone Drive. Gently rolling land currently being farmed. Ideal location for rural development adjacent to Fieldstone with easy access to I-90 at Rt. 20.",
       "property_id": "8880756269",
       "listing_id": "2999608299",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.7,
       "lat": 42.172844,
       "lon": -88.536261,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "52 acres",
         "acres via mls_lot_size_acres",
         "38.7 mi from Lake Holiday",
         "coords: listing",
         "2,265,120 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2422,7 +3012,12 @@
       "id": 39,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services1.arcgis.com/6iYC5AXXYapRVNzl/ArcGIS/rest/services/McHenry_County_TaxParcels/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 65.46,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Bethany Rd",
@@ -2431,7 +3026,7 @@
       "zip": "60178",
       "county": "DeKalb",
       "nearest_target": "Sycamore",
-      "nearest_scanner_town": "Hinckley",
+      "nearest_scanner_town": "Waterman",
       "property_type": "Land",
       "list_price": 7361640,
       "original_list_price": 10400000.0,
@@ -2442,6 +3037,14 @@
       "acres": 52.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 3944,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 3944,
+      "listed_local_date": "2017-12-16",
+      "elapsed_listing_days": 3283,
+      "parcel_pins": [
+        "0907100023"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2457,22 +3060,23 @@
       "notes": "52 acre commercial development in the heart of Sycamore's commercial growth. The property is near to Kishwaukee Hospital and the DeKalb Clinic.",
       "property_id": "7182398205",
       "listing_id": "598643379",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 25.1,
-      "lat": 41.9889,
-      "lon": -88.6867,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 23.3,
+      "lat": 41.9626285,
+      "lon": -88.7115314,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "52 acres",
         "acres via mls_lot_size_acres",
-        "25.1 mi from Lake Holiday",
-        "coords: city_center",
         "2,265,120 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "23.3 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2484,7 +3088,11 @@
       "id": 40,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 49.85,
+      "parcel_check": "matched"
     },
     {
       "address": "5681 White Willow Rd",
@@ -2504,6 +3112,14 @@
       "acres": 50.85,
       "acres_source": "mls_lot_size_acres",
       "dom": 100,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 100,
+      "listed_local_date": "2026-09-03",
+      "elapsed_listing_days": 100,
+      "parcel_pins": [
+        "0931100005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2519,8 +3135,8 @@
       "notes": "",
       "property_id": "9530048787",
       "listing_id": "3000378406",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 20.4,
@@ -2534,7 +3150,8 @@
         "20.4 mi from Lake Holiday",
         "coords: listing",
         "2,215,026 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2546,7 +3163,12 @@
       "id": 41,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 1,
+      "parcel_acres": 50.81,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Walnut St",
@@ -2565,7 +3187,15 @@
       "price_per_acre": 29021.56,
       "acres": 48.24,
       "acres_source": "mls_lot_size_acres",
-      "dom": 1534,
+      "dom": 142,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1534,
+      "listed_local_date": "2026-06-22",
+      "elapsed_listing_days": 173,
+      "parcel_pins": [
+        "0225400013"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2581,8 +3211,8 @@
       "notes": "Major Price Reduction. Presenting a rare development opportunity in the thriving Genoa-Kingston community. This 48-acre parcel shows a plan for 116 single-family lots and 80 townhomes offering a strong head start for builders or developers looking to expand residential housing in a high-demand area. Sewer and water are to the site. Strong demand for a variety of housing options.",
       "property_id": "8527085844",
       "listing_id": "2997535348",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 31.6,
@@ -2596,7 +3226,8 @@
         "31.6 mi from Lake Holiday",
         "coords: listing",
         "2,101,334 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2608,7 +3239,12 @@
       "id": 42,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 48.24,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "203 W Coal City Rd",
@@ -2628,6 +3264,14 @@
       "acres": 47.26,
       "acres_source": "mls_lot_size_acres",
       "dom": 3779,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 3779,
+      "listed_local_date": "2017-12-16",
+      "elapsed_listing_days": 3283,
+      "parcel_pins": [
+        "0224051000050000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2643,8 +3287,8 @@
       "notes": "Easy access to I-55 at the Rt. 113 interchange. Road frontage on Coal City road and Center street. Centrally located between Braidwood, Wilmington, Diamond and Coal City. Braidwood TIF district utilities near site. Many potential uses.",
       "property_id": "7662061327",
       "listing_id": "607272711",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 34.1,
@@ -2658,7 +3302,8 @@
         "34.1 mi from Lake Holiday",
         "coords: listing",
         "2,058,646 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2670,7 +3315,12 @@
       "id": 43,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 1,
+      "parcel_acres": 45.46,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "7619 Mill Rd",
@@ -2690,6 +3340,15 @@
       "acres": 47.04,
       "acres_source": "mls_lot_size_acres",
       "dom": 310,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 310,
+      "listed_local_date": "2025-06-20",
+      "elapsed_listing_days": 540,
+      "parcel_pins": [
+        "0211300030",
+        "0211300028"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2705,8 +3364,8 @@
       "notes": "Excellent residential development opportunity in a great location. Currently zoned B4 Business and R-4 attached residential. Great opportunity for apartments, townhomes or single family homes. Sewer and water adjacent, great frontage on three sides. No mapped wetland or floodplain. Existing home is currently rented and farm is cash rented.",
       "property_id": "9907260212",
       "listing_id": "2983349736",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 16.0,
@@ -2720,7 +3379,8 @@
         "16.0 mi from Lake Holiday",
         "coords: listing",
         "2,049,062 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2732,7 +3392,12 @@
       "id": 44,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 2,
+      "parcel_acres": 46.99,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "2S976 Deerpath Rd",
@@ -2752,6 +3417,21 @@
       "acres": 43.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 63,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 63,
+      "listed_local_date": "2026-08-21",
+      "elapsed_listing_days": 113,
+      "parcel_pins": [
+        "1230300011",
+        "1230300027",
+        "1125400011",
+        "1230300030",
+        "1230300039",
+        "1230300028",
+        "1230300024",
+        "1230300034"
+      ],
+      "parcel_list_incomplete": false,
       "beds": 4,
       "baths": 2.5,
       "sqft": null,
@@ -2767,8 +3447,8 @@
       "notes": "A truly exceptional world-class equestrian facility, this remarkable property offers an unparalleled combination of scale, sophistication, and purpose-built amenities, creating an extraordinary opportunity for a premier equestrian operation, private estate, training facility, boarding business, or event venue. At the heart of the property is an impressive 45,000-square-foot stable featuring 29 premium windowed stalls, a 20,000-square-foot indoor arena with synthetic fiber footing, 10 interior and 2 exterior wash and grooming stalls, 3 tack rooms, a feed room, central vacuum system, laundry facilities, and radiant heat throughout. The facility was thoughtfully designed with both horses and riders in mind, offering a climate-controlled lounge",
       "property_id": "9645037206",
       "listing_id": "2999952773",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 21.7,
@@ -2782,7 +3462,8 @@
         "21.7 mi from Lake Holiday",
         "coords: listing",
         "1,873,080 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (2025 layer) matched 8/8 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2794,7 +3475,12 @@
       "id": 45,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0",
+      "parcel_matches": 8,
+      "parcel_acres": 42.5,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "N 3029th Rd",
@@ -2813,7 +3499,16 @@
       "price_per_acre": 55634.78,
       "acres": 41.4,
       "acres_source": "mls_lot_size_acres",
-      "dom": 614,
+      "dom": 80,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 614,
+      "listed_local_date": "2026-03-09",
+      "elapsed_listing_days": 278,
+      "parcel_pins": [
+        "1232417000",
+        "1232420000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2829,22 +3524,23 @@
       "notes": "41.4 acre property with utilities to site. Can be sold separately or divided differently than shown. Interstate 80 Exposure.",
       "property_id": "9754444334",
       "listing_id": "2992292224",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 24.0,
       "lat": 41.369334,
       "lon": -89.012145,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "41.4 acres",
         "acres via mls_lot_size_acres",
         "24.0 mi from Lake Holiday",
         "coords: listing",
         "1,803,384 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 0/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2856,7 +3552,10 @@
       "id": 46,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 0,
+      "parcel_check": "unmatched"
     },
     {
       "address": "19th Rd",
@@ -2876,6 +3575,14 @@
       "acres": 40.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-06-08",
+      "elapsed_listing_days": 187,
+      "parcel_pins": [
+        "1419410000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -2891,8 +3598,8 @@
       "notes": "Exceptional 40-acre parcel located north of I-80 and just north of Ottawa with approximately 1300+ footage on E. 19th Road within the highly sought-after Wallace Grade School District. This prime tract offers a rare combination of productive farmland, income-producing potential, and long-term development opportunities. Currently cash rented, the property provides immediate income for the new owner while allowing flexibility for future plans. Whether you're looking to expand your agricultural operation, secure a strong investment, or explore future development possibilities, this versatile property offers outstanding value in a desirable and growing area. Rarely does a parcel with this location, size, and potential become available.",
       "property_id": "9319622197",
       "listing_id": "2996801336",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 16.4,
@@ -2906,7 +3613,8 @@
         "16.4 mi from Lake Holiday",
         "coords: listing",
         "1,742,400 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2918,7 +3626,12 @@
       "id": 47,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 40.27,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "14132 Church Rd",
@@ -2937,7 +3650,15 @@
       "price_per_acre": 42500.0,
       "acres": 40.0,
       "acres_source": "mls_lot_size_acres",
-      "dom": 287,
+      "dom": 148,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 287,
+      "listed_local_date": "2026-01-22",
+      "elapsed_listing_days": 324,
+      "parcel_pins": [
+        "0813100001"
+      ],
+      "parcel_list_incomplete": false,
       "beds": 4,
       "baths": 2.5,
       "sqft": null,
@@ -2953,8 +3674,8 @@
       "notes": "40 ACRES, COMMERCIAL GREENHOUSE, RESIDENCE & ADDITIONAL BUILDING ALLOCATION,AGRICULTURAL FACILITY WITH SUBDIVISION POTENTIAL ON NATURAL GAS * Formerly operated as Delaney's Greenhouse, this 40-acre agricultural and rural commercial property offers an established greenhouse and operational compound situated on a larger, dividable acreage with expansion and development flexibility. The operational core includes four greenhouses and pole building totaling over 16,000 square feet of covered production and utility space. * Two 42x96 production greenhouses featuring passive and mechanical ventilation, drip irrigation, and in-floor heat in propagation areas, supporting year-round commercial growing. * One 30x96 modern freestanding double-poly gree",
       "property_id": "9487259514",
       "listing_id": "2990534242",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 18.0,
@@ -2968,7 +3689,8 @@
         "18.0 mi from Lake Holiday",
         "coords: listing",
         "1,742,400 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -2980,7 +3702,12 @@
       "id": 48,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 1,
+      "parcel_acres": 40.86,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "1725 S Will Rd",
@@ -3000,6 +3727,14 @@
       "acres": 39.74,
       "acres_source": "mls_lot_size_acres",
       "dom": 3,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 3,
+      "listed_local_date": "2026-12-07",
+      "elapsed_listing_days": 5,
+      "parcel_pins": [
+        "0912400006000000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3015,22 +3750,23 @@
       "notes": "CALLING ALL DEVELOPERS, INVESTORS & INDUSTRIAL USERS! Exceptional opportunity to develop a fully annexed and entitled heavy industrial site! Permitted uses include: Truck terminals Trailer parking Heavy trucking operations Manufacturing Warehousing Distribution centers Fuel stations Take advantage of this rare opportunity to develop, expand, or establish your business in a location that accommodates high-demand industrial and transportation uses. All utilities located on S. Will Road Bring your vision. Build your future. Maximize your investment.",
       "property_id": "9795998037",
       "listing_id": "3004211049",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 34.3,
       "lat": 41.263737,
       "lon": -88.247215,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "39.74 acres",
         "acres via mls_lot_size_acres",
         "34.3 mi from Lake Holiday",
         "coords: listing",
         "1,731,074 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 0/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3042,7 +3778,10 @@
       "id": 49,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 0,
+      "parcel_check": "unmatched"
     },
     {
       "address": "S Meader Rd",
@@ -3061,7 +3800,15 @@
       "price_per_acre": 62468.51,
       "acres": 39.7,
       "acres_source": "mls_lot_size_acres",
-      "dom": 1003,
+      "dom": 10,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1003,
+      "listed_local_date": "2026-06-06",
+      "elapsed_listing_days": 189,
+      "parcel_pins": [
+        "1605344000030000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3077,8 +3824,8 @@
       "notes": "Approximately 40 acres of prime land ideally situated near I355, Silver Cross Hospital, the expansive 200+ acre Teerling Lakes residential development and $50 million New Lenox sports complex. This property offers endless possibilities for development. Water and Sewer access nearby with annexation into New Lenox required. This site is poised for transformation...whether for commercial ventures, a residential subdivision, or a stunning private estate. Bring your vision and let's explore the potential together.",
       "property_id": "9625677737",
       "listing_id": "2996796705",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.9,
@@ -3092,7 +3839,8 @@
         "38.9 mi from Lake Holiday",
         "coords: listing",
         "1,729,332 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3104,7 +3852,12 @@
       "id": 50,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 1,
+      "parcel_acres": 39.62,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "S Rowell Ave",
@@ -3123,7 +3876,15 @@
       "price_per_acre": 89081.19,
       "acres": 39.29,
       "acres_source": "mls_lot_size_acres",
-      "dom": 754,
+      "dom": 147,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 754,
+      "listed_local_date": "2026-02-03",
+      "elapsed_listing_days": 312,
+      "parcel_pins": [
+        "1011111000040000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3139,8 +3900,8 @@
       "notes": "",
       "property_id": "9303720839",
       "listing_id": "2991158264",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 35.5,
@@ -3154,7 +3915,8 @@
         "35.5 mi from Lake Holiday",
         "coords: listing",
         "1,711,472 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3166,7 +3928,12 @@
       "id": 51,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 1,
+      "parcel_acres": 39.26,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Riley Rd",
@@ -3186,6 +3953,14 @@
       "acres": 39.23,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-10-08",
+      "elapsed_listing_days": 65,
+      "parcel_pins": [
+        "1622400001"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3201,8 +3976,8 @@
       "notes": "Great investment property with visibility from I-90. It is just 3/4 mile from full interchange access to State Route 23 that is currently undergoing significant infrastructure improvement designed to attract manufacturing and logistic business. The parcel is located within one mile of the new tollway I-90 interchange on State Hwy 23 south of Marengo and 1/4 mile from the City of Marengo boundary. Small portion is in flood plain.",
       "property_id": "7747424426",
       "listing_id": "3001649463",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.9,
@@ -3216,7 +3991,8 @@
         "38.9 mi from Lake Holiday",
         "coords: listing",
         "1,708,859 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3228,7 +4004,12 @@
       "id": 52,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services1.arcgis.com/6iYC5AXXYapRVNzl/ArcGIS/rest/services/McHenry_County_TaxParcels/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 38.58,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Castle St",
@@ -3248,6 +4029,18 @@
       "acres": 39.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 37,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 37,
+      "listed_local_date": "2026-08-11",
+      "elapsed_listing_days": 123,
+      "parcel_pins": [
+        "1926205001",
+        "1923400008",
+        "1924300019",
+        "1926226008",
+        "1926226009"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3263,22 +4056,23 @@
       "notes": "Prime A-1 Agricultural Land with Future Development Potential Near Sandwich. An exceptional opportunity to acquire approximately 39 acres MOL of highly productive A-1 agricultural land strategically located immediately adjacent to the Sandwich city limits in unincorporated DeKalb County, Illinois. The property features an impressive average Productivity Index (PI) of 137, offering strong agricultural value and an attractive long-term investment profile. The land includes approximately 475 feet of frontage along Castle Street, with potential future access from North Main Street in Sandwich. Its location immediately adjoining the city limits positions the property as a potential transitional land investment as the Sandwich area continues to g",
       "property_id": "9244595970",
       "listing_id": "2999546545",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 4.2,
-      "lat": 41.6456,
-      "lon": -88.6217,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 4.5,
+      "lat": 41.6616332,
+      "lon": -88.6254885,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "39 acres",
         "acres via mls_lot_size_acres",
-        "4.2 mi from Lake Holiday",
-        "coords: city_center",
         "1,698,840 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 5/5 PINs",
+        "4.5 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3290,7 +4084,11 @@
       "id": 53,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 5,
+      "parcel_acres": 40.11,
+      "parcel_check": "matched"
     },
     {
       "address": "8996 IL 71 Rte",
@@ -3310,6 +4108,19 @@
       "acres": 38.8,
       "acres_source": "mls_lot_size_acres",
       "dom": 8,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 8,
+      "listed_local_date": "2026-08-21",
+      "elapsed_listing_days": 113,
+      "parcel_pins": [
+        "0503300037",
+        "0503300035",
+        "0503300036",
+        "0503300038",
+        "0503300006",
+        "0503300016"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3325,8 +4136,8 @@
       "notes": "38.8 acre development site (divisible) available for sale, zoned R-4 and B-3, (Village of Yorkville). The proposed concept plan includes 8 acres of proposed commercial lots at the corner of Route 71 and Route 126; 10.8 acres for multifamily development, and 13.1 acres for townhome development.",
       "property_id": "7447342090",
       "listing_id": "2999940161",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 14.1,
@@ -3340,7 +4151,8 @@
         "14.1 mi from Lake Holiday",
         "coords: listing",
         "1,690,128 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 6/6 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3352,7 +4164,12 @@
       "id": 54,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 6,
+      "parcel_acres": 39.75,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Shooting Park Rd",
@@ -3372,6 +4189,14 @@
       "acres": 37.5,
       "acres_source": "mls_lot_size_acres",
       "dom": 719,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 719,
+      "listed_local_date": "2026-01-26",
+      "elapsed_listing_days": 320,
+      "parcel_pins": [
+        "1718201000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3387,8 +4212,8 @@
       "notes": "37.5 acres prime development potential offered on this parcel in Peru adjacent to Sycamore Lakes Subdivision with frontage on Shooting Park Road",
       "property_id": "9524032703",
       "listing_id": "2974658421",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 30.8,
@@ -3402,7 +4227,8 @@
         "30.8 mi from Lake Holiday",
         "coords: listing",
         "1,633,500 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3414,7 +4240,12 @@
       "id": 55,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 37.89,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "N 2753 Rd",
@@ -3434,6 +4265,14 @@
       "acres": 36.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 112,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 112,
+      "listed_local_date": "2026-06-04",
+      "elapsed_listing_days": 191,
+      "parcel_pins": [
+        "1550406000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3449,22 +4288,23 @@
       "notes": "Start you new life on the Illinois River! This could be your own opportunity of a lifetime- a Riverfront community or a private Riverside retreat! This area is being developed into recreational, residential, resort living, etc.. Some river houses cost this much! NOTE: City water & sewer can be extended to this parcel. Located just outside of the town of Marseilles in bustling LaSalle County! You have it all here... Excellent boating, hunting, fishing, great dining, shopping, marina & unique state parks! 1 hour to Chicagoland! Call me today for information on Illinois' aquatic community.",
       "property_id": "7371124311",
       "listing_id": "2996574472",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 20.3,
-      "lat": 41.332,
-      "lon": -88.7012,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 20.4,
+      "lat": 41.3330233,
+      "lon": -88.7399482,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "36 acres",
         "acres via mls_lot_size_acres",
-        "20.3 mi from Lake Holiday",
-        "coords: city_center",
         "1,568,160 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "20.4 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3476,7 +4316,11 @@
       "id": 56,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 33.23,
+      "parcel_check": "matched"
     },
     {
       "address": "N E 8th Rd",
@@ -3496,6 +4340,14 @@
       "acres": 35.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 7,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 7,
+      "listed_local_date": "2026-09-17",
+      "elapsed_listing_days": 86,
+      "parcel_pins": [
+        "1229208000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3511,22 +4363,24 @@
       "notes": "Prime location just down the street from I-80 and Love's Travel Stop! A rare combination of acreage, privacy and heavy-truck accessibility-minutes from I-80 and positioned for convenient access by commercial vehicles, making this an intriguing opportunity for trucking, construction, equipment or fleet owners looking to build a high-end storage/shop facility alongside their residence. Perfect opportunity to build a flex storage building, barndominium or your dream home and add a Morton building for your trucks, equipment, or additional storage.",
       "property_id": "9675298407",
       "listing_id": "3000830657",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 22.8,
       "lat": 41.392505,
       "lon": -89.011627,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "35 acres",
         "acres via mls_lot_size_acres",
         "22.8 mi from Lake Holiday",
         "coords: listing",
         "1,524,600 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3538,7 +4392,12 @@
       "id": 57,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 55.29,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "21241 W Schweitzer Rd",
@@ -3557,7 +4416,17 @@
       "price_per_acre": 188142.86,
       "acres": 35.0,
       "acres_source": "mls_lot_size_acres",
-      "dom": 2469,
+      "dom": 2102,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 2469,
+      "listed_local_date": "2020-12-01",
+      "elapsed_listing_days": 2202,
+      "parcel_pins": [
+        "1011061000280000",
+        "1011061000290000",
+        "1011061000380000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3573,8 +4442,8 @@
       "notes": "Rare opportunity to own a 35 acre parcel in the center of the Intermodal Port. Located on Schweitzer Rd. near the bridge connecting Vetter Rd. and I-80. 3 entrances from Schweitzer.",
       "property_id": "9385662729",
       "listing_id": "2923897905",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 31.5,
@@ -3588,7 +4457,8 @@
         "31.5 mi from Lake Holiday",
         "coords: listing",
         "1,524,600 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 3/3 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3600,7 +4470,12 @@
       "id": 58,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 3,
+      "parcel_acres": 36.24,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "New Lenox acreage",
@@ -3620,6 +4495,14 @@
       "acres": 35.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 445,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 445,
+      "listed_local_date": "2025-04-15",
+      "elapsed_listing_days": 606,
+      "parcel_pins": [
+        "1508044000080000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3635,8 +4518,8 @@
       "notes": "",
       "property_id": "9146215288",
       "listing_id": "2980587431",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 38.2,
@@ -3650,7 +4533,8 @@
         "38.2 mi from Lake Holiday",
         "coords: listing",
         "1,524,600 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3662,7 +4546,12 @@
       "id": 59,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 1,
+      "parcel_acres": 35.0,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Pleasant St",
@@ -3682,6 +4571,15 @@
       "acres": 34.53,
       "acres_source": "mls_lot_size_acres",
       "dom": 562,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 562,
+      "listed_local_date": "2025-05-07",
+      "elapsed_listing_days": 584,
+      "parcel_pins": [
+        "1195839400",
+        "0824279005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3697,8 +4595,8 @@
       "notes": "34 BUILDABLE ACRES worth taking a hard look at for industrial projects. DeKalb is one of the fastest growing areas in Illinois for development.The site is easily accessed located off Peace Road and I88 five minutes away.. The City of DeKalb is extremely easy to work with. The location is ideal for several different types of endeavors. Currently zoned AG but will be annexed into the city. The property is immediately adjacent to industrial on the west side. There are two acres located on Enterprise Ave. for access plus access on Pleasant St. Meta, Kraft Heinz, Ferrara Candy, 3M, Target & more are all located in the general area. The DeKalb Airport is just down the street. The site is an open, flat area that is very hard to beat and rarely ava",
       "property_id": "9894725419",
       "listing_id": "2981523770",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 21.1,
@@ -3712,7 +4610,8 @@
         "21.1 mi from Lake Holiday",
         "coords: city_center",
         "1,504,127 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3724,7 +4623,10 @@
       "id": 60,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_check": "partial"
     },
     {
       "address": "14025 IL Route 72",
@@ -3744,6 +4646,15 @@
       "acres": 34.19,
       "acres_source": "mls_lot_size_acres",
       "dom": 1776,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1776,
+      "listed_local_date": "2022-01-28",
+      "elapsed_listing_days": 1779,
+      "parcel_pins": [
+        "0320326011",
+        "0320326010"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3759,8 +4670,8 @@
       "notes": "34.19 acres with excellent development potential on State Hwy 72 on the east side of the city of Genoa. Located adjacent to both commercial and residential. Future Land Use Map is High Density Residential. 2019 IDOT traffic count of 8,100 cars daily. Easy access to I-90 from State Hwy 23 interchange. Canadian Pacific Railway siding tracks on north side of property. Sanitary sewer and city water at property edge. Home and buildings included. Currently Agriculture with class A soils of Danabrook, Elpaso and Barony. Productivity Index of 137. PINs: 03-20-326-001 and 03-20-326-010.",
       "property_id": "9640899649",
       "listing_id": "2939562802",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 32.5,
@@ -3774,7 +4685,8 @@
         "32.5 mi from Lake Holiday",
         "coords: listing",
         "1,489,316 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3786,7 +4698,12 @@
       "id": 61,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 2,
+      "parcel_acres": 36.13,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "29XX Il Rt 178 Hwy",
@@ -3805,7 +4722,15 @@
       "price_per_acre": 29900.0,
       "acres": 33.94,
       "acres_source": "mls_lot_size_acres",
-      "dom": 1393,
+      "dom": 79,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1393,
+      "listed_local_date": "2026-03-10",
+      "elapsed_listing_days": 277,
+      "parcel_pins": [
+        "1905420000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3821,22 +4746,23 @@
       "notes": "Acreage with Development Potential Along Utica's Historic IL RTE 178. 33.94 +/- Parcel includes 616 Feet of Frontage on RTE 178 Directly Across From Waltham Elementary School. Easy Access to US HWY RTE 6 and I-80.",
       "property_id": "9044129592",
       "listing_id": "2992322941",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 25.4,
-      "lat": 41.3406,
-      "lon": -89.0095,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 24.8,
+      "lat": 41.3546155,
+      "lon": -89.0126707,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "33.94 acres",
         "acres via mls_lot_size_acres",
-        "25.4 mi from Lake Holiday",
-        "coords: city_center",
         "1,478,426 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "24.8 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3848,7 +4774,11 @@
       "id": 62,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 34.14,
+      "parcel_check": "matched"
     },
     {
       "address": "02300 N 30th Rd",
@@ -3867,7 +4797,16 @@
       "price_per_acre": 45964.81,
       "acres": 32.96,
       "acres_source": "mls_lot_size_acres",
-      "dom": 436,
+      "dom": 70,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 436,
+      "listed_local_date": "2026-02-18",
+      "elapsed_listing_days": 297,
+      "parcel_pins": [
+        "1537215000",
+        "1537214000"
+      ],
+      "parcel_list_incomplete": true,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3883,22 +4822,24 @@
       "notes": "Unlock the potential of this expansive 32.96-acre canvas, strategically situated just off I-80, beckoning to be a cornerstone of future highway development, logistics, fueling station, retail, or any commercial venture you envision. This prime location is a gateway to endless possibilities. Elevating its appeal, the property has been annexed into the City of Marseilles, offering the advantages of city water and sewer conveniently positioned at the southeasterly corner. Imagine the seamless fusion of urban amenities and expansive commercial space. Not just a parcel of land but a gateway to opportunity, this property is eligible for Enterprise Zone benefits, providing a favorable environment for your innovative ideas to flourish. While curren",
       "property_id": "9568035930",
       "listing_id": "2991670390",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 17.9,
       "lat": 41.366786,
       "lon": -88.707437,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "32.96 acres",
         "acres via mls_lot_size_acres",
         "17.9 mi from Lake Holiday",
         "coords: listing",
         "1,435,738 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 2/2 PINs",
+        "MLS parcel list may be incomplete"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3910,7 +4851,10 @@
       "id": 63,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 2,
+      "parcel_check": "partial"
     },
     {
       "address": "N Grove Rd",
@@ -3919,7 +4863,7 @@
       "zip": "60178",
       "county": "DeKalb",
       "nearest_target": "Sycamore",
-      "nearest_scanner_town": "Hinckley",
+      "nearest_scanner_town": "Waterman",
       "property_type": "Farm",
       "list_price": 537370,
       "original_list_price": 537370.0,
@@ -3930,6 +4874,14 @@
       "acres": 31.61,
       "acres_source": "mls_lot_size_acres",
       "dom": 8,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 8,
+      "listed_local_date": "2026-10-08",
+      "elapsed_listing_days": 65,
+      "parcel_pins": [
+        "0513400025"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -3945,22 +4897,23 @@
       "notes": "Great Location. Adjacent to property possibly being considered for future annexation by the City of Sycamore. Potential growth area yet rural.",
       "property_id": "9140984512",
       "listing_id": "3001647583",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
-      "miles_from_lake_holiday": 25.1,
-      "lat": 41.9889,
-      "lon": -88.6867,
-      "coords_source": "city_center",
-      "needs_review": true,
+      "miles_from_lake_holiday": 27.6,
+      "lat": 42.0245787,
+      "lon": -88.7221564,
+      "coords_source": "parcel",
+      "needs_review": false,
       "land_evidence": [
         "31.61 acres",
         "acres via mls_lot_size_acres",
-        "25.1 mi from Lake Holiday",
-        "coords: city_center",
         "1,376,932 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "27.6 mi from Lake Holiday",
+        "Map point inside largest listed parcel"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -3972,7 +4925,11 @@
       "id": 64,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 29.28,
+      "parcel_check": "matched"
     },
     {
       "address": "8539 E Highpoint Rd",
@@ -3992,6 +4949,14 @@
       "acres": 31.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 174,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 174,
+      "listed_local_date": "2026-03-27",
+      "elapsed_listing_days": 260,
+      "parcel_pins": [
+        "0518300019"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4007,22 +4972,24 @@
       "notes": "Estate Lot Development Site! Approximately 31 acres of transitional farmland on E Highpoint Road in unincorporated Kendall County, on the southern edge of the City of Yorkville. For buildable homesites a rezoning process though Kendall County would be required. The land features predominantly Class I and II soils with a weighted average Productivity Index of 123.4, gently rolling topography with 43 feet of elevation change, and frontage along E Highpoint Road. FEMA Zone X designation confirms minimal flood risk. National Wetlands Inventory identifies approximately 2 acres of wetland features, primarily along the creek corridor. Middle Aux Sable Creek traverses the northern portion of the property. The site is surrounded by established resid",
       "property_id": "8280295276",
       "listing_id": "2993026583",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 11.7,
       "lat": 41.595614,
       "lon": -88.476894,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "31 acres",
         "acres via mls_lot_size_acres",
         "11.7 mi from Lake Holiday",
         "coords: listing",
         "1,350,360 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4034,7 +5001,12 @@
       "id": 65,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/fabric_hosted/FeatureServer/1",
+      "parcel_matches": 1,
+      "parcel_acres": 37.29,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "Will and Spring Rd",
@@ -4054,6 +5026,14 @@
       "acres": 30.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 4974,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 4974,
+      "listed_local_date": "2017-12-16",
+      "elapsed_listing_days": 3283,
+      "parcel_pins": [
+        "0224063000060000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4069,8 +5049,8 @@
       "notes": "Flat open farmland with nearly 1/2 a mile of frontage along I-55 to give your business excellent exposure to over 30,000 vehicles per day. Property is only two miles south of the Illiana expressway connection to I-55. Excellent industrial growth potential in the area.",
       "property_id": "7815700157",
       "listing_id": "555936947",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 33.8,
@@ -4084,7 +5064,8 @@
         "33.8 mi from Lake Holiday",
         "coords: listing",
         "1,306,800 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4096,7 +5077,12 @@
       "id": 66,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 1,
+      "parcel_acres": 30.85,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "849 Old Kirk Rd",
@@ -4116,6 +5102,14 @@
       "acres": 30.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 141,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 141,
+      "listed_local_date": "2026-04-07",
+      "elapsed_listing_days": 249,
+      "parcel_pins": [
+        "1212178021"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4131,22 +5125,24 @@
       "notes": "",
       "property_id": "9602296376",
       "listing_id": "2993385571",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 28.2,
       "lat": 41.880944,
       "lon": -88.272775,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "30 acres",
         "acres via mls_lot_size_acres",
         "28.2 mi from Lake Holiday",
         "coords: listing",
         "1,306,800 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (2025 layer) matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4158,7 +5154,12 @@
       "id": 67,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 8.02,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "9618 Emily Ln Lot 19",
@@ -4177,7 +5178,15 @@
       "price_per_acre": 15795.02,
       "acres": 28.49,
       "acres_source": "mls_lot_size_acres",
-      "dom": 2602,
+      "dom": 361,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 2602,
+      "listed_local_date": "2025-08-05",
+      "elapsed_listing_days": 494,
+      "parcel_pins": [
+        "1723301005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4193,8 +5202,8 @@
       "notes": "ONE OF A KIND BUILDING SITE - Unique estate parcel located in very private setting in Belle Pointe development. 28+ acre partially wooded lot with brook running through property. Conveniently located with close access to I90, yet quiet, serene setting in estate neighborhood. Rare estate lot in subdivision with rights to have outbuildings and animals. Perfect for a Hobby Farm, manageable size with room for your dreams. Huntley School District 158. Agent is property owner.",
       "property_id": "9997374542",
       "listing_id": "2985020091",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 40.0,
@@ -4208,7 +5217,8 @@
         "40.0 mi from Lake Holiday",
         "coords: listing",
         "1,241,024 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4220,7 +5230,12 @@
       "id": 68,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services1.arcgis.com/6iYC5AXXYapRVNzl/ArcGIS/rest/services/McHenry_County_TaxParcels/FeatureServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 28.13,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "760 Progress Pkwy Lot 4",
@@ -4240,6 +5255,14 @@
       "acres": 27.8,
       "acres_source": "mls_lot_size_acres",
       "dom": 365,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 365,
+      "listed_local_date": "2025-06-27",
+      "elapsed_listing_days": 533,
+      "parcel_pins": [
+        "1905100005"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4255,8 +5278,8 @@
       "notes": "",
       "property_id": "9624538162",
       "listing_id": "2983608215",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 24.5,
@@ -4270,7 +5293,8 @@
         "24.5 mi from Lake Holiday",
         "coords: listing",
         "1,210,968 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4282,7 +5306,12 @@
       "id": 69,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 28.21,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "23550 S Vetter Rd",
@@ -4301,7 +5330,16 @@
       "price_per_acre": 790000.0,
       "acres": 27.3,
       "acres_source": "mls_lot_size_acres",
-      "dom": 1236,
+      "dom": 341,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1236,
+      "listed_local_date": "2025-07-21",
+      "elapsed_listing_days": 509,
+      "parcel_pins": [
+        "0410013000160000",
+        "1001300011000000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4317,22 +5355,23 @@
       "notes": "Excellent Commercial / Industrial land opportunity within a half mile of the New Houbolt Road Bridge Extension and in very close proximity to the BNSF, UP and CN Railway Terminals. This property's key feature is its prime location in the middle of the CenterPoint Intermodal Center Corridor. The property consists of two parcels totaling approximately 27+ acres with over 960 feet of road frontage along Houbolt Rd. This is part of the CenterPoint Intermodal Heavy Haul Corridor also know as \"inside the fence\". Properties \"inside the fence\" have no weight limits for heavy haul trucks going to and from the Intermodal Rail Terminals and other nearby Truck Terminals. Most of this Heavy Industrial Zoned area is riddled with the obstruction of Underg",
       "property_id": "9519797400",
       "listing_id": "2984498289",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 30.7,
       "lat": 41.456496,
       "lon": -88.149979,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "27.3 acres",
         "acres via mls_lot_size_acres",
         "30.7 mi from Lake Holiday",
         "coords: listing",
         "1,189,188 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 1/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4344,7 +5383,10 @@
       "id": 70,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 1,
+      "parcel_check": "partial"
     },
     {
       "address": "4th Rd",
@@ -4363,7 +5405,15 @@
       "price_per_acre": 100000.0,
       "acres": 26.04,
       "acres_source": "mls_lot_size_acres",
-      "dom": 3613,
+      "dom": 62,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 3613,
+      "listed_local_date": "2026-03-28",
+      "elapsed_listing_days": 259,
+      "parcel_pins": [
+        "1826307000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4379,8 +5429,8 @@
       "notes": "PRIME DEVELOPMENT ACREAGE (26+/-) Positioned just off Interstate 39 at Exit 54, this expansive (26+/-) Acre Development Tract offers exceptional visibility, access, and long term growth potential in one of the region's most active commercial corridors. This location sits at the crossroads of two major transportation corridors serving Central Illinois, Chicagoland, and the Broader Midwest Distribution Network. With immediate interstate access and strong regional draw, the site is well suited for large scale commercial, industrial, hospitality, or mixed use development. Its proximity to the Illinois Valley Regional Airport (8 Miles-15 Minutes) adds an additional layer of connectivity for corporate, logistics, and aviation related users. Prime",
       "property_id": "8886615122",
       "listing_id": "2993038933",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 30.3,
@@ -4394,7 +5444,8 @@
         "30.3 mi from Lake Holiday",
         "coords: listing",
         "1,134,302 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4406,7 +5457,12 @@
       "id": 71,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 26.07,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "2945 E 24th Rd",
@@ -4425,7 +5481,15 @@
       "price_per_acre": 74855.82,
       "acres": 26.01,
       "acres_source": "mls_lot_size_acres",
-      "dom": 1110,
+      "dom": 378,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 1110,
+      "listed_local_date": "2025-11-18",
+      "elapsed_listing_days": 389,
+      "parcel_pins": [
+        "2406308001"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4441,22 +5505,23 @@
       "notes": "Prime 26-acre site zoned Industrial/Manufacturing with excellent high-visibility frontage. Property offers 1,075 ft of frontage and can be divided to suit a variety of industrial or commercial uses. Water and sewer are to the property, and one (1) water & sewer hookup is included at no cost. No floodplain. Outstanding opportunity to secure industrial land in a growing market before prices rise. Key Features: 26 acres (divisible) Zoned Industrial/Manufacturing 1,075 ft of road frontage Water & sewer to site One free water & sewer hookup included No floodplain High visibility with a traffic count of 4,700 on the main thoroughfare. Will divide property.",
       "property_id": "9873455556",
       "listing_id": "2988691439",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 18.4,
       "lat": 41.360581,
       "lon": -88.706016,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "26.01 acres",
         "acres via mls_lot_size_acres",
         "18.4 mi from Lake Holiday",
         "coords: listing",
         "1,132,996 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 0/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4468,7 +5533,10 @@
       "id": 72,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+      "parcel_matches": 0,
+      "parcel_check": "unmatched"
     },
     {
       "address": "Peace Rd Lot 49",
@@ -4488,6 +5556,16 @@
       "acres": 21.12,
       "acres_source": "mls_lot_size_acres",
       "dom": 702,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 702,
+      "listed_local_date": "2024-06-13",
+      "elapsed_listing_days": 912,
+      "parcel_pins": [
+        "0906451034",
+        "0906399009",
+        "0906399010"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4503,8 +5581,8 @@
       "notes": "Various sized lots are available in the Sycamore Prairie Business Park. Lots are either M1 or M2 Zoning. Easy access from Peace Rd. Join many other successful businesses. C&R's apply. Subject property includes 3 parcels - one large one located on Peace Road and 2 smaller ones on Mediterranean Drive.",
       "property_id": "9276302372",
       "listing_id": "2968475413",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 25.1,
@@ -4518,7 +5596,9 @@
         "25.1 mi from Lake Holiday",
         "coords: city_center",
         "919,987 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 3/3 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4530,7 +5610,11 @@
       "id": 73,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/ArcGIS/rest/services/DeKalbIL_Parcels_View/FeatureServer/0",
+      "parcel_matches": 3,
+      "parcel_acres": 18.79,
+      "parcel_check": "matched"
     },
     {
       "address": "27700 Route 6 Hwy",
@@ -4550,6 +5634,14 @@
       "acres": 21.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 26,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 26,
+      "listed_local_date": "2026-11-24",
+      "elapsed_listing_days": 18,
+      "parcel_pins": [
+        "1722100011"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4565,22 +5657,24 @@
       "notes": "Here is an excellent opportunity to own 21 acres in a convenient location along Route 6 in Bureau County, Illinois. Situated approximately 6 miles east of Princeton and 6.5 miles west of Spring Valley, this property offers a great combination of agricultural income, recreational opportunities, and building potential. Approximately 8 acres are currently being farmed, providing annual income, while the remaining acreage offers excellent whitetail deer hunting opportunities. Brush Creek runs along the east side of the property, adding to the natural appeal and wildlife habitat. With a great potential homesite, convenient highway access, and a desirable mix of tillable ground, timber, and creek frontage, this property offers something for every",
       "property_id": "9368721156",
       "listing_id": "3003926867",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 37.3,
       "lat": 41.3625326,
       "lon": -89.32780349,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "21 acres",
         "acres via mls_lot_size_acres",
         "37.3 mi from Lake Holiday",
         "coords: listing",
         "914,760 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4592,7 +5686,12 @@
       "id": 74,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer/29",
+      "parcel_matches": 1,
+      "parcel_acres": 74.19,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "7N504 Route 31",
@@ -4611,7 +5710,15 @@
       "price_per_acre": 111488.12,
       "acres": 20.63,
       "acres_source": "mls_lot_size_acres",
-      "dom": 797,
+      "dom": 435,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 797,
+      "listed_local_date": "2025-07-31",
+      "elapsed_listing_days": 499,
+      "parcel_pins": [
+        "0903426012"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4627,8 +5734,8 @@
       "notes": "A prime parcel of 20+ acres, residential development opportunity annexed to the thriving area of South Elgin and St Charles D303 school district. Bordering Stearns road and close to Rt31/McLean/Stearns intersections. Currently zoned R-2 Single Dwelling Unit District. Previously this property has been approved for 72 townhomes and later approved for 42 single family homes. Additional land is available by the potential purchasing of adjacent existing properties. Electric and gas on site. Near forest preserve, bike trails along the river, and shopping.",
       "property_id": "8608647266",
       "listing_id": "2984894647",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 31.7,
@@ -4642,7 +5749,8 @@
         "31.7 mi from Lake Holiday",
         "coords: listing",
         "898,643 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (2025 layer) matched 1/1 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4654,7 +5762,12 @@
       "id": 75,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0",
+      "parcel_matches": 1,
+      "parcel_acres": 20.38,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "1 Marietta Dr",
@@ -4674,6 +5787,14 @@
       "acres": 20.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 184,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 184,
+      "listed_local_date": "2026-04-27",
+      "elapsed_listing_days": 229,
+      "parcel_pins": [
+        "1104323050630000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4689,22 +5810,24 @@
       "notes": "Outstanding redevelopment opportunity. Site is approximately 20 acres adjacent to both single family and multiple family rental. Originally platted for a single-family subdivision, potential to rework. Utilities nearby and adequate to service the subject site. Property to the north is hundreds of acres of Will County Forest Preserve permanent open space. Looking for creative developer/end user.",
       "property_id": "8502836508",
       "listing_id": "2994554982",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 30.6,
       "lat": 41.553352,
       "lon": -88.115353,
       "coords_source": "listing",
-      "needs_review": false,
+      "needs_review": true,
       "land_evidence": [
         "20 acres",
         "acres via mls_lot_size_acres",
         "30.6 mi from Lake Holiday",
         "coords: listing",
         "871,200 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 1/1 PINs",
+        "Check advertised tract against full parcel area"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4716,7 +5839,12 @@
       "id": 76,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 1,
+      "parcel_acres": 0.21,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     },
     {
       "address": "240 Zipf Rd",
@@ -4736,6 +5864,15 @@
       "acres": 20.0,
       "acres_source": "mls_lot_size_acres",
       "dom": 328,
+      "dom_basis": "mls_current",
+      "cumulative_dom": 328,
+      "listed_local_date": "2025-06-21",
+      "elapsed_listing_days": 539,
+      "parcel_pins": [
+        "3007341010090000",
+        "3007341010080000"
+      ],
+      "parcel_list_incomplete": false,
       "beds": null,
       "baths": null,
       "sqft": null,
@@ -4751,8 +5888,8 @@
       "notes": "20 total acres on two Parcels at the East end of Zipf Rd. immediately West of the Chicagoland Race Track.",
       "property_id": "9652785306",
       "listing_id": "2983398071",
-      "verified_at": "2026-12-12T17:23:21.012355+00:00",
-      "last_seen_active_at": "2026-12-12T17:23:21.012355+00:00",
+      "verified_at": "2026-12-12T17:55:05.467723+00:00",
+      "last_seen_active_at": "2026-12-12T17:55:05.467723+00:00",
       "verification_source": "realtor.com-reverified",
       "verification_note": "reverify active (Active)",
       "miles_from_lake_holiday": 34.1,
@@ -4766,7 +5903,8 @@
         "34.1 mi from Lake Holiday",
         "coords: listing",
         "871,200 sq ft",
-        "source: realtor-county"
+        "source: realtor-county",
+        "County map (Feb 2026 layer) matched 2/2 PINs"
       ],
       "is_large_land": true,
       "alt_sources_note": "Cross-check LandWatch / Lands of America / Zillow \u2014 acreage often lists off housing sites.",
@@ -4778,7 +5916,12 @@
       "id": 77,
       "reverify_note": "reverify active (Active)",
       "consensus": "active",
-      "consensus_note": "single-source verified"
+      "consensus_note": "single-source verified",
+      "parcel_source_url": "https://gis.willcountyillinois.com/hosting/rest/services/Hosted/Map/FeatureServer/5",
+      "parcel_matches": 2,
+      "parcel_acres": 19.74,
+      "parcel_contains_listing_point": true,
+      "parcel_check": "matched"
     }
   ]
 }
