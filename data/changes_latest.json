@@ -1,66 +1,153 @@
 {
-  "generated_at": "2026-12-12T17:58:51.916255+00:00",
+  "generated_at": "2026-12-13T12:00:04.125560+00:00",
   "newly_active": [],
-  "removed": [],
+  "removed": [
+    {
+      "address": "2677 Pecos Cir",
+      "city": "Montgomery",
+      "nearest_target": "Oswego",
+      "list_price": 410000,
+      "distress_score": 3,
+      "property_id": "7197690817"
+    }
+  ],
   "price_cuts": [],
   "new_listings": {
     "newly_active": [],
-    "removed": [],
-    "price_cuts": []
+    "removed": [
+      {
+        "address": "220 Buchanan Dr",
+        "city": "Waterman",
+        "nearest_target": "Waterman",
+        "list_price": 369990,
+        "distress_score": null,
+        "property_id": "8731116636"
+      }
+    ],
+    "price_cuts": [
+      {
+        "address": "1214 Winninger Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 349990,
+        "distress_score": null,
+        "property_id": "9509306922",
+        "old_price": 366990,
+        "new_price": 349990,
+        "reduced_by": 17000
+      },
+      {
+        "address": "1212 Winninger Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 354990,
+        "distress_score": null,
+        "property_id": "9463739341",
+        "old_price": 371990,
+        "new_price": 354990,
+        "reduced_by": 17000
+      },
+      {
+        "address": "1208 Winninger Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 357990,
+        "distress_score": null,
+        "property_id": "9709854965",
+        "old_price": 374990,
+        "new_price": 357990,
+        "reduced_by": 17000
+      }
+    ]
   },
   "pool_listings": {
     "newly_active": [],
-    "removed": [],
-    "price_cuts": []
-  },
-  "large_land": {
-    "newly_active": [
+    "removed": [
       {
-        "address": "43W916 US Highway 20",
-        "city": "Hampshire",
-        "nearest_target": "Hampshire",
-        "list_price": 3400000,
+        "address": "3663 Wolf Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 1150000,
         "distress_score": null,
-        "property_id": "9721857390"
+        "property_id": "7647060366"
       },
       {
-        "address": "17N753 Widmayer Rd",
-        "city": "Hampshire",
-        "nearest_target": "Hampshire",
-        "list_price": 2500000,
+        "address": "2270 Bodega Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 344990,
         "distress_score": null,
-        "property_id": "9160341477"
+        "property_id": "9458299027"
+      },
+      {
+        "address": "210 Stillwater Ct",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 349500,
+        "distress_score": null,
+        "property_id": "8724071630"
       }
     ],
+    "price_cuts": [
+      {
+        "address": "322 W Kendall Dr",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 450000,
+        "distress_score": null,
+        "property_id": "8847151959",
+        "old_price": 475000,
+        "new_price": 450000,
+        "reduced_by": 25000
+      },
+      {
+        "address": "1674 Williamsburg Ct Apt D",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 219999,
+        "distress_score": null,
+        "property_id": "8453627458",
+        "old_price": 239999,
+        "new_price": 219999,
+        "reduced_by": 20000
+      }
+    ]
+  },
+  "large_land": {
+    "newly_active": [],
     "removed": [],
     "price_cuts": []
   },
   "caves_listings": {
-    "newly_active": [
-      {
-        "address": "925 W Oakwood Ln",
-        "city": "Paoli",
-        "nearest_target": "Paoli",
-        "list_price": 980000,
-        "distress_score": null,
-        "property_id": "3419207067"
-      },
-      {
-        "address": "6133 S 490 Rd W",
-        "city": "Paoli",
-        "nearest_target": "Paoli",
-        "list_price": 650000,
-        "distress_score": null,
-        "property_id": "3678794775"
-      }
-    ],
+    "newly_active": [],
     "removed": [],
     "price_cuts": []
   },
   "wheaton_listings": {
-    "newly_active": [],
+    "newly_active": [
+      {
+        "address": "2091 Creekside Dr Unit 221",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 330000,
+        "distress_score": null,
+        "property_id": "8821920132"
+      }
+    ],
     "removed": [],
-    "price_cuts": []
+    "price_cuts": [
+      {
+        "address": "1674 Williamsburg Ct Apt D",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 219999,
+        "distress_score": null,
+        "property_id": "8453627458",
+        "old_price": 239999,
+        "new_price": 219999,
+        "reduced_by": 20000
+      }
+    ]
   },
   "coming_soon": {
     "newly_active": [],
@@ -69,7 +156,24 @@
   },
   "apartments_rent": {
     "newly_active": [],
-    "removed": [],
+    "removed": [
+      {
+        "address": "1115 College Ave",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": null,
+        "distress_score": null,
+        "property_id": "8058092735"
+      },
+      {
+        "address": "1340 N Main St Apt C7",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1295,
+        "distress_score": null,
+        "property_id": "9350585593"
+      }
+    ],
     "price_cuts": []
   }
 }
