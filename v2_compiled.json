@@ -17,7 +17,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 100,
     "listed_local_date": "2026-07-20",
-    "elapsed_listing_days": 147,
+    "elapsed_listing_days": 148,
     "beds": 5,
     "baths": 3.0,
     "sqft": 3601,
@@ -36,8 +36,8 @@
     "photo_url": "https://ap.rdcpix.com/ad55a430c4c456adef6f57acb76fb8e2l-m375148707s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -62,10 +62,6 @@
     "assessor_url": "https://www.google.com/search?q=495+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=495+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 550000
-      },
       {
         "t": "20261208-182611",
         "v": 550000
@@ -93,6 +89,10 @@
       {
         "t": "20261213-115709",
         "v": 550000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 550000
       }
     ],
     "dom_history": [
@@ -106,6 +106,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 100
+      },
+      {
+        "t": "20261214-115917",
         "v": 100
       }
     ],
@@ -134,7 +138,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 295,
     "listed_local_date": "2026-09-01",
-    "elapsed_listing_days": 104,
+    "elapsed_listing_days": 105,
     "beds": 4,
     "baths": 2.5,
     "sqft": 2160,
@@ -153,8 +157,8 @@
     "photo_url": "https://ap.rdcpix.com/c78e31677d57428a00707ce7a01831e5l-m1713882629s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -179,10 +183,6 @@
     "assessor_url": "https://www.google.com/search?q=81+Lillian+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=81+Lillian+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 332240
-      },
       {
         "t": "20261208-182611",
         "v": 332240
@@ -210,6 +210,10 @@
       {
         "t": "20261213-115709",
         "v": 332240
+      },
+      {
+        "t": "20261214-115917",
+        "v": 332240
       }
     ],
     "dom_history": [
@@ -223,6 +227,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 86
+      },
+      {
+        "t": "20261214-115917",
         "v": 86
       }
     ],
@@ -251,7 +259,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 7,
     "listed_local_date": "2026-12-08",
-    "elapsed_listing_days": 6,
+    "elapsed_listing_days": 7,
     "beds": 3,
     "baths": 2.5,
     "sqft": 2096,
@@ -269,8 +277,8 @@
     "photo_url": "https://ap.rdcpix.com/5a29c31c9dd57e448008b336c93c570al-m2551182202s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -322,6 +330,10 @@
       {
         "t": "20261213-115709",
         "v": 454950
+      },
+      {
+        "t": "20261214-115917",
+        "v": 454950
       }
     ],
     "dom_history": [
@@ -336,6 +348,10 @@
       {
         "t": "20261213-115709",
         "v": 1
+      },
+      {
+        "t": "20261214-115917",
+        "v": 7
       }
     ],
     "id": 3,
@@ -363,7 +379,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 371,
     "listed_local_date": "2025-10-03",
-    "elapsed_listing_days": 437,
+    "elapsed_listing_days": 438,
     "beds": 3,
     "baths": 2.0,
     "sqft": 2173,
@@ -380,8 +396,8 @@
     "photo_url": "https://ap.rdcpix.com/4b7855a79d217520ff8c6eb2128720cdl-m3981164665s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -406,10 +422,6 @@
     "assessor_url": "https://www.google.com/search?q=770+Dartmouth+Ln+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=770+Dartmouth+Ln+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 630900
-      },
       {
         "t": "20261208-182611",
         "v": 630900
@@ -437,6 +449,10 @@
       {
         "t": "20261213-115709",
         "v": 630900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 630900
       }
     ],
     "dom_history": [
@@ -450,6 +466,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 371
+      },
+      {
+        "t": "20261214-115917",
         "v": 371
       }
     ],
@@ -478,7 +498,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 118,
     "listed_local_date": "2026-06-29",
-    "elapsed_listing_days": 168,
+    "elapsed_listing_days": 169,
     "beds": 2,
     "baths": 1.0,
     "sqft": null,
@@ -496,8 +516,8 @@
     "photo_url": "https://ap.rdcpix.com/6cf18703d70bdfd59289e32b2541ca71l-m692558025s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -522,10 +542,6 @@
     "assessor_url": null,
     "parcel_search_url": null,
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 62000
-      },
       {
         "t": "20261208-182611",
         "v": 62000
@@ -553,6 +569,10 @@
       {
         "t": "20261213-115709",
         "v": 62000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 62000
       }
     ],
     "dom_history": [
@@ -566,6 +586,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 118
+      },
+      {
+        "t": "20261214-115917",
         "v": 118
       }
     ],
@@ -594,7 +618,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 420,
     "listed_local_date": "2026-09-02",
-    "elapsed_listing_days": 103,
+    "elapsed_listing_days": 104,
     "beds": 4,
     "baths": 2.5,
     "sqft": 3134,
@@ -612,8 +636,8 @@
     "photo_url": "https://ap.rdcpix.com/affb2f86420275398f76812b183f9371l-m4042609298s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -639,10 +663,6 @@
     "parcel_search_url": "https://www.google.com/search?q=1084+Redwood+Dr+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261202-221549",
-        "v": 485000
-      },
-      {
         "t": "20261208-182611",
         "v": 475000
       },
@@ -669,6 +689,10 @@
       {
         "t": "20261213-115709",
         "v": 475000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 475000
       }
     ],
     "dom_history": [
@@ -682,6 +706,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 99
+      },
+      {
+        "t": "20261214-115917",
         "v": 99
       }
     ],
@@ -706,11 +734,11 @@
     "total_reduced": 21500.0,
     "price_per_sqft": 83.33,
     "assessed_value": null,
-    "dom": 90,
+    "dom": 95,
     "dom_basis": "mls_current",
-    "cumulative_dom": 90,
+    "cumulative_dom": 95,
     "listed_local_date": "2026-09-11",
-    "elapsed_listing_days": 94,
+    "elapsed_listing_days": 95,
     "beds": 4,
     "baths": 1.5,
     "sqft": 1500,
@@ -728,8 +756,8 @@
     "photo_url": "https://ap.rdcpix.com/36ea1d3bd74223b5458dfe41246b446cl-m290452678s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -755,10 +783,6 @@
     "parcel_search_url": "https://www.google.com/search?q=320+E+Railroad+Ave+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261202-221549",
-        "v": 146500
-      },
-      {
         "t": "20261208-182611",
         "v": 146500
       },
@@ -785,6 +809,10 @@
       {
         "t": "20261213-115709",
         "v": 125000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 125000
       }
     ],
     "dom_history": [
@@ -798,6 +826,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 90
+      },
+      {
+        "t": "20261214-115917",
         "v": 90
       }
     ],
@@ -826,7 +858,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 22,
     "listed_local_date": "2026-10-23",
-    "elapsed_listing_days": 52,
+    "elapsed_listing_days": 53,
     "beds": 4,
     "baths": 2.5,
     "sqft": 2300,
@@ -844,8 +876,8 @@
     "photo_url": "https://ap.rdcpix.com/68c178a31c059c5a6a7d5ba319c339a5l-m1621988807s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -870,10 +902,6 @@
     "assessor_url": "https://www.google.com/search?q=11+Ottawa+Ct+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=11+Ottawa+Ct+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 539000
-      },
       {
         "t": "20261208-182611",
         "v": 539000
@@ -901,6 +929,10 @@
       {
         "t": "20261213-115709",
         "v": 539000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 539000
       }
     ],
     "dom_history": [
@@ -914,6 +946,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 22
+      },
+      {
+        "t": "20261214-115917",
         "v": 22
       }
     ],
@@ -942,7 +978,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 232,
     "listed_local_date": "2026-04-08",
-    "elapsed_listing_days": 250,
+    "elapsed_listing_days": 251,
     "beds": 3,
     "baths": 1.5,
     "sqft": 1218,
@@ -959,8 +995,8 @@
     "photo_url": "https://ap.rdcpix.com/7b8a1baf9afcd263c816226eee5a4328l-m3253035431s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -985,10 +1021,6 @@
     "assessor_url": "https://www.google.com/search?q=2530+Shauna+Dr+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=2530+Shauna+Dr+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 334000
-      },
       {
         "t": "20261208-182611",
         "v": 334000
@@ -1016,6 +1048,10 @@
       {
         "t": "20261213-115709",
         "v": 334000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 334000
       }
     ],
     "dom_history": [
@@ -1029,6 +1065,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 232
+      },
+      {
+        "t": "20261214-115917",
         "v": 232
       }
     ],
@@ -1057,7 +1097,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 436,
     "listed_local_date": "2026-04-27",
-    "elapsed_listing_days": 231,
+    "elapsed_listing_days": 232,
     "beds": 3,
     "baths": 2.0,
     "sqft": 2250,
@@ -1074,8 +1114,8 @@
     "photo_url": "https://ap.rdcpix.com/ac51226e06313f14df111b7ed1f8d95el-m593821351s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1100,10 +1140,6 @@
     "assessor_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=852+Timber+Oak+Ln+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 599000
-      },
       {
         "t": "20261208-182611",
         "v": 599000
@@ -1131,6 +1167,10 @@
       {
         "t": "20261213-115709",
         "v": 599000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 599000
       }
     ],
     "dom_history": [
@@ -1144,6 +1184,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 214
+      },
+      {
+        "t": "20261214-115917",
         "v": 214
       }
     ],
@@ -1172,7 +1216,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 198,
     "listed_local_date": "2026-04-01",
-    "elapsed_listing_days": 257,
+    "elapsed_listing_days": 258,
     "beds": 4,
     "baths": 1.5,
     "sqft": 2542,
@@ -1189,8 +1233,8 @@
     "photo_url": "https://ap.rdcpix.com/be5e6fa2d774791a3ca3521b879b70a5l-m4147716709s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1215,10 +1259,6 @@
     "assessor_url": "https://www.google.com/search?q=504+Stilson+St+Earlville+IL+60518+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=504+Stilson+St+Earlville+IL+60518+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 250000
-      },
       {
         "t": "20261208-182611",
         "v": 250000
@@ -1246,6 +1286,10 @@
       {
         "t": "20261213-115709",
         "v": 250000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 250000
       }
     ],
     "dom_history": [
@@ -1259,6 +1303,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 198
+      },
+      {
+        "t": "20261214-115917",
         "v": 198
       }
     ],
@@ -1287,7 +1335,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 83,
     "listed_local_date": "2026-09-15",
-    "elapsed_listing_days": 90,
+    "elapsed_listing_days": 91,
     "beds": 2,
     "baths": 1.0,
     "sqft": null,
@@ -1304,8 +1352,8 @@
     "photo_url": "https://ap.rdcpix.com/4f9a8af67bb2ad047b16ac180be0a17el-m482029020s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1345,6 +1393,10 @@
       {
         "t": "20261213-115709",
         "v": 245000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 245000
       }
     ],
     "dom_history": [
@@ -1358,6 +1410,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 83
+      },
+      {
+        "t": "20261214-115917",
         "v": 83
       }
     ],
@@ -1386,7 +1442,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 99,
     "listed_local_date": "2026-10-22",
-    "elapsed_listing_days": 53,
+    "elapsed_listing_days": 54,
     "beds": 3,
     "baths": 2.5,
     "sqft": 2221,
@@ -1402,8 +1458,8 @@
     "photo_url": "https://ap.rdcpix.com/b076590294e920aafab6965b80645da9l-m3483279338s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1428,10 +1484,6 @@
     "assessor_url": "https://www.google.com/search?q=191+Lakeshore+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=191+Lakeshore+Dr+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 369900
-      },
       {
         "t": "20261208-182611",
         "v": 365900
@@ -1459,6 +1511,10 @@
       {
         "t": "20261213-115709",
         "v": 365900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 365900
       }
     ],
     "dom_history": [
@@ -1473,6 +1529,10 @@
       {
         "t": "20261213-115709",
         "v": 48
+      },
+      {
+        "t": "20261214-115917",
+        "v": 54
       }
     ],
     "id": 13,
@@ -1500,7 +1560,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 23,
     "listed_local_date": "2026-11-21",
-    "elapsed_listing_days": 23,
+    "elapsed_listing_days": 24,
     "beds": 4,
     "baths": 2.5,
     "sqft": 1764,
@@ -1517,8 +1577,8 @@
     "photo_url": "https://ap.rdcpix.com/7913760b586f8cdaf2656beda8f7f4b0l-m4075884656s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1558,6 +1618,10 @@
       {
         "t": "20261213-115709",
         "v": 259900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 259900
       }
     ],
     "dom_history": [
@@ -1572,6 +1636,10 @@
       {
         "t": "20261213-115709",
         "v": 17
+      },
+      {
+        "t": "20261214-115917",
+        "v": 18
       }
     ],
     "id": 14,
@@ -1599,7 +1667,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 11,
     "listed_local_date": "2026-12-03",
-    "elapsed_listing_days": 11,
+    "elapsed_listing_days": 12,
     "beds": 3,
     "baths": 1.5,
     "sqft": 1040,
@@ -1616,8 +1684,8 @@
     "photo_url": "https://ap.rdcpix.com/d3398957a8b8943ed705415c57521616l-m1942407708s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1669,6 +1737,10 @@
       {
         "t": "20261213-115709",
         "v": 269000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 259000
       }
     ],
     "dom_history": [
@@ -1683,6 +1755,10 @@
       {
         "t": "20261213-115709",
         "v": 8
+      },
+      {
+        "t": "20261214-115917",
+        "v": 11
       }
     ],
     "id": 15,
@@ -1710,7 +1786,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 6,
     "listed_local_date": "2026-12-04",
-    "elapsed_listing_days": 10,
+    "elapsed_listing_days": 11,
     "beds": 4,
     "baths": 2.0,
     "sqft": 2406,
@@ -1727,8 +1803,8 @@
     "photo_url": "https://ap.rdcpix.com/456b9029b0815458095a0a22ae1cc85fl-m259711260s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1780,6 +1856,10 @@
       {
         "t": "20261213-115709",
         "v": 370000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 370000
       }
     ],
     "dom_history": [
@@ -1793,6 +1873,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 6
+      },
+      {
+        "t": "20261214-115917",
         "v": 6
       }
     ],
@@ -1821,7 +1905,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 174,
     "listed_local_date": "2026-03-27",
-    "elapsed_listing_days": 262,
+    "elapsed_listing_days": 263,
     "beds": null,
     "baths": null,
     "sqft": null,
@@ -1838,8 +1922,8 @@
     "photo_url": "https://ap.rdcpix.com/2968e238cde4740db834d0fd86811721l-m694950217s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1864,10 +1948,6 @@
     "assessor_url": "https://www.google.com/search?q=8539+E+Highpoint+Rd+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=8539+E+Highpoint+Rd+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 775000
-      },
       {
         "t": "20261208-182611",
         "v": 775000
@@ -1895,6 +1975,10 @@
       {
         "t": "20261213-115709",
         "v": 775000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 775000
       }
     ],
     "dom_history": [
@@ -1908,6 +1992,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 174
+      },
+      {
+        "t": "20261214-115917",
         "v": 174
       }
     ],
@@ -1936,7 +2024,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 148,
     "listed_local_date": "2026-03-31",
-    "elapsed_listing_days": 258,
+    "elapsed_listing_days": 259,
     "beds": 2,
     "baths": 6.5,
     "sqft": null,
@@ -1953,8 +2041,8 @@
     "photo_url": "https://ap.rdcpix.com/424b721657ae63652f5a2438ae954b08l-m1112363831s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -1979,10 +2067,6 @@
     "assessor_url": "https://www.google.com/search?q=421+E+Church+St+Sandwich+IL+60548+DeKalb+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=421+E+Church+St+Sandwich+IL+60548+DeKalb+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 365000
-      },
       {
         "t": "20261208-182611",
         "v": 365000
@@ -2010,6 +2094,10 @@
       {
         "t": "20261213-115709",
         "v": 365000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 365000
       }
     ],
     "dom_history": [
@@ -2023,6 +2111,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 148
+      },
+      {
+        "t": "20261214-115917",
         "v": 148
       }
     ],
@@ -2051,7 +2143,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 147,
     "listed_local_date": "2026-06-10",
-    "elapsed_listing_days": 187,
+    "elapsed_listing_days": 188,
     "beds": 4,
     "baths": 3.0,
     "sqft": 2000,
@@ -2068,8 +2160,8 @@
     "photo_url": "https://ap.rdcpix.com/2c29deaf2b1dd650690c559dbaf0d09fl-m3400503782s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2094,10 +2186,6 @@
     "assessor_url": "https://www.google.com/search?q=210+S+Ben+St+Plano+IL+60545+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=210+S+Ben+St+Plano+IL+60545+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 349000
-      },
       {
         "t": "20261208-182611",
         "v": 349000
@@ -2125,6 +2213,10 @@
       {
         "t": "20261213-115709",
         "v": 349000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 349000
       }
     ],
     "dom_history": [
@@ -2138,6 +2230,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 141
+      },
+      {
+        "t": "20261214-115917",
         "v": 141
       }
     ],
@@ -2166,7 +2262,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 145,
     "listed_local_date": "2026-06-16",
-    "elapsed_listing_days": 181,
+    "elapsed_listing_days": 182,
     "beds": 3,
     "baths": 2.5,
     "sqft": 2403,
@@ -2183,8 +2279,8 @@
     "photo_url": "https://ap.rdcpix.com/c85ae09106ba1d0d2ae3194d8de77f49l-m2030753648s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2224,6 +2320,10 @@
       {
         "t": "20261213-115709",
         "v": 675000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 675000
       }
     ],
     "dom_history": [
@@ -2237,6 +2337,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 136
+      },
+      {
+        "t": "20261214-115917",
         "v": 136
       }
     ],
@@ -2265,7 +2369,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 134,
     "listed_local_date": "2026-07-27",
-    "elapsed_listing_days": 140,
+    "elapsed_listing_days": 141,
     "beds": 3,
     "baths": 2.0,
     "sqft": null,
@@ -2282,8 +2386,8 @@
     "photo_url": "https://ap.rdcpix.com/dcd23d925ebf6182927797360078580cl-m3544215620s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2308,10 +2412,6 @@
     "assessor_url": "https://www.google.com/search?q=116+Cardinal+Ln+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=116+Cardinal+Ln+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 69500
-      },
       {
         "t": "20261208-182611",
         "v": 69500
@@ -2339,6 +2439,10 @@
       {
         "t": "20261213-115709",
         "v": 69500
+      },
+      {
+        "t": "20261214-115917",
+        "v": 69500
       }
     ],
     "dom_history": [
@@ -2352,6 +2456,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 134
+      },
+      {
+        "t": "20261214-115917",
         "v": 134
       }
     ],
@@ -2380,7 +2488,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 147,
     "listed_local_date": "2026-07-19",
-    "elapsed_listing_days": 148,
+    "elapsed_listing_days": 149,
     "beds": 2,
     "baths": 2.0,
     "sqft": 1431,
@@ -2397,8 +2505,8 @@
     "photo_url": "https://ap.rdcpix.com/b1b53740619b02a032a68425524c1859l-m927859974s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2442,6 +2550,10 @@
       {
         "t": "20261213-115709",
         "v": 399900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 399900
       }
     ],
     "dom_history": [
@@ -2455,6 +2567,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 129
+      },
+      {
+        "t": "20261214-115917",
         "v": 129
       }
     ],
@@ -2483,7 +2599,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 127,
     "listed_local_date": "2026-08-09",
-    "elapsed_listing_days": 127,
+    "elapsed_listing_days": 128,
     "beds": 2,
     "baths": 1.5,
     "sqft": 1550,
@@ -2500,8 +2616,8 @@
     "photo_url": "https://ap.rdcpix.com/70a98c0fc93de84b3c86cfc35c197b59l-m962348301s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2541,6 +2657,10 @@
       {
         "t": "20261213-115709",
         "v": 256000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 256000
       }
     ],
     "dom_history": [
@@ -2554,6 +2674,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 127
+      },
+      {
+        "t": "20261214-115917",
         "v": 127
       }
     ],
@@ -2582,7 +2706,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 124,
     "listed_local_date": "2026-08-12",
-    "elapsed_listing_days": 124,
+    "elapsed_listing_days": 125,
     "beds": 3,
     "baths": 3.5,
     "sqft": 1660,
@@ -2599,8 +2723,8 @@
     "photo_url": "https://ap.rdcpix.com/c30396391addf46d740034e4f4dbfda8l-m792859036s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2625,10 +2749,6 @@
     "assessor_url": "https://www.google.com/search?q=363+Dee+Ct+Somonauk+IL+60552+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=363+Dee+Ct+Somonauk+IL+60552+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 335000
-      },
       {
         "t": "20261208-182611",
         "v": 335000
@@ -2656,6 +2776,10 @@
       {
         "t": "20261213-115709",
         "v": 325000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 325000
       }
     ],
     "dom_history": [
@@ -2670,6 +2794,10 @@
       {
         "t": "20261213-115709",
         "v": 119
+      },
+      {
+        "t": "20261214-115917",
+        "v": 124
       }
     ],
     "id": 24,
@@ -2697,7 +2825,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 123,
     "listed_local_date": "2026-07-29",
-    "elapsed_listing_days": 138,
+    "elapsed_listing_days": 139,
     "beds": 3,
     "baths": 2.5,
     "sqft": 2063,
@@ -2714,8 +2842,8 @@
     "photo_url": "https://ap.rdcpix.com/652641fe33beaeaf1899a7f7d5358b15l-m2491806985s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2740,10 +2868,6 @@
     "assessor_url": "https://www.google.com/search?q=2887+McMurtrie+Way+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=2887+McMurtrie+Way+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 459290
-      },
       {
         "t": "20261208-182611",
         "v": 459290
@@ -2771,6 +2895,10 @@
       {
         "t": "20261213-115709",
         "v": 459290
+      },
+      {
+        "t": "20261214-115917",
+        "v": 459290
       }
     ],
     "dom_history": [
@@ -2784,6 +2912,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 123
+      },
+      {
+        "t": "20261214-115917",
         "v": 123
       }
     ],
@@ -2812,7 +2944,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 113,
     "listed_local_date": "2026-06-05",
-    "elapsed_listing_days": 192,
+    "elapsed_listing_days": 193,
     "beds": 4,
     "baths": 4.5,
     "sqft": 3203,
@@ -2829,8 +2961,8 @@
     "photo_url": "https://ap.rdcpix.com/3f8d15c8e8e1dc7b5fc4c4d550be65c8l-m2635550153s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2870,6 +3002,10 @@
       {
         "t": "20261213-115709",
         "v": 725500
+      },
+      {
+        "t": "20261214-115917",
+        "v": 725500
       }
     ],
     "dom_history": [
@@ -2883,6 +3019,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 113
+      },
+      {
+        "t": "20261214-115917",
         "v": 113
       }
     ],
@@ -2911,7 +3051,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 112,
     "listed_local_date": "2026-07-13",
-    "elapsed_listing_days": 154,
+    "elapsed_listing_days": 155,
     "beds": 3,
     "baths": 2.0,
     "sqft": null,
@@ -2928,8 +3068,8 @@
     "photo_url": "https://ap.rdcpix.com/0d3c787579970193b11c6c16f871a28cl-m2457854770s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -2954,10 +3094,6 @@
     "assessor_url": "https://www.google.com/search?q=459+Meadowlark+Cir+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=459+Meadowlark+Cir+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 77000
-      },
       {
         "t": "20261208-182611",
         "v": 77000
@@ -2985,6 +3121,10 @@
       {
         "t": "20261213-115709",
         "v": 77000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 77000
       }
     ],
     "dom_history": [
@@ -2998,6 +3138,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 112
+      },
+      {
+        "t": "20261214-115917",
         "v": 112
       }
     ],
@@ -3026,7 +3170,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 110,
     "listed_local_date": "2026-07-07",
-    "elapsed_listing_days": 160,
+    "elapsed_listing_days": 161,
     "beds": 3,
     "baths": 2.0,
     "sqft": 1642,
@@ -3043,8 +3187,8 @@
     "photo_url": "https://ap.rdcpix.com/06ffc7a663717b5863600fcf9fdf63aal-m77791237s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3069,10 +3213,6 @@
     "assessor_url": "https://www.google.com/search?q=1302+Pineridge+Dr+Unit+2+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=1302+Pineridge+Dr+Unit+2+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 449990
-      },
       {
         "t": "20261208-182611",
         "v": 449990
@@ -3100,6 +3240,10 @@
       {
         "t": "20261213-115709",
         "v": 449990
+      },
+      {
+        "t": "20261214-115917",
+        "v": 449990
       }
     ],
     "dom_history": [
@@ -3113,6 +3257,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 110
+      },
+      {
+        "t": "20261214-115917",
         "v": 110
       }
     ],
@@ -3141,7 +3289,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 110,
     "listed_local_date": "2026-07-07",
-    "elapsed_listing_days": 160,
+    "elapsed_listing_days": 161,
     "beds": 2,
     "baths": 2.0,
     "sqft": 1521,
@@ -3158,8 +3306,8 @@
     "photo_url": "https://ap.rdcpix.com/8337e8efc5f5fafed5603c5c534de2dal-m1155302979s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3184,10 +3332,6 @@
     "assessor_url": "https://www.google.com/search?q=1300+Pineridge+Dr+Unit+1+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=1300+Pineridge+Dr+Unit+1+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 419990
-      },
       {
         "t": "20261208-182611",
         "v": 419990
@@ -3215,6 +3359,10 @@
       {
         "t": "20261213-115709",
         "v": 419990
+      },
+      {
+        "t": "20261214-115917",
+        "v": 419990
       }
     ],
     "dom_history": [
@@ -3228,6 +3376,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 110
+      },
+      {
+        "t": "20261214-115917",
         "v": 110
       }
     ],
@@ -3256,7 +3408,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 264,
     "listed_local_date": "2026-08-21",
-    "elapsed_listing_days": 115,
+    "elapsed_listing_days": 116,
     "beds": 4,
     "baths": 2.5,
     "sqft": 2400,
@@ -3273,8 +3425,8 @@
     "photo_url": "https://ap.rdcpix.com/26a274c472cca7237f0e9cc6258cadb4l-m462116292s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3314,6 +3466,10 @@
       {
         "t": "20261213-115709",
         "v": 386500
+      },
+      {
+        "t": "20261214-115917",
+        "v": 386500
       }
     ],
     "dom_history": [
@@ -3327,6 +3483,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 108
+      },
+      {
+        "t": "20261214-115917",
         "v": 108
       }
     ],
@@ -3355,7 +3515,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 107,
     "listed_local_date": "2026-08-21",
-    "elapsed_listing_days": 115,
+    "elapsed_listing_days": 116,
     "beds": 3,
     "baths": 1.0,
     "sqft": 1530,
@@ -3372,8 +3532,8 @@
     "photo_url": "https://ap.rdcpix.com/80756d4dfeb911cd9750ccc6f440c005l-m2829121313s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3425,6 +3585,10 @@
       {
         "t": "20261213-115709",
         "v": 239900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 239900
       }
     ],
     "dom_history": [
@@ -3438,6 +3602,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 107
+      },
+      {
+        "t": "20261214-115917",
         "v": 107
       }
     ],
@@ -3466,7 +3634,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 103,
     "listed_local_date": "2026-06-28",
-    "elapsed_listing_days": 169,
+    "elapsed_listing_days": 170,
     "beds": 3,
     "baths": 3.0,
     "sqft": 2003,
@@ -3483,8 +3651,8 @@
     "photo_url": "https://ap.rdcpix.com/b62b0155a1b88393f8084f0ac9010371l-m2405203221s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3509,10 +3677,6 @@
     "assessor_url": "https://www.google.com/search?q=743+Juniper+St+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=743+Juniper+St+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 599800
-      },
       {
         "t": "20261208-182611",
         "v": 599800
@@ -3540,6 +3704,10 @@
       {
         "t": "20261213-115709",
         "v": 599800
+      },
+      {
+        "t": "20261214-115917",
+        "v": 599800
       }
     ],
     "dom_history": [
@@ -3553,6 +3721,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 103
+      },
+      {
+        "t": "20261214-115917",
         "v": 103
       }
     ],
@@ -3581,7 +3753,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 102,
     "listed_local_date": "2026-08-13",
-    "elapsed_listing_days": 123,
+    "elapsed_listing_days": 124,
     "beds": 3,
     "baths": 1.0,
     "sqft": 1500,
@@ -3598,8 +3770,8 @@
     "photo_url": "https://ap.rdcpix.com/b4a646bacf40ea95d7b3ad17da2778ddl-m2804948904s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3624,10 +3796,6 @@
     "assessor_url": "https://www.google.com/search?q=100+Burlington+St+Somonauk+IL+60552+DeKalb+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=100+Burlington+St+Somonauk+IL+60552+DeKalb+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 239500
-      },
       {
         "t": "20261208-182611",
         "v": 239500
@@ -3655,6 +3823,10 @@
       {
         "t": "20261213-115709",
         "v": 239500
+      },
+      {
+        "t": "20261214-115917",
+        "v": 239500
       }
     ],
     "dom_history": [
@@ -3668,6 +3840,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 102
+      },
+      {
+        "t": "20261214-115917",
         "v": 102
       }
     ],
@@ -3696,7 +3872,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 101,
     "listed_local_date": "2026-08-25",
-    "elapsed_listing_days": 111,
+    "elapsed_listing_days": 112,
     "beds": 3,
     "baths": 1.5,
     "sqft": 1412,
@@ -3713,8 +3889,8 @@
     "photo_url": "https://ap.rdcpix.com/a0f0e9bdc59736beece14abf7089e151l-m2097777281s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3739,10 +3915,6 @@
     "assessor_url": "https://www.google.com/search?q=2812+Rebecca+Ct+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=2812+Rebecca+Ct+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 269900
-      },
       {
         "t": "20261208-182611",
         "v": 269900
@@ -3770,6 +3942,10 @@
       {
         "t": "20261213-115709",
         "v": 269900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 269900
       }
     ],
     "dom_history": [
@@ -3783,6 +3959,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 97
+      },
+      {
+        "t": "20261214-115917",
         "v": 97
       }
     ],
@@ -3811,7 +3991,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 187,
     "listed_local_date": "2026-08-11",
-    "elapsed_listing_days": 125,
+    "elapsed_listing_days": 126,
     "beds": 4,
     "baths": 3.5,
     "sqft": 2549,
@@ -3828,8 +4008,8 @@
     "photo_url": "https://ap.rdcpix.com/bb6ac9ddffb7533e2c10d678b6187c41l-m1969264817s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3858,10 +4038,6 @@
     "days_after_prior_observation": 10,
     "price_history": [
       {
-        "t": "20261202-221549",
-        "v": 499000
-      },
-      {
         "t": "20261208-182611",
         "v": 499000
       },
@@ -3888,6 +4064,10 @@
       {
         "t": "20261213-115709",
         "v": 499000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 499000
       }
     ],
     "dom_history": [
@@ -3901,6 +4081,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 94
+      },
+      {
+        "t": "20261214-115917",
         "v": 94
       }
     ],
@@ -3929,7 +4113,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 94,
     "listed_local_date": "2026-09-11",
-    "elapsed_listing_days": 94,
+    "elapsed_listing_days": 95,
     "beds": 4,
     "baths": 3.5,
     "sqft": 4013,
@@ -3946,8 +4130,8 @@
     "photo_url": "https://ap.rdcpix.com/64211114aff1c14956af0e51088af3d3l-m3792008410s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -3987,6 +4171,10 @@
       {
         "t": "20261213-115709",
         "v": 579900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 579900
       }
     ],
     "dom_history": [
@@ -4000,6 +4188,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 93
+      },
+      {
+        "t": "20261214-115917",
         "v": 93
       }
     ],
@@ -4028,7 +4220,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 92,
     "listed_local_date": "2026-08-25",
-    "elapsed_listing_days": 111,
+    "elapsed_listing_days": 112,
     "beds": 2,
     "baths": 2.0,
     "sqft": 1311,
@@ -4045,8 +4237,8 @@
     "photo_url": "https://ap.rdcpix.com/c1540b00a2d53637e7036c441edc81a2l-m3637709562s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4071,10 +4263,6 @@
     "assessor_url": "https://www.google.com/search?q=855+Johnstown+Ln+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
     "parcel_search_url": "https://www.google.com/search?q=855+Johnstown+Ln+Apt+A+Wheaton+IL+60189+DuPage+County+IL+parcel+viewer",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 283000
-      },
       {
         "t": "20261208-182611",
         "v": 283000
@@ -4102,6 +4290,10 @@
       {
         "t": "20261213-115709",
         "v": 283000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 283000
       }
     ],
     "dom_history": [
@@ -4115,6 +4307,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 92
+      },
+      {
+        "t": "20261214-115917",
         "v": 92
       }
     ],
@@ -4143,7 +4339,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 138,
     "listed_local_date": "2026-09-02",
-    "elapsed_listing_days": 103,
+    "elapsed_listing_days": 104,
     "beds": 5,
     "baths": 3.0,
     "sqft": 2718,
@@ -4160,8 +4356,8 @@
     "photo_url": "https://ap.rdcpix.com/27f11dc8697735a474b878b1c1015b32l-m4009424719s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4186,10 +4382,6 @@
     "assessor_url": "https://www.google.com/search?q=3079+Grande+Trl+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=3079+Grande+Trl+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 499000
-      },
       {
         "t": "20261208-182611",
         "v": 499000
@@ -4217,6 +4409,10 @@
       {
         "t": "20261213-115709",
         "v": 499000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 499000
       }
     ],
     "dom_history": [
@@ -4230,6 +4426,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 91
+      },
+      {
+        "t": "20261214-115917",
         "v": 91
       }
     ],
@@ -4258,7 +4458,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 149,
     "listed_local_date": "2026-11-30",
-    "elapsed_listing_days": 14,
+    "elapsed_listing_days": 15,
     "beds": 3,
     "baths": 2.0,
     "sqft": null,
@@ -4274,8 +4474,8 @@
     "photo_url": "https://ap.rdcpix.com/9269858045cff4fa1a703b3f6d4e5d0el-m786364263s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4301,10 +4501,6 @@
     "parcel_search_url": "https://www.google.com/search?q=746+Mallard+Cir+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261202-221549",
-        "v": 79900
-      },
-      {
         "t": "20261208-182611",
         "v": 79900
       },
@@ -4331,6 +4527,10 @@
       {
         "t": "20261213-115709",
         "v": 79900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 79900
       }
     ],
     "dom_history": [
@@ -4345,9 +4545,134 @@
       {
         "t": "20261213-115709",
         "v": 72
+      },
+      {
+        "t": "20261214-115917",
+        "v": 72
       }
     ],
     "id": 39,
+    "reverify_note": "reverify active (Active)",
+    "url_check_note": "skipped after host block (inconclusive)",
+    "consensus": "active",
+    "consensus_note": "single-source verified",
+    "stale_hours": 0.0
+  },
+  {
+    "address": "1758 N 44th Rd",
+    "city": "Leland",
+    "state": "IL",
+    "zip": "60531",
+    "county": "LaSalle",
+    "nearest_target": "Leland",
+    "property_type": "SFH",
+    "list_price": 630000,
+    "original_list_price": 630000.0,
+    "price_reductions": 0,
+    "total_reduced": null,
+    "price_per_sqft": 251.5,
+    "assessed_value": null,
+    "dom": 60,
+    "dom_basis": "mls_current",
+    "cumulative_dom": 169,
+    "listed_local_date": "2026-10-16",
+    "elapsed_listing_days": 60,
+    "beds": 3,
+    "baths": 3.5,
+    "sqft": 2505,
+    "lot_size": "217,800 sq ft",
+    "acres": 5.0,
+    "year_built": 1994,
+    "distress_types": [
+      "as-is"
+    ],
+    "distress_score": 2,
+    "listing_source": "Realtor.com",
+    "listing_url": "https://www.realtor.com/realestateandhomes-detail/1758-N-44th-Rd_Leland_IL_60531_M94049-91673",
+    "photo_url": "https://ap.rdcpix.com/7089cdb5b6bfb8abe3f69582903ab548l-m1117285513s.jpg",
+    "status": "Active",
+    "mls_status": "Active",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
+    "verification_source": "realtor.com-reverified",
+    "verification_note": "reverify active (Active)",
+    "is_stale": false,
+    "needs_review": false,
+    "notes": "Don't let this one slip away! Imagine a charming, custom, two-story home nestled on 5 acres in Leland, where you have all the space you need to bring your horses and other animals. This property offers the perfect blend of rural tranquility and practical living, giving you room to grow your own garden, raise animals, or just enjoy the wide-open space. Over 3700 of finished sq. ft. when including the finished basement. There is plenty of room to build an outbuilding! You will notice the quality construction of this one owner home, throughout, in this 3 bedroom, 3 1/2 bath home. Well thought-out floor plan with generous room sizes. Main floor offers spacious kitchen with white cabinetry, granite counters, a large island with breakfast bar, stainless steel appliances, and pantry. The breakfast room and family room flow nicely from the kitchen for family gatherings. Plus a separate formal living room, dining room, and a dedicated home office. One of the homeowners' favorite areas to relax and unwind is the heated back porch that overlooks the backyard! There are also plenty of windows throughout the home to bring in natural light and take in the countryside. Upstairs you will be impressed by the size of the bedrooms and the master suite. The master bath features a separate tiled shower and a jacuzzi tub. For your convenience there is a washer and dryer in the walk-in closet. Enjoy additional living space in the finished basement with a 2nd family room, recreation room, and 2nd laundry area. Enjoy the chilly evenings with one of two wood burning fireplaces. All of this and a super clean 3 car attached garage! Shed and fenced in area in the back, plus a side apron off of the driveway. Some newer items include: water softener and sealcoating driveway 2026, pressure tank and injector pump 2022, roof and siding 2021, 2 furnaces and 2 a/c units 2019, windows 2018, water heater 2011. Property will be sold as-is, because the owner feels confident about the home. The lot is part",
+    "all_sources": [],
+    "all_urls": [],
+    "property_id": "9404991673",
+    "listing_id": "3001906727",
+    "lat": 41.572073,
+    "lon": -88.825376,
+    "waterfront": false,
+    "hoa_fee": null,
+    "manufactured": false,
+    "lot_rent_monthly": null,
+    "subdivision": "Baker / Leland",
+    "list_date": "2026-10-16",
+    "listing_date_source": "mls_listing_date",
+    "google_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+for+sale",
+    "zillow_url": "https://www.zillow.com/homes/1758+N+44th+Rd+Leland+IL+60531_rb/",
+    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=1758+N+44th+Rd+Leland+IL+60531",
+    "assessor_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
+    "parcel_search_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
+    "listing_transition": "later_listing",
+    "prior_last_seen": "2026-07-30",
+    "days_after_prior_observation": 78,
+    "price_history": [
+      {
+        "t": "20261208-182611",
+        "v": 630000
+      },
+      {
+        "t": "20261210-125156",
+        "v": 630000
+      },
+      {
+        "t": "20261211-130403",
+        "v": 630000
+      },
+      {
+        "t": "20261212-172249",
+        "v": 630000
+      },
+      {
+        "t": "20261212-175023",
+        "v": 630000
+      },
+      {
+        "t": "20261212-175437",
+        "v": 630000
+      },
+      {
+        "t": "20261213-115709",
+        "v": 630000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 630000
+      }
+    ],
+    "dom_history": [
+      {
+        "t": "20261212-175023",
+        "v": 39
+      },
+      {
+        "t": "20261212-175437",
+        "v": 39
+      },
+      {
+        "t": "20261213-115709",
+        "v": 39
+      },
+      {
+        "t": "20261214-115917",
+        "v": 39
+      }
+    ],
+    "id": 40,
     "reverify_note": "reverify active (Active)",
     "url_check_note": "skipped after host block (inconclusive)",
     "consensus": "active",
@@ -4372,7 +4697,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 48,
     "listed_local_date": "2026-09-30",
-    "elapsed_listing_days": 75,
+    "elapsed_listing_days": 76,
     "beds": 3,
     "baths": 2.0,
     "sqft": 1736,
@@ -4388,8 +4713,8 @@
     "photo_url": "https://ap.rdcpix.com/d60af46c1fb5577ecc2dd6e54cc63c13l-m2800860531s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4415,10 +4740,6 @@
     "parcel_search_url": "https://www.google.com/search?q=163+Wahlgren+Ave+Hinckley+IL+60520+DeKalb+County+IL+assessor+parcel",
     "price_history": [
       {
-        "t": "20261202-221549",
-        "v": 231108
-      },
-      {
         "t": "20261208-182611",
         "v": 231108
       },
@@ -4445,6 +4766,10 @@
       {
         "t": "20261213-115709",
         "v": 231108
+      },
+      {
+        "t": "20261214-115917",
+        "v": 231108
       }
     ],
     "dom_history": [
@@ -4459,123 +4784,10 @@
       {
         "t": "20261213-115709",
         "v": 48
-      }
-    ],
-    "id": 40,
-    "reverify_note": "reverify active (Active)",
-    "url_check_note": "skipped after host block (inconclusive)",
-    "consensus": "active",
-    "consensus_note": "single-source verified",
-    "stale_hours": 0.0
-  },
-  {
-    "address": "1758 N 44th Rd",
-    "city": "Leland",
-    "state": "IL",
-    "zip": "60531",
-    "county": "LaSalle",
-    "nearest_target": "Leland",
-    "property_type": "SFH",
-    "list_price": 630000,
-    "original_list_price": 630000.0,
-    "price_reductions": 0,
-    "total_reduced": null,
-    "price_per_sqft": 251.5,
-    "assessed_value": null,
-    "dom": 39,
-    "dom_basis": "mls_current",
-    "cumulative_dom": 148,
-    "listed_local_date": "2026-10-16",
-    "elapsed_listing_days": 59,
-    "beds": 3,
-    "baths": 3.5,
-    "sqft": 2505,
-    "lot_size": "217,800 sq ft",
-    "acres": 5.0,
-    "year_built": 1994,
-    "distress_types": [
-      "as-is"
-    ],
-    "distress_score": 2,
-    "listing_source": "Realtor.com",
-    "listing_url": "https://www.realtor.com/realestateandhomes-detail/1758-N-44th-Rd_Leland_IL_60531_M94049-91673",
-    "photo_url": "https://ap.rdcpix.com/7089cdb5b6bfb8abe3f69582903ab548l-m1117285513s.jpg",
-    "status": "Active",
-    "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
-    "verification_source": "realtor.com-reverified",
-    "verification_note": "reverify active (Active)",
-    "is_stale": false,
-    "needs_review": false,
-    "notes": "Don't let this one slip away! Imagine a charming, custom, two-story home nestled on 5 acres in Leland, where you have all the space you need to create your own hobby farm. This property offers the perfect blend of rural tranquility and practical living, giving you room to grow your own garden, raise animals, or just enjoy the wide-open space. Over 3700 of finished sq. ft. when including the finished basement. There is plenty of room to build an outbuilding! You will notice the quality construction of this one owner home, throughout, in this 3 bedroom, 3 1/2 bath home. Well thought-out floor plan with generous room sizes. Main floor offers spacious kitchen with white cabinetry, granite counters, a large island with breakfast bar, stainless steel appliances, and pantry. The breakfast room and family room flow nicely from the kitchen for family gatherings. Plus a separate formal living room, dining room, and a dedicated home office. One of the homeowners' favorite areas to relax and unwind is the heated back porch that overlooks the backyard! There are also plenty of windows throughout the home to bring in natural light and take in the countryside. Upstairs you will be impressed by the size of the bedrooms and the master suite. The master bath features a separate tiled shower and a jacuzzi tub. For your convenience there is a washer and dryer in the walk-in closet. Enjoy additional living space in the finished basement with a 2nd family room, recreation room, and 2nd laundry area. Enjoy the chilly evenings with one of two wood burning fireplaces. All of this and a super clean 3 car attached garage! Shed and fenced in area in the back, plus a side apron off of the driveway. Some newer items include: water softener and sealcoating driveway 2026, pressure tank and injector pump 2022, roof and siding 2021, 2 furnaces and 2 a/c units 2019, windows 2018, water heater 2011. Property will be sold as-is, because the owner feels confident about the home. The lot is partially far",
-    "all_sources": [],
-    "all_urls": [],
-    "property_id": "9404991673",
-    "listing_id": "3001906727",
-    "lat": 41.572073,
-    "lon": -88.825376,
-    "waterfront": false,
-    "hoa_fee": null,
-    "manufactured": false,
-    "lot_rent_monthly": null,
-    "subdivision": "Baker / Leland",
-    "list_date": "2026-10-16",
-    "listing_date_source": "mls_listing_date",
-    "google_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+for+sale",
-    "zillow_url": "https://www.zillow.com/homes/1758+N+44th+Rd+Leland+IL+60531_rb/",
-    "redfin_url": "https://www.redfin.com/stingray/do/location-search?location=1758+N+44th+Rd+Leland+IL+60531",
-    "assessor_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
-    "parcel_search_url": "https://www.google.com/search?q=1758+N+44th+Rd+Leland+IL+60531+LaSalle+County+IL+assessor+parcel",
-    "listing_transition": "later_listing",
-    "prior_last_seen": "2026-07-30",
-    "days_after_prior_observation": 78,
-    "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 630000
       },
       {
-        "t": "20261208-182611",
-        "v": 630000
-      },
-      {
-        "t": "20261210-125156",
-        "v": 630000
-      },
-      {
-        "t": "20261211-130403",
-        "v": 630000
-      },
-      {
-        "t": "20261212-172249",
-        "v": 630000
-      },
-      {
-        "t": "20261212-175023",
-        "v": 630000
-      },
-      {
-        "t": "20261212-175437",
-        "v": 630000
-      },
-      {
-        "t": "20261213-115709",
-        "v": 630000
-      }
-    ],
-    "dom_history": [
-      {
-        "t": "20261212-175023",
-        "v": 39
-      },
-      {
-        "t": "20261212-175437",
-        "v": 39
-      },
-      {
-        "t": "20261213-115709",
-        "v": 39
+        "t": "20261214-115917",
+        "v": 48
       }
     ],
     "id": 41,
@@ -4603,7 +4815,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 36,
     "listed_local_date": "2026-06-29",
-    "elapsed_listing_days": 168,
+    "elapsed_listing_days": 169,
     "beds": 3,
     "baths": 2.0,
     "sqft": null,
@@ -4619,8 +4831,8 @@
     "photo_url": "https://ap.rdcpix.com/afe27ccd981cf16451c84bd5fce8ae82l-m3777175899s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4645,10 +4857,6 @@
     "assessor_url": "https://www.google.com/search?q=127+Cardinal+Ln+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=127+Cardinal+Ln+Sandwich+IL+60548+LaSalle+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 79000
-      },
       {
         "t": "20261208-182611",
         "v": 79000
@@ -4676,6 +4884,10 @@
       {
         "t": "20261213-115709",
         "v": 79000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 79000
       }
     ],
     "dom_history": [
@@ -4689,6 +4901,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 36
+      },
+      {
+        "t": "20261214-115917",
         "v": 36
       }
     ],
@@ -4717,7 +4933,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 12,
     "listed_local_date": "2026-11-19",
-    "elapsed_listing_days": 25,
+    "elapsed_listing_days": 26,
     "beds": 4,
     "baths": 3.0,
     "sqft": 2816,
@@ -4733,8 +4949,8 @@
     "photo_url": "https://ap.rdcpix.com/4ddbad62799a5cfda1de3fe6526c5054l-m1635513634s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4763,10 +4979,6 @@
     "days_after_prior_observation": 110,
     "price_history": [
       {
-        "t": "20261202-221549",
-        "v": 360000
-      },
-      {
         "t": "20261208-182611",
         "v": 360000
       },
@@ -4793,6 +5005,10 @@
       {
         "t": "20261213-115709",
         "v": 360000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 360000
       }
     ],
     "dom_history": [
@@ -4806,6 +5022,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 12
+      },
+      {
+        "t": "20261214-115917",
         "v": 12
       }
     ],
@@ -4834,7 +5054,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 10,
     "listed_local_date": "2026-12-04",
-    "elapsed_listing_days": 10,
+    "elapsed_listing_days": 11,
     "beds": 2,
     "baths": 2.0,
     "sqft": 1245,
@@ -4850,8 +5070,8 @@
     "photo_url": "https://ap.rdcpix.com/5ec912ef521fd0d245d7d6b2cc14807el-m2114317559s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -4903,6 +5123,10 @@
       {
         "t": "20261213-115709",
         "v": 315000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 315000
       }
     ],
     "dom_history": [
@@ -4917,6 +5141,10 @@
       {
         "t": "20261213-115709",
         "v": 6
+      },
+      {
+        "t": "20261214-115917",
+        "v": 10
       }
     ],
     "id": 44,
@@ -4944,7 +5172,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 8,
     "listed_local_date": "2026-12-05",
-    "elapsed_listing_days": 9,
+    "elapsed_listing_days": 10,
     "beds": 4,
     "baths": 3.0,
     "sqft": 2816,
@@ -4960,8 +5188,8 @@
     "photo_url": "https://ap.rdcpix.com/23a58439b879d329fd1fcf963dbd15e7l-m3309898011s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5013,6 +5241,10 @@
       {
         "t": "20261213-115709",
         "v": 450000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 450000
       }
     ],
     "dom_history": [
@@ -5026,6 +5258,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 8
+      },
+      {
+        "t": "20261214-115917",
         "v": 8
       }
     ],
@@ -5054,7 +5290,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 7,
     "listed_local_date": "2026-11-05",
-    "elapsed_listing_days": 39,
+    "elapsed_listing_days": 40,
     "beds": 2,
     "baths": 1.0,
     "sqft": null,
@@ -5070,8 +5306,8 @@
     "photo_url": "https://ap.rdcpix.com/9b952e1245e8798bf4094224b9c4ca06l-m3155927870s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5096,10 +5332,6 @@
     "assessor_url": "https://www.google.com/search?q=1111+E+Railroad+St+Sandwich+IL+60548+DeKalb+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=1111+E+Railroad+St+Sandwich+IL+60548+DeKalb+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 60000
-      },
       {
         "t": "20261208-182611",
         "v": 60000
@@ -5127,6 +5359,10 @@
       {
         "t": "20261213-115709",
         "v": 60000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 60000
       }
     ],
     "dom_history": [
@@ -5140,6 +5376,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 7
+      },
+      {
+        "t": "20261214-115917",
         "v": 7
       }
     ],
@@ -5168,7 +5408,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 91,
     "listed_local_date": "2026-12-05",
-    "elapsed_listing_days": 9,
+    "elapsed_listing_days": 10,
     "beds": 3,
     "baths": 2.0,
     "sqft": 1644,
@@ -5184,8 +5424,8 @@
     "photo_url": "https://ap.rdcpix.com/fabb50eb2fe7ab5f45e9a92eb32cbd09l-m398225699s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5240,6 +5480,10 @@
       {
         "t": "20261213-115709",
         "v": 599000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 599000
       }
     ],
     "dom_history": [
@@ -5253,6 +5497,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 7
+      },
+      {
+        "t": "20261214-115917",
         "v": 7
       }
     ],
@@ -5281,7 +5529,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 6,
     "listed_local_date": "2026-11-25",
-    "elapsed_listing_days": 19,
+    "elapsed_listing_days": 20,
     "beds": 3,
     "baths": 1.0,
     "sqft": 1040,
@@ -5297,8 +5545,8 @@
     "photo_url": "https://ap.rdcpix.com/801849a9d0a56ff34079c580828e234cl-m2770454451s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5323,10 +5571,6 @@
     "assessor_url": "https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 275000
-      },
       {
         "t": "20261208-182611",
         "v": 275000
@@ -5354,6 +5598,10 @@
       {
         "t": "20261213-115709",
         "v": 275000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 275000
       }
     ],
     "dom_history": [
@@ -5367,6 +5615,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 6
+      },
+      {
+        "t": "20261214-115917",
         "v": 6
       }
     ],
@@ -5395,7 +5647,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 44,
     "listed_local_date": "2026-12-07",
-    "elapsed_listing_days": 7,
+    "elapsed_listing_days": 8,
     "beds": 3,
     "baths": 2.0,
     "sqft": 1840,
@@ -5411,8 +5663,8 @@
     "photo_url": "https://ap.rdcpix.com/8c847ea7529a44b03ce60c60c9a35579l-m2575676381s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5467,6 +5719,10 @@
       {
         "t": "20261213-115709",
         "v": 750000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 750000
       }
     ],
     "dom_history": [
@@ -5480,6 +5736,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 6
+      },
+      {
+        "t": "20261214-115917",
         "v": 6
       }
     ],
@@ -5508,7 +5768,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 4,
     "listed_local_date": "2026-11-06",
-    "elapsed_listing_days": 38,
+    "elapsed_listing_days": 39,
     "beds": 3,
     "baths": 2.0,
     "sqft": 1633,
@@ -5524,8 +5784,8 @@
     "photo_url": "https://ap.rdcpix.com/17fe849e22a40ea19849bd08c3b00fbal-m3014266886s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5550,10 +5810,6 @@
     "assessor_url": "https://www.google.com/search?q=557+W+Barberry+Cir+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=557+W+Barberry+Cir+Yorkville+IL+60560+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 379900
-      },
       {
         "t": "20261208-182611",
         "v": 379900
@@ -5581,6 +5837,10 @@
       {
         "t": "20261213-115709",
         "v": 379900
+      },
+      {
+        "t": "20261214-115917",
+        "v": 379900
       }
     ],
     "dom_history": [
@@ -5594,6 +5854,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 4
+      },
+      {
+        "t": "20261214-115917",
         "v": 4
       }
     ],
@@ -5622,7 +5886,7 @@
     "dom_basis": "mls_current",
     "cumulative_dom": 43,
     "listed_local_date": "2026-09-25",
-    "elapsed_listing_days": 80,
+    "elapsed_listing_days": 81,
     "beds": 3,
     "baths": 2.0,
     "sqft": 1977,
@@ -5638,8 +5902,8 @@
     "photo_url": "https://ap.rdcpix.com/00956b0c99e62df1b0a1f0c6d88447c9l-m4142772355s.jpg",
     "status": "Active",
     "mls_status": "Active",
-    "verified_at": "2026-12-14T11:59:17.185644+00:00",
-    "last_seen_active_at": "2026-12-14T11:59:17.185644+00:00",
+    "verified_at": "2026-12-15T12:00:53.854856+00:00",
+    "last_seen_active_at": "2026-12-15T12:00:53.854856+00:00",
     "verification_source": "realtor.com-reverified",
     "verification_note": "reverify active (Active)",
     "is_stale": false,
@@ -5664,10 +5928,6 @@
     "assessor_url": "https://www.google.com/search?q=408+Sudbury+Cir+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "parcel_search_url": "https://www.google.com/search?q=408+Sudbury+Cir+Oswego+IL+60543+Kendall+County+IL+assessor+parcel",
     "price_history": [
-      {
-        "t": "20261202-221549",
-        "v": 449000
-      },
       {
         "t": "20261208-182611",
         "v": 449000
@@ -5695,6 +5955,10 @@
       {
         "t": "20261213-115709",
         "v": 449000
+      },
+      {
+        "t": "20261214-115917",
+        "v": 449000
       }
     ],
     "dom_history": [
@@ -5708,6 +5972,10 @@
       },
       {
         "t": "20261213-115709",
+        "v": 43
+      },
+      {
+        "t": "20261214-115917",
         "v": 43
       }
     ],
