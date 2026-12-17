@@ -1,6 +1,6 @@
 # Distressed Properties — Lake Holiday, IL
 
-**Scan Date:** December 16, 2026 at 7:20 AM CST<br>
+**Scan Date:** December 17, 2026 at 1:45 PM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
 **Properties:** 4
 
@@ -8,7 +8,7 @@
 
 | # | Address | City | Area | Price | Type | Distress Tags | MLS DOM | Cumulative DOM | Days since listed | Score | Status | Zillow | Google | Realtor |
 |---|---------|------|------|-------|------|---------------|-----|-----|-----|-------|--------|--------|--------|---------|
-| 1 | 116 Cardinal Ln | Sandwich | Lake Holiday | $69,500 | Manufactured | high-dom, price-reduced | 134 | 134 | 142 | 2 | Active | [Zillow](https://www.zillow.com/homes/116+Cardinal+Ln+Sandwich+IL+60548_rb/) | [Google](https://www.google.com/search?q=116+Cardinal+Ln+Sandwich+IL+60548+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/116-Cardinal-Ln_Sandwich_IL_60548_M96779-81903) |
-| 2 | 363 Dee Ct | Somonauk | Lake Holiday | $325,000 | SFH | high-dom, price-reduced | 124 | 124 | 126 | 2 | Active | [Zillow](https://www.zillow.com/homes/363+Dee+Ct+Somonauk+IL+60552_rb/) | [Google](https://www.google.com/search?q=363+Dee+Ct+Somonauk+IL+60552+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/363-Dee-Ct_Somonauk_IL_60552_M89252-26400) |
-| 3 | 459 Meadowlark Cir | Sandwich | Lake Holiday | $77,000 | Manufactured | high-dom, price-reduced | 112 | 112 | 156 | 2 | Active | [Zillow](https://www.zillow.com/homes/459+Meadowlark+Cir+Sandwich+IL+60548_rb/) | [Google](https://www.google.com/search?q=459+Meadowlark+Cir+Sandwich+IL+60548+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/459-Meadowlark-Cir_Sandwich_IL_60548_M94735-15237) |
-| 4 | 127 Cardinal Ln | Sandwich | Lake Holiday | $79,000 | Manufactured | as-is | 36 | 36 | 170 | 2 | Active | [Zillow](https://www.zillow.com/homes/127+Cardinal+Ln+Sandwich+IL+60548_rb/) | [Google](https://www.google.com/search?q=127+Cardinal+Ln+Sandwich+IL+60548+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/127-Cardinal-Ln_Sandwich_IL_60548_M76639-47859) |
+| 1 | 116 Cardinal Ln | Sandwich | Lake Holiday | $69,500 | Manufactured | high-dom, price-reduced | 134 | 134 | 143 | 2 | Active | [Zillow](https://www.zillow.com/homes/116+Cardinal+Ln+Sandwich+IL+60548_rb/) | [Google](https://www.google.com/search?q=116+Cardinal+Ln+Sandwich+IL+60548+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/116-Cardinal-Ln_Sandwich_IL_60548_M96779-81903) |
+| 2 | 363 Dee Ct | Somonauk | Lake Holiday | $325,000 | SFH | high-dom, price-reduced | 124 | 124 | 127 | 2 | Active | [Zillow](https://www.zillow.com/homes/363+Dee+Ct+Somonauk+IL+60552_rb/) | [Google](https://www.google.com/search?q=363+Dee+Ct+Somonauk+IL+60552+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/363-Dee-Ct_Somonauk_IL_60552_M89252-26400) |
+| 3 | 459 Meadowlark Cir | Sandwich | Lake Holiday | $77,000 | Manufactured | high-dom, price-reduced | 112 | 112 | 157 | 2 | Active | [Zillow](https://www.zillow.com/homes/459+Meadowlark+Cir+Sandwich+IL+60548_rb/) | [Google](https://www.google.com/search?q=459+Meadowlark+Cir+Sandwich+IL+60548+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/459-Meadowlark-Cir_Sandwich_IL_60548_M94735-15237) |
+| 4 | 127 Cardinal Ln | Sandwich | Lake Holiday | $79,000 | Manufactured | as-is | 36 | 36 | 171 | 2 | Active | [Zillow](https://www.zillow.com/homes/127+Cardinal+Ln+Sandwich+IL+60548_rb/) | [Google](https://www.google.com/search?q=127+Cardinal+Ln+Sandwich+IL+60548+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/127-Cardinal-Ln_Sandwich_IL_60548_M76639-47859) |
