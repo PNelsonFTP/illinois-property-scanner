@@ -32,10 +32,14 @@ def review_text(meta, watch, land, regional):
     lines = [f"# Private collection review · {when}", "",
              "## Sheriff sales", "",
              "These are scheduled events. Recheck each source for cancellations before acting.", ""]
-    fresh = watch and abs(datetime.fromisoformat(watch["generated_at"]) - started) <= timedelta(minutes=3)
+    checked = datetime.fromisoformat(watch["generated_at"]) if watch else None
+    fresh = (checked and checked >= started - timedelta(minutes=3)
+             and checked.astimezone(CENTRAL).date() == started.astimezone(CENTRAL).date())
     if not fresh:
         lines.append("**No current county report. Previous results withheld.**")
     else:
+        if checked > started + timedelta(minutes=3):
+            lines.extend([f"County follow-up completed at {checked.astimezone(CENTRAL):%I:%M %p %Z}.", ""])
         rows = watch["records"] + watch.get("county_records", [])
         lines.extend([f"{len(rows)} scheduled leads in the target towns.", "",
                       "| Central time | County | Property | Status |",

@@ -172,10 +172,17 @@ def _query(county: str, pins: list[str]) -> dict[str, tuple[float, list]]:
     where = f"{layer.field} IN (" + ",".join(f"'{p}'" for p in keys) + ")"
     if layer.current:
         where += " AND " + layer.current
-    response = httpx.get(layer.url + "/query", params={
+    url = layer.url + "/query"
+    params = {
         "f": "json", "where": where, "outFields": layer.field,
         "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 7,
-    }, timeout=7.0)
+    }
+    try:
+        response = httpx.get(url, params=params, timeout=7.0)
+    except httpx.TimeoutException as exc:
+        # Repeat only the timed-out batch. Allow more time for large polygons.
+        log.warning("Retrying parcel lookup for %s after %s", county, type(exc).__name__)
+        response = httpx.get(url, params=params, timeout=httpx.Timeout(7.0, read=15.0))
     response.raise_for_status()
     data = response.json()
     if (data.get("error") or data.get("exceededTransferLimit")

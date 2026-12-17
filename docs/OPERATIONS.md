@@ -2,10 +2,10 @@
 
 ## Daily collection
 
-Use the project root and `.venv/bin/python`. A full run with publication is one command.
+Use the project root and `.venv/bin/python`. For a scheduled run or a missed morning, use the same command.
 
 ```bash
-.venv/bin/python scripts/morning.py --publish
+.venv/bin/python scripts/morning.py --catch-up
 ```
 
 1. The publisher requires a clean `main` matching both configured remote branches. It checks the remote URLs and runs the offline tests first.
@@ -15,12 +15,35 @@ Use the project root and `.venv/bin/python`. A full run with publication is one 
 5. The collector creates a private review at `data/audit/morning-review-latest.md` and verifies an [encrypted backup](EVIDENCE.md) before publishing.
 6. Both Git remotes and the actual HTML served by Pages are verified. See [Publishing](PUBLISHING.md).
 
-The 6 AM America/Chicago schedule runs through Codex on the configured Mac. Keep the device available with Codex running, working Git credentials, network access and the checkout intact. A fresh clone needs its own schedule if it replaces that device. Avoid overlapping schedules.
+## Scheduling and catch-up
+
+The daily target is 06:00 America/Chicago, including when the Mac changes time zones. The Codex morning task and a per-user macOS LaunchAgent share the same lock and completion record. The LaunchAgent runs independently of Codex at login and on each quarter hour. macOS coalesces missed calendar checks when the computer wakes. It requires a logged-in user, a working checkout, access to Documents and the private backup, Git credentials and network connectivity. It does not power on or wake a sleeping Mac. After multiple missed days the scanner collects current inventory once. It cannot reconstruct listings that disappeared during the gap.
+
+The check exits before 06:00, during another run or when today's release and county watch are complete. Successful checks use local hashes without network calls. If today's files predate the completion record, the first check validates their audit, both remote heads, the backup and the deployed HTML before recording success. A failed run becomes eligible again after 15, 30, 60, 120 and then 240 minutes from failure, on the next quarter-hour check. A new Chicago day resets the delay. County-only failures retry separately. Use `--publish` for an intentional immediate fresh run or to finish a pending publication without the time gate.
+
+### On a replacement Mac
+
+Run these as the logged-in user with a clean, synchronized main checkout. The probe tests the actual background launch context without publishing. The install command starts the first check immediately.
+
+```bash
+.venv/bin/python scripts/install_catchup.py --probe
+.venv/bin/python scripts/install_catchup.py --install
+```
+
+The agent is `com.pnelson.illinois-property-scanner.catchup`. Install on one collecting Mac only. After moving a checkout, use `scripts/install_catchup.py --remove` from the original directory before installing at its new location. To suspend all scans, remove the agent and pause the Codex schedule. Background output and errors stay in the owner's `~/Library/Logs/IllinoisPropertyScanner/` directory.
+
+### Private records
+
+- `data/audit/morning-attempt.json` records the most recent scheduled attempt, including failures before the scan log opens. A scheduler wake alone cannot mark a scan complete.
+- `data/audit/publication-pending.json` records the base commit and verified output hashes for interrupted publication. Preserve it during [recovery](PUBLISHING.md).
+- `data/audit/publication-verified.json` records the Chicago date, commit, evidence backup, verification time, file hashes and private county status. A code-only commit leaves the completed day's listing hashes intact.
 
 ## Commands
 
 | Operation | Command after `.venv/bin/python` |
 |---|---|
+| Run only if due, resume pending work, or retry a failed county watch | `scripts/morning.py --catch-up` |
+| Immediate supervised publication or resume | `scripts/morning.py --publish` |
 | Tests, watch and full refresh without publication | `scripts/morning.py` |
 | Check a completed full release without a new fetch | `scripts/morning.py --validate` |
 | Compare deployed HTML with current Git commit | `scripts/morning.py --verify-pages` |
@@ -40,7 +63,7 @@ The recovery command expects the original full Git history. Replays are private 
 
 Retry the normal command after an interrupted discovery. A failed regional sweep retains only filtered candidates and overlap IDs for successful, nonempty, uncapped positive calls. The cache is tied to the previous release, source code, configuration and Chicago date. Entries expire after 15 minutes, including time spent on the retry. Checkpoints cannot replace sold, pending or active rechecks. A successful promotion clears them. A separate process lock covers the complete morning command through publication.
 
-The audit records discovery latency, status codes, resumed requests and the regional coverage increment. Individual Realtor HTTP calls have an eight-second connection timeout and 30-second read timeout. These apply to the provider transport. Multiple requests and retries can take longer.
+The audit records discovery latency, response codes, retries, resumed requests and regional coverage. A read-only Realtor search gets an eight-second connection window and a 30-second read window. After a timeout, dropped connection or interrupted transfer, the scanner retries the affected request up to three times after 2, 4 and 8 seconds, with a 45-second read window. It releases the HTTP slot while waiting. Access denials, proxy errors and certificate failures stop that request. A timed-out county parcel batch gets one more try with a 15-second read window. Full-run retries may happen too late to use 15-minute regional checkpoints. All status checks still require fresh evidence.
 
 ## Diagnostic workflows
 

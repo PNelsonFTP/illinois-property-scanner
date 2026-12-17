@@ -10,16 +10,21 @@ import threading
 import time
 from concurrent.futures import Future
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
+from inspect import unwrap
 from pathlib import Path
 from typing import Any
 
+import requests
 from homeharvest import scrape_property
 
 from scanner.config import RAW_DIR
 from scanner.geo import enabled_towns
 
 _COMING_SOON_FETCH = threading.local()
+_RETRYING = ContextVar("realtor_retrying", default=False)
+_READ_OPERATIONS = {"Search_suggestions", "GetHomeSearch"}
 
 
 def inject_coming_soon_or_filter(query: str) -> str:
@@ -63,12 +68,16 @@ class _TimedRequests:
         self.original = original
 
     def post(self, *args, **kwargs):
-        kwargs.setdefault("timeout", (8, 30))
+        # Give a slow connection a longer read window on the affected page only.
+        kwargs.setdefault("timeout", (8, 45 if _RETRYING.get() else 30))
         started = time.monotonic()
         status = "exception"
         try:
             response = self.original.post(*args, **kwargs)
             status = str(response.status_code)
+            # HomeHarvest otherwise decodes e.g. a rate-limit body as search data.
+            if not 200 <= response.status_code < 300:
+                raise requests.HTTPError(f"Realtor HTTP {status}", response=response)
             return response
         finally:
             with _LOCK:
@@ -87,6 +96,9 @@ def _ensure_coming_soon_patch() -> None:
     from homeharvest.core.scrapers import realtor
     if not isinstance(realtor.requests, _TimedRequests):
         realtor.requests = _TimedRequests(realtor.requests)
+    # HomeHarvest 0.8.18 retries all location exceptions three times, including
+    # access denials. Own the retry budget here so the two loops cannot multiply.
+    RealtorScraper.handle_location = unwrap(RealtorScraper.handle_location)
     original = RealtorScraper._graphql_post
 
     def patched(self, query: str, variables: dict, operation_name: str):
@@ -95,21 +107,34 @@ def _ensure_coming_soon_patch() -> None:
         if getattr(_COMING_SOON_FETCH, "enabled", False) and operation_name == "GetHomeSearch":
             query = inject_coming_soon_or_filter(query)
             query = re.sub(r"\bflags\s*\{", "flags { is_coming_soon ", query)
-        # Paginated searches spawn their own thread pools. Cap actual HTTP work
-        # too, and retry only transient upstream failures on the affected page.
+        # Share one attempt counter across transport and GraphQL errors. Release
+        # the HTTP slot before backoff so other page workers can keep moving.
         for attempt in range(5):
-            with _HTTP_LIMIT:
-                response = original(self, query, variables, operation_name)
-            errors = (response or {}).get("errors") or []
-            if not errors or attempt == 4:
-                break
-            message = str(errors[0].get("message") or "").lower()
-            if not any(word in message for word in ("aborted", "timeout", "timed out", "temporarily unavailable")):
-                break
-            log.warning("Transient error, retrying %s for %s", operation_name, self.location)
+            token = _RETRYING.set(attempt > 0)
+            try:
+                with _HTTP_LIMIT:
+                    response = original(self, query, variables, operation_name)
+            except (requests.exceptions.SSLError, requests.exceptions.ProxyError):
+                raise
+            except (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError) as exc:
+                if operation_name not in _READ_OPERATIONS or attempt >= 3:
+                    raise
+                cause, delay = type(exc).__name__, 2 ** (attempt + 1)
+            else:
+                errors = (response or {}).get("errors") or []
+                if not errors or attempt == 4 or operation_name not in _READ_OPERATIONS:
+                    break
+                message = str(errors[0].get("message") or "").lower()
+                if not any(word in message for word in ("aborted", "timeout", "timed out", "temporarily unavailable")):
+                    break
+                cause, delay = "transient GraphQL error", 2 ** attempt
+            finally:
+                _RETRYING.reset(token)
+            log.warning("Retry %s of %s for %s in %ss after %s", attempt + 1, operation_name,
+                        self.location, delay, cause)
             with _LOCK:
                 _FETCH_HEALTH["retries"] += 1
-            time.sleep(2 ** attempt)
+            time.sleep(delay)
         if operation_name == "Search_suggestions" and errors:
             raise RuntimeError("Location lookup failed")
         if operation_name == "GetHomeSearch":

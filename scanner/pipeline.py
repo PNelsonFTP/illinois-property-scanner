@@ -17,6 +17,7 @@ from pathlib import Path
 
 from scanner.config import load_config
 from scanner.privacy import check_public_files
+from scanner.release_state import PENDING, hashes, save_state
 from scanner.geo import enabled_towns
 from scanner.status import is_verified_active, is_verified_active_rental
 
@@ -174,10 +175,17 @@ def promote(root, stage, *, render):
     files.extend(Path(p) for p in DATASETS if (stage / p).exists())
     if render:
         files.append(Path(DASHBOARD))
+    # Mark a scheduled release ready only after *all* its validated files have
+    # replaced the previous set. Include this move in the same rollback.
+    pending = Path("data/audit") / PENDING
+    ordered = [*files, *obsolete]
+    if pending in ordered:
+        ordered.remove(pending)
+        ordered.append(pending)
     backups = stage / "backup"
     changed = []
     try:
-        for path in [*files, *obsolete]:
+        for path in ordered:
             target = root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             backup = backups / path
@@ -198,8 +206,22 @@ def promote(root, stage, *, render):
         raise
 
 
+def check_publication_base(root, base):
+    """A long fetch must not replace edits or a release still awaiting a push."""
+    if (root / "data/audit" / PENDING).exists():
+        raise RuntimeError("A validated release is waiting. Resume with scripts/morning.py --publish")
+    if base:
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=root, text=True, timeout=30).strip()
+        if (git("rev-parse", "HEAD") != base or git("branch", "--show-current") != "main"
+                or git("status", "--porcelain")):
+            raise RuntimeError("Checkout changed during collection. Local work left intact.")
+
+
 def run_staged(root, argv, *, render):
     with refresh_lock(root):
+        base = os.environ.get("SCANNER_MORNING_BASE")
+        check_publication_base(root, base)
         private = root / "data/.staging"
         private.mkdir(mode=0o700, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=private) as temp:
@@ -215,6 +237,17 @@ def run_staged(root, argv, *, render):
                                env={**os.environ, "SCANNER_REGIONAL_CACHE": str(cache.resolve())})
                 full = "--enable-counties" in argv and not any(a.startswith("--skip-") for a in argv)
                 counts = validate_release(stage, render=render, full=full, previous=root)
+                check_publication_base(root, base)
+                if base:
+                    if not full or not render or not re.fullmatch(r"[0-9a-f]{40}", base):
+                        raise ValueError("A publication requires a full validated release")
+                    meta = read(stage / "data/last_scan.json")
+                    if meta["source_caps"]:
+                        raise RuntimeError("Truncated source results cannot be published")
+                    reports = {p.relative_to(stage) for p in (stage / "distressed-properties").rglob("*.md")}
+                    paths = [*DATASETS, DASHBOARD, *reports, *generated_areas(root)]
+                    save_state(stage, PENDING, {"base": base, "started_at": meta["started_at"],
+                                                "hashes": hashes(stage, paths)})
                 print("Validated listing counts", counts)
                 promote(root, stage, render=render)
                 # No checkpoint from a successful run is eligible in another collection.

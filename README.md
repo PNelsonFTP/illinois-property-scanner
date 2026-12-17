@@ -17,7 +17,7 @@ python3.12 -m venv .venv
 
 Use `scripts/morning.py --publish` **instead of** the final command to run once and publish to the configured repositories. It checks the checkout and remote revisions, runs tests, collects private sheriff-sale leads, runs the full staged scan, validates every view, commits generated files, pushes both remotes and compares the deployed dashboard with the commit. See [Publishing](docs/PUBLISHING.md) for prerequisites and recovery.
 
-Use `.venv/bin/python scripts/morning.py --validate` to check an existing full release offline. The scanner requires no external database, model API or web server. The schedule is device-local and does not travel with a clone.
+Use `.venv/bin/python scripts/morning.py --catch-up` to check for a missing morning release after 06:00 Chicago time. A per-user macOS agent can catch up after sleep or login even when Codex is closed. See [Operations](docs/OPERATIONS.md) for installation, verification and recovery. Use `.venv/bin/python scripts/morning.py --validate` to check an existing full release offline. The scanner requires no external database, model API or web server. The local schedule stays on the configured Mac.
 
 ## Outputs
 

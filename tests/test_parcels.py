@@ -24,16 +24,19 @@ def record(**extra):
     return {**base, **extra}
 
 
-def install_response(monkeypatch, *, keys=(PIN,), field="pin_dashless", rings=None, **extra):
+def install_response(monkeypatch, *, keys=(PIN,), field="pin_dashless", rings=None,
+                     errors=(), status=200, **extra):
     calls = []
 
     def get(url, *, params, timeout):
         calls.append((url, params, timeout))
+        if len(calls) <= len(errors):
+            raise errors[len(calls) - 1]
         data = {"geometryType": "esriGeometryPolygon", "spatialReference": {"wkid": 4326},
                 "features": [{"attributes": {field: key, "owner": "never-persist"},
                               "geometry": {"rings": rings if rings is not None else [box()]}}
                              for key in keys], **extra}
-        return httpx.Response(200, json=data, request=httpx.Request("GET", url))
+        return httpx.Response(status, json=data, request=httpx.Request("GET", url))
 
     monkeypatch.setattr(parcels.httpx, "get", get)
     return calls
@@ -97,11 +100,38 @@ def test_county_batches_use_dashed_filters_and_flag_shared_pin(monkeypatch):
     {"spatialReference": {"wkid": 3857}}, {"rings": [[[-90, 41]]]}, {"features": None},
 ])
 def test_county_error_preserves_listing_and_marks_unavailable(monkeypatch, extra):
-    install_response(monkeypatch, **extra)
+    calls = install_response(monkeypatch, **extra)
     row = record()
     assert parcels.enrich_land_parcels([row], {}) == {"parcel_unavailable": 1}
+    assert len(calls) == 1
     assert row["coords_source"] == "city_center" and row["needs_review"]
     assert "parcel_acres" not in row
+
+
+def test_timeout_retries_same_grundy_query_with_more_read_time(monkeypatch):
+    calls = install_response(monkeypatch, field=parcels.LAYERS["grundy"].field,
+                             errors=(httpx.ReadTimeout("slow map"),))
+    row = record(county="Grundy")
+    assert parcels.enrich_land_parcels([row], {}) == {"parcel_matched": 1, "parcel_located": 1}
+    first, retry = calls
+    assert first[:2] == retry[:2]
+    assert first[2] == 7.0 and retry[2] == httpx.Timeout(7.0, read=15.0)
+    assert row["parcel_matches"] == 1
+
+
+def test_second_timeout_stays_unavailable(monkeypatch):
+    calls = install_response(monkeypatch, errors=(httpx.ConnectTimeout("slow"), httpx.ReadTimeout("slow")))
+    row = record()
+    assert parcels.enrich_land_parcels([row], {}) == {"parcel_unavailable": 1}
+    assert len(calls) == 2
+    assert row["coords_source"] == "city_center" and "parcel_acres" not in row
+
+
+@pytest.mark.parametrize("status", [403, 429, 503])
+def test_county_http_errors_are_not_retried(monkeypatch, status):
+    calls = install_response(monkeypatch, status=status)
+    assert parcels.enrich_land_parcels([record()], {}) == {"parcel_unavailable": 1}
+    assert len(calls) == 1
 
 
 @pytest.mark.parametrize("change", [{"parcel_pins": [PIN, "0102034006"]},
