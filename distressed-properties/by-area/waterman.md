@@ -1,6 +1,6 @@
 # Distressed Properties — Waterman, IL
 
-**Scan Date:** December 21, 2026 at 7:31 AM CST<br>
+**Scan Date:** December 22, 2026 at 6:00 AM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
 **Properties:** 2
 
@@ -8,5 +8,5 @@
 
 | # | Address | City | Area | Price | Type | Distress Tags | MLS DOM | Cumulative DOM | Days since listed | Score | Status | Zillow | Google | Realtor |
 |---|---------|------|------|-------|------|---------------|-----|-----|-----|-------|--------|--------|--------|---------|
-| 1 | 545 N Pine St | Waterman | Waterman | $259,900 | SFH | price-reduced, short-sale | 21 | 26 | 30 | 3 | Active | [Zillow](https://www.zillow.com/homes/545+N+Pine+St+Waterman+IL+60556_rb/) | [Google](https://www.google.com/search?q=545+N+Pine+St+Waterman+IL+60556+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/545-N-Pine-St_Waterman_IL_60556_M78759-03854) |
-| 2 | 130 W Garfield St | Waterman | Waterman | $239,900 | SFH | high-dom, price-reduced | 107 | 107 | 122 | 2 | Active | [Zillow](https://www.zillow.com/homes/130+W+Garfield+St+Waterman+IL+60556_rb/) | [Google](https://www.google.com/search?q=130+W+Garfield+St+Waterman+IL+60556+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/130-W-Garfield-St_Waterman_IL_60556_M70578-63406) |
+| 1 | 545 N Pine St | Waterman | Waterman | $259,900 | SFH | price-reduced, short-sale | 21 | 26 | 31 | 3 | Active | [Zillow](https://www.zillow.com/homes/545+N+Pine+St+Waterman+IL+60556_rb/) | [Google](https://www.google.com/search?q=545+N+Pine+St+Waterman+IL+60556+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/545-N-Pine-St_Waterman_IL_60556_M78759-03854) |
+| 2 | 130 W Garfield St | Waterman | Waterman | $239,900 | SFH | high-dom, price-reduced | 107 | 107 | 123 | 2 | Active | [Zillow](https://www.zillow.com/homes/130+W+Garfield+St+Waterman+IL+60556_rb/) | [Google](https://www.google.com/search?q=130+W+Garfield+St+Waterman+IL+60556+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/130-W-Garfield-St_Waterman_IL_60556_M70578-63406) |
