@@ -1,191 +1,130 @@
 {
-  "generated_at": "2026-12-23T16:01:40.059229+00:00",
-  "newly_active": [],
-  "removed": [],
+  "generated_at": "2026-12-24T12:03:45.154268+00:00",
+  "newly_active": [
+    {
+      "address": "2S713 Arrowhead Dr",
+      "city": "Wheaton",
+      "nearest_target": "Wheaton",
+      "list_price": 454950,
+      "distress_score": 5,
+      "property_id": "8901583683"
+    }
+  ],
+  "removed": [
+    {
+      "address": "130 W Garfield St",
+      "city": "Waterman",
+      "nearest_target": "Waterman",
+      "list_price": 239900,
+      "distress_score": 2,
+      "property_id": "7057863406"
+    }
+  ],
   "price_cuts": [],
   "new_listings": {
     "newly_active": [
       {
-        "address": "2761 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 482300,
-        "distress_score": null,
-        "property_id": "7423786959"
-      },
-      {
-        "address": "2767 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 505875,
-        "distress_score": null,
-        "property_id": "8413957572"
-      },
-      {
-        "address": "2261 Hagaman Ln",
+        "address": "219 S River St",
         "city": "Montgomery",
         "nearest_target": "Oswego",
         "list_price": 495000,
         "distress_score": null,
-        "property_id": "8037449789"
-      },
-      {
-        "address": "204 Hillcrest Ave Apt B",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 249000,
-        "distress_score": null,
-        "property_id": "8708219450"
-      },
-      {
-        "address": "Schaefer Rd",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 697000,
-        "distress_score": null,
-        "property_id": "9948909018"
+        "property_id": "8511570221"
       }
     ],
     "removed": [
       {
-        "address": "2107 Bittersweet Dr",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 361900,
+        "address": "1736 Wick Way",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 424700,
         "distress_score": null,
-        "property_id": "7037802620"
+        "property_id": "8909553459"
       },
       {
-        "address": "936 Aurora Way",
+        "address": "928 Dartmouth Dr",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 549900,
+        "list_price": 430000,
         "distress_score": null,
-        "property_id": "8291943772"
-      },
-      {
-        "address": "313 E North St",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 179900,
-        "distress_score": null,
-        "property_id": "8271648935"
-      },
-      {
-        "address": "503 Byron Ct",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 339000,
-        "distress_score": null,
-        "property_id": "8339791377"
-      },
-      {
-        "address": "603 N Scott St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 799900,
-        "distress_score": null,
-        "property_id": "8579945154"
+        "property_id": "8010079987"
       }
     ],
-    "price_cuts": [
-      {
-        "address": "508 Fridley Ave",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 549296,
-        "distress_score": null,
-        "property_id": "9591194095",
-        "old_price": 561296,
-        "new_price": 549296,
-        "reduced_by": 12000
-      },
-      {
-        "address": "2777 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 464695,
-        "distress_score": null,
-        "property_id": "7270368668",
-        "old_price": 469695,
-        "new_price": 464695,
-        "reduced_by": 5000
-      }
-    ]
+    "price_cuts": []
   },
   "pool_listings": {
-    "newly_active": [
-      {
-        "address": "2761 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 482300,
-        "distress_score": null,
-        "property_id": "7423786959"
-      },
-      {
-        "address": "2767 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 505875,
-        "distress_score": null,
-        "property_id": "8413957572"
-      }
-    ],
-    "removed": [],
-    "price_cuts": [
-      {
-        "address": "2777 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 464695,
-        "distress_score": null,
-        "property_id": "7270368668",
-        "old_price": 469695,
-        "new_price": 464695,
-        "reduced_by": 5000
-      }
-    ]
-  },
-  "large_land": {
     "newly_active": [],
     "removed": [
       {
-        "address": "6621 State Route 71",
+        "address": "5762 Schmidt Ln",
         "city": "Yorkville",
         "nearest_target": "Yorkville",
-        "list_price": 1850000,
+        "list_price": 799000,
         "distress_score": null,
-        "property_id": "9525615409"
+        "property_id": "7404154991"
+      },
+      {
+        "address": "2164 Tremont Ave",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 499900,
+        "distress_score": null,
+        "property_id": "8922041432"
       }
     ],
+    "price_cuts": []
+  },
+  "large_land": {
+    "newly_active": [],
+    "removed": [],
     "price_cuts": []
   },
   "caves_listings": {
     "newly_active": [],
-    "removed": [],
-    "price_cuts": []
-  },
-  "wheaton_listings": {
-    "newly_active": [],
     "removed": [
       {
-        "address": "1623 Sawyer Ave",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 434900,
+        "address": "6133 S County Road 490 W",
+        "city": "Paoli",
+        "nearest_target": "Paoli",
+        "list_price": 650000,
         "distress_score": null,
-        "property_id": "9915323857"
-      },
-      {
-        "address": "250 Knoll St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 680000,
-        "distress_score": null,
-        "property_id": "8266304804"
+        "property_id": "3678794775"
       }
     ],
+    "price_cuts": [
+      {
+        "address": "7170 Old US Highway 45",
+        "city": "Paducah",
+        "nearest_target": "Paducah",
+        "list_price": 249900,
+        "distress_score": null,
+        "property_id": "9766414933",
+        "old_price": 259900,
+        "new_price": 249900,
+        "reduced_by": 10000
+      }
+    ]
+  },
+  "wheaton_listings": {
+    "newly_active": [
+      {
+        "address": "1066 Dartmouth Dr",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 459900,
+        "distress_score": null,
+        "property_id": "7704681337"
+      },
+      {
+        "address": "2S713 Arrowhead Dr",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 454950,
+        "distress_score": null,
+        "property_id": "8901583683"
+      }
+    ],
+    "removed": [],
     "price_cuts": []
   },
   "coming_soon": {
@@ -196,27 +135,112 @@
   "apartments_rent": {
     "newly_active": [
       {
-        "address": "1340 N Main St Apt B11",
+        "address": "22 Vivaldi Ct # 118",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 1550,
+        "list_price": 3103,
         "distress_score": null,
-        "property_id": "9990000459"
+        "property_id": "9720358920"
+      },
+      {
+        "address": "1750 E 22nd St # 1657L",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1914,
+        "distress_score": null,
+        "property_id": "9858350254"
+      },
+      {
+        "address": "22 Vivaldi Ct # 385",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2452,
+        "distress_score": null,
+        "property_id": "9493170116"
+      },
+      {
+        "address": "22 Vivaldi Ct # 363",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2993,
+        "distress_score": null,
+        "property_id": "9947400183"
+      },
+      {
+        "address": "22 Vivaldi Ct # 276",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2822,
+        "distress_score": null,
+        "property_id": "9269930904"
+      },
+      {
+        "address": "22 Vivaldi Ct # 375",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3043,
+        "distress_score": null,
+        "property_id": "7767869793"
       }
     ],
-    "removed": [],
-    "price_cuts": [
+    "removed": [
       {
-        "address": "1340 N Main St Apt A17",
+        "address": "1750 E 22nd St # 1720B",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 1295,
+        "list_price": 1596,
         "distress_score": null,
-        "property_id": "9657170193",
-        "old_price": 1325,
-        "new_price": 1295,
-        "reduced_by": 30
+        "property_id": "9116162173"
+      },
+      {
+        "address": "1750 E 22nd St # 1697E",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1750,
+        "distress_score": null,
+        "property_id": "9111976808"
+      },
+      {
+        "address": "1750 E 22nd St # 1677J",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2400,
+        "distress_score": null,
+        "property_id": "9090713809"
+      },
+      {
+        "address": "22 Vivaldi Ct # 284",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2299,
+        "distress_score": null,
+        "property_id": "9565622081"
+      },
+      {
+        "address": "22 Vivaldi Ct # 224",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2399,
+        "distress_score": null,
+        "property_id": "9040410327"
+      },
+      {
+        "address": "22 Vivaldi Ct # 461",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2599,
+        "distress_score": null,
+        "property_id": "9576185883"
+      },
+      {
+        "address": "22 Vivaldi Ct # 114",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3699,
+        "distress_score": null,
+        "property_id": "9813092516"
       }
-    ]
+    ],
+    "price_cuts": []
   }
 }
