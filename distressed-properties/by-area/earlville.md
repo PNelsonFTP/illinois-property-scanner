@@ -1,6 +1,6 @@
 # Distressed Properties — Earlville, IL
 
-**Scan Date:** December 24, 2026 at 6:00 AM CST<br>
+**Scan Date:** December 25, 2026 at 6:03 AM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
 **Properties:** 1
 
@@ -8,4 +8,4 @@
 
 | # | Address | City | Area | Price | Type | Distress Tags | MLS DOM | Cumulative DOM | Days since listed | Score | Status | Zillow | Google | Realtor |
 |---|---------|------|------|-------|------|---------------|-----|-----|-----|-------|--------|--------|--------|---------|
-| 1 | 504 Stilson St | Earlville | Earlville | $250,000 | SFH | high-dom, price-reduced | 198 | 198 | 267 | 3 | Active | [Zillow](https://www.zillow.com/homes/504+Stilson+St+Earlville+IL+60518_rb/) | [Google](https://www.google.com/search?q=504+Stilson+St+Earlville+IL+60518+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/504-Stilson-St_Earlville_IL_60518_M72968-91654) |
+| 1 | 504 Stilson St | Earlville | Earlville | $250,000 | SFH | high-dom, price-reduced | 198 | 198 | 268 | 3 | Active | [Zillow](https://www.zillow.com/homes/504+Stilson+St+Earlville+IL+60518_rb/) | [Google](https://www.google.com/search?q=504+Stilson+St+Earlville+IL+60518+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/504-Stilson-St_Earlville_IL_60518_M72968-91654) |

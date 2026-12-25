@@ -1,48 +1,48 @@
 {
-  "scan_date": "December 24, 2026",
-  "scan_time": "6:00 AM CST",
-  "started_at": "2026-12-24T12:00:10.488701+00:00",
-  "finished_at": "2026-12-24T12:03:45.160881+00:00",
+  "scan_date": "December 25, 2026",
+  "scan_time": "6:03 AM CST",
+  "started_at": "2026-12-25T12:03:28.607745+00:00",
+  "finished_at": "2026-12-25T12:14:41.891072+00:00",
   "total_properties": 49,
   "stats": {
-    "live_normalized": 1833,
-    "negative_check_inventory": 1036,
-    "rejected_no_distress": 247,
+    "live_normalized": 1828,
+    "negative_check_inventory": 1017,
+    "rejected_no_distress": 245,
     "rejected_renovated_flip": 67,
     "accepted_pre_dedup": 49,
-    "rejected_weak_composite": 68,
+    "rejected_weak_composite": 67,
     "rejected_missing_address": 9,
     "rejected_small_vacant_lot": 65,
-    "rejected_out_of_zone": 1328,
+    "rejected_out_of_zone": 1326,
     "duplicates_merged": 0,
     "final_count": 49,
     "reverify_kept": 49,
     "reverify_rejected": 0,
     "pool_listings": 83,
     "parcel_shared": 2,
-    "parcel_matched": 60,
+    "parcel_matched": 59,
     "parcel_partial": 9,
     "parcel_no_pin": 1,
     "parcel_unmatched": 6,
     "parcel_located": 8,
-    "large_land": 76,
+    "large_land": 75,
     "caves_listings": 24,
-    "wheaton_listings": 53,
+    "wheaton_listings": 52,
     "coming_soon": 0,
-    "apartments_rent": 205,
-    "new_listings_7d": 91
+    "apartments_rent": 208,
+    "new_listings_7d": 89
   },
-  "live_fetched": 2869,
+  "live_fetched": 2845,
   "workers": 3,
   "counties": true,
   "resumed_queries": 0,
   "realtor_http": {
-    "requests": 1217,
+    "requests": 1216,
     "status": {
-      "200": 1217
+      "200": 1216
     },
-    "p95_seconds": 1.18,
-    "max_seconds": 2.14
+    "p95_seconds": 3.97,
+    "max_seconds": 14.49
   },
   "fetch_health": {
     "calls": 368,
@@ -54,19 +54,19 @@
   },
   "source_caps": [],
   "seconds": {
-    "discovery": 34.36,
-    "distressed": 3.16,
-    "pool_listings": 0.18,
-    "large_land": 42.61,
-    "caves_listings": 120.29,
-    "wheaton_listings": 2.19,
-    "coming_soon": 4.2,
-    "apartments_rent": 7.53,
-    "new_listings": 0.14
+    "discovery": 79.43,
+    "distressed": 19.73,
+    "pool_listings": 5.55,
+    "large_land": 95.09,
+    "caves_listings": 438.83,
+    "wheaton_listings": 3.51,
+    "coming_soon": 11.64,
+    "apartments_rent": 12.74,
+    "new_listings": 5.6
   },
   "changes": {
-    "newly_active": 1,
-    "removed": 1,
-    "price_cuts": 0
+    "newly_active": 0,
+    "removed": 0,
+    "price_cuts": 1
   }
 }

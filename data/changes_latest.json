@@ -1,130 +1,113 @@
 {
-  "generated_at": "2026-12-24T12:03:45.154268+00:00",
-  "newly_active": [
+  "generated_at": "2026-12-25T12:14:41.312795+00:00",
+  "newly_active": [],
+  "removed": [],
+  "price_cuts": [
     {
-      "address": "2S713 Arrowhead Dr",
-      "city": "Wheaton",
-      "nearest_target": "Wheaton",
-      "list_price": 454950,
-      "distress_score": 5,
-      "property_id": "8901583683"
-    }
-  ],
-  "removed": [
-    {
-      "address": "130 W Garfield St",
-      "city": "Waterman",
-      "nearest_target": "Waterman",
-      "list_price": 239900,
+      "address": "100 Burlington St",
+      "city": "Somonauk",
+      "nearest_target": "Somonauk",
+      "list_price": 225000,
       "distress_score": 2,
-      "property_id": "7057863406"
+      "property_id": "8293092932",
+      "old_price": 239500,
+      "new_price": 225000,
+      "reduced_by": 14500
     }
   ],
-  "price_cuts": [],
   "new_listings": {
     "newly_active": [
       {
-        "address": "219 S River St",
-        "city": "Montgomery",
+        "address": "384 Bloomfield Cir E",
+        "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 495000,
+        "list_price": 580000,
         "distress_score": null,
-        "property_id": "8511570221"
+        "property_id": "7853143107"
       }
     ],
     "removed": [
       {
-        "address": "1736 Wick Way",
-        "city": "Montgomery",
+        "address": "425 Lennox Dr",
+        "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 424700,
+        "list_price": 527000,
         "distress_score": null,
-        "property_id": "8909553459"
+        "property_id": "8282505552"
       },
       {
-        "address": "928 Dartmouth Dr",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 430000,
+        "address": "1178 Heartland Dr",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 530000,
         "distress_score": null,
-        "property_id": "8010079987"
+        "property_id": "8041168863"
+      },
+      {
+        "address": "1010 Emerald Dr",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 464990,
+        "distress_score": null,
+        "property_id": "9678367555"
       }
     ],
     "price_cuts": []
   },
   "pool_listings": {
-    "newly_active": [],
+    "newly_active": [
+      {
+        "address": "384 Bloomfield Cir E",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 580000,
+        "distress_score": null,
+        "property_id": "7853143107"
+      }
+    ],
     "removed": [
       {
-        "address": "5762 Schmidt Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 799000,
+        "address": "7520 US Highway 34",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 1075000,
         "distress_score": null,
-        "property_id": "7404154991"
-      },
-      {
-        "address": "2164 Tremont Ave",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 499900,
-        "distress_score": null,
-        "property_id": "8922041432"
+        "property_id": "7507612584"
       }
     ],
     "price_cuts": []
   },
   "large_land": {
     "newly_active": [],
-    "removed": [],
+    "removed": [
+      {
+        "address": "1301 Silver Cross Blvd",
+        "city": "New Lenox",
+        "nearest_target": "New Lenox",
+        "list_price": 6225000,
+        "distress_score": null,
+        "property_id": "9723852640"
+      }
+    ],
     "price_cuts": []
   },
   "caves_listings": {
     "newly_active": [],
-    "removed": [
-      {
-        "address": "6133 S County Road 490 W",
-        "city": "Paoli",
-        "nearest_target": "Paoli",
-        "list_price": 650000,
-        "distress_score": null,
-        "property_id": "3678794775"
-      }
-    ],
-    "price_cuts": [
-      {
-        "address": "7170 Old US Highway 45",
-        "city": "Paducah",
-        "nearest_target": "Paducah",
-        "list_price": 249900,
-        "distress_score": null,
-        "property_id": "9766414933",
-        "old_price": 259900,
-        "new_price": 249900,
-        "reduced_by": 10000
-      }
-    ]
+    "removed": [],
+    "price_cuts": []
   },
   "wheaton_listings": {
-    "newly_active": [
+    "newly_active": [],
+    "removed": [
       {
-        "address": "1066 Dartmouth Dr",
+        "address": "205 W Indiana St",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 459900,
+        "list_price": 499900,
         "distress_score": null,
-        "property_id": "7704681337"
-      },
-      {
-        "address": "2S713 Arrowhead Dr",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 454950,
-        "distress_score": null,
-        "property_id": "8901583683"
+        "property_id": "8751997486"
       }
     ],
-    "removed": [],
     "price_cuts": []
   },
   "coming_soon": {
@@ -135,112 +118,82 @@
   "apartments_rent": {
     "newly_active": [
       {
-        "address": "22 Vivaldi Ct # 118",
+        "address": "250 S Naperville Rd # C3504",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 3103,
+        "list_price": 2397,
         "distress_score": null,
-        "property_id": "9720358920"
+        "property_id": "9513728971"
       },
       {
-        "address": "1750 E 22nd St # 1657L",
+        "address": "250 S Naperville Rd # C3609",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 1914,
+        "list_price": 2660,
         "distress_score": null,
-        "property_id": "9858350254"
+        "property_id": "9292028150"
       },
       {
-        "address": "22 Vivaldi Ct # 385",
+        "address": "250 S Naperville Rd # C4510",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2452,
+        "list_price": 1995,
         "distress_score": null,
-        "property_id": "9493170116"
+        "property_id": "9114415988"
       },
       {
-        "address": "22 Vivaldi Ct # 363",
+        "address": "250 S Naperville Rd # C4401",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2993,
+        "list_price": 5184,
         "distress_score": null,
-        "property_id": "9947400183"
-      },
-      {
-        "address": "22 Vivaldi Ct # 276",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 2822,
-        "distress_score": null,
-        "property_id": "9269930904"
-      },
-      {
-        "address": "22 Vivaldi Ct # 375",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 3043,
-        "distress_score": null,
-        "property_id": "7767869793"
+        "property_id": "9550103986"
       }
     ],
     "removed": [
       {
-        "address": "1750 E 22nd St # 1720B",
+        "address": "250 S Naperville Rd # C3602",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 1596,
+        "list_price": 5998,
         "distress_score": null,
-        "property_id": "9116162173"
-      },
-      {
-        "address": "1750 E 22nd St # 1697E",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 1750,
-        "distress_score": null,
-        "property_id": "9111976808"
-      },
-      {
-        "address": "1750 E 22nd St # 1677J",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 2400,
-        "distress_score": null,
-        "property_id": "9090713809"
-      },
-      {
-        "address": "22 Vivaldi Ct # 284",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 2299,
-        "distress_score": null,
-        "property_id": "9565622081"
-      },
-      {
-        "address": "22 Vivaldi Ct # 224",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 2399,
-        "distress_score": null,
-        "property_id": "9040410327"
-      },
-      {
-        "address": "22 Vivaldi Ct # 461",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 2599,
-        "distress_score": null,
-        "property_id": "9576185883"
-      },
-      {
-        "address": "22 Vivaldi Ct # 114",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 3699,
-        "distress_score": null,
-        "property_id": "9813092516"
+        "property_id": "9095026983"
       }
     ],
-    "price_cuts": []
+    "price_cuts": [
+      {
+        "address": "250 S Naperville Rd # C3508",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2318,
+        "distress_score": null,
+        "property_id": "9474112753",
+        "old_price": 2360,
+        "new_price": 2318,
+        "reduced_by": 42
+      },
+      {
+        "address": "250 S Naperville Rd # C3209",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2482,
+        "distress_score": null,
+        "property_id": "9380271364",
+        "old_price": 2524,
+        "new_price": 2482,
+        "reduced_by": 42
+      },
+      {
+        "address": "250 S Naperville Rd # C3502",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 5002,
+        "distress_score": null,
+        "property_id": "9451443573",
+        "old_price": 5101,
+        "new_price": 5002,
+        "reduced_by": 99
+      }
+    ]
   }
 }
