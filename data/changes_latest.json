@@ -1,98 +1,47 @@
 {
-  "generated_at": "2026-12-26T12:03:42.240155+00:00",
-  "newly_active": [],
-  "removed": [],
+  "generated_at": "2026-12-26T13:43:34.193543+00:00",
+  "newly_active": [
+    {
+      "address": "416 Crescent St",
+      "city": "Wheaton",
+      "nearest_target": "Wheaton",
+      "list_price": 275000,
+      "distress_score": 2,
+      "property_id": "9298020261"
+    }
+  ],
+  "removed": [
+    {
+      "address": "191 Lakeshore Dr",
+      "city": "Oswego",
+      "nearest_target": "Oswego",
+      "list_price": 365900,
+      "distress_score": 3,
+      "property_id": "9771202769"
+    },
+    {
+      "address": "1178 Heartland Dr",
+      "city": "Yorkville",
+      "nearest_target": "Yorkville",
+      "list_price": 530000,
+      "distress_score": 2,
+      "property_id": "8041168863"
+    }
+  ],
   "price_cuts": [],
   "new_listings": {
-    "newly_active": [
-      {
-        "address": "1502 Vintage Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 539990,
-        "distress_score": null,
-        "property_id": "9050271121"
-      },
-      {
-        "address": "1506 Vintage Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 559990,
-        "distress_score": null,
-        "property_id": "9590499100"
-      }
-    ],
-    "removed": [
-      {
-        "address": "1415 Oak Bend Rd",
-        "city": "Sandwich",
-        "nearest_target": "Sandwich",
-        "list_price": 439990,
-        "distress_score": null,
-        "property_id": "9214577690"
-      },
-      {
-        "address": "925 Sharp Dr",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 360000,
-        "distress_score": null,
-        "property_id": "8927619431"
-      },
-      {
-        "address": "4618 McLaren Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 459900,
-        "distress_score": null,
-        "property_id": "7492473685"
-      },
-      {
-        "address": "1123 Goldfinch Ave",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 294000,
-        "distress_score": null,
-        "property_id": "9619712905"
-      }
-    ],
+    "newly_active": [],
+    "removed": [],
     "price_cuts": []
   },
   "pool_listings": {
     "newly_active": [],
-    "removed": [
-      {
-        "address": "425 Lennox Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 527000,
-        "distress_score": null,
-        "property_id": "8282505552"
-      }
-    ],
+    "removed": [],
     "price_cuts": []
   },
   "large_land": {
-    "newly_active": [
-      {
-        "address": "1301 Silver Cross Blvd",
-        "city": "New Lenox",
-        "nearest_target": "New Lenox",
-        "list_price": 6225000,
-        "distress_score": null,
-        "property_id": "9723852640"
-      }
-    ],
-    "removed": [
-      {
-        "address": "17N753 Widmayer Rd",
-        "city": "Hampshire",
-        "nearest_target": "Hampshire",
-        "list_price": 2500000,
-        "distress_score": null,
-        "property_id": "9160341477"
-      }
-    ],
+    "newly_active": [],
+    "removed": [],
     "price_cuts": []
   },
   "caves_listings": {
@@ -101,7 +50,16 @@
     "price_cuts": []
   },
   "wheaton_listings": {
-    "newly_active": [],
+    "newly_active": [
+      {
+        "address": "1937 Nottingham Ln",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 609000,
+        "distress_score": null,
+        "property_id": "8479733214"
+      }
+    ],
     "removed": [],
     "price_cuts": []
   },
@@ -113,6 +71,7 @@
   "apartments_rent": {
     "newly_active": [],
     "removed": [],
-    "price_cuts": []
+    "price_cuts": [],
+    "rent_range_changes": []
   }
 }

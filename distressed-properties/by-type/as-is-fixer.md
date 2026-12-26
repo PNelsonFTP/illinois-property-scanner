@@ -1,8 +1,8 @@
 # Distressed Properties — As-Is / Fixer / Investor Opportunities
 
-**Scan Date:** December 26, 2026 at 6:00 AM CST<br>
+**Scan Date:** December 26, 2026 at 7:40 AM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
-**Properties:** 21
+**Properties:** 22
 
 *Links prefer Zillow/Google — Realtor.com deep-links often block after scanning.*
 
@@ -26,6 +26,7 @@
 | 16 | 75 Rance Rd | Oswego | Oswego | $360,000 | SFH | as-is | 12 | 12 | 37 | 2 | Active | [Zillow](https://www.zillow.com/homes/75+Rance+Rd+Oswego+IL+60543_rb/) | [Google](https://www.google.com/search?q=75+Rance+Rd+Oswego+IL+60543+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/75-Rance-Rd_Oswego_IL_60543_M76381-16540) |
 | 17 | 826 Alexandra Ln | Yorkville | Yorkville | $315,000 | SFH | as-is | 10 | 10 | 22 | 2 | Active | [Zillow](https://www.zillow.com/homes/826+Alexandra+Ln+Yorkville+IL+60560_rb/) | [Google](https://www.google.com/search?q=826+Alexandra+Ln+Yorkville+IL+60560+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/826-Alexandra-Ln_Yorkville_IL_60560_M99656-08521) |
 | 18 | 2347 N 45th Rd | Leland | Leland | $599,000 | SFH | as-is | 7 | 91 | 21 | 2 | Active | [Zillow](https://www.zillow.com/homes/2347+N+45th+Rd+Leland+IL+60531_rb/) | [Google](https://www.google.com/search?q=2347+N+45th+Rd+Leland+IL+60531+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/2347-N-45th-Rd_Leland_IL_60531_M98202-34411) |
-| 19 | 61 Amesbury Rd | Montgomery | Oswego | $275,000 | SFH | as-is | 6 | 6 | 31 | 2 | Active | [Zillow](https://www.zillow.com/homes/61+Amesbury+Rd+Montgomery+IL+60538_rb/) | [Google](https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/61-Amesbury-Rd_Montgomery_IL_60538_M86362-10277) |
-| 20 | 313 E North St | Plano | Plano | $179,900 | SFH | as-is | 6 | 6 | 10 | 2 | Active | [Zillow](https://www.zillow.com/homes/313+E+North+St+Plano+IL+60545_rb/) | [Google](https://www.google.com/search?q=313+E+North+St+Plano+IL+60545+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/313-E-North-St_Plano_IL_60545_M82716-48935) |
-| 21 | 10210 Corneils Rd | Plano | Plano | $750,000 | SFH | as-is | 6 | 44 | 19 | 2 | Active | [Zillow](https://www.zillow.com/homes/10210+Corneils+Rd+Plano+IL+60545_rb/) | [Google](https://www.google.com/search?q=10210+Corneils+Rd+Plano+IL+60545+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/10210-Corneils-Rd_Plano_IL_60545_M74789-75741) |
+| 19 | 416 Crescent St | Wheaton | Wheaton | $275,000 | Multi-Family | needs-work | 6 | 70 | 25 | 2 | Active | [Zillow](https://www.zillow.com/homes/416+Crescent+St+Wheaton+IL+60187_rb/) | [Google](https://www.google.com/search?q=416+Crescent+St+Wheaton+IL+60187+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/416-Crescent-St_Wheaton_IL_60187_M92980-20261) |
+| 20 | 61 Amesbury Rd | Montgomery | Oswego | $275,000 | SFH | as-is | 6 | 6 | 31 | 2 | Active | [Zillow](https://www.zillow.com/homes/61+Amesbury+Rd+Montgomery+IL+60538_rb/) | [Google](https://www.google.com/search?q=61+Amesbury+Rd+Montgomery+IL+60538+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/61-Amesbury-Rd_Montgomery_IL_60538_M86362-10277) |
+| 21 | 313 E North St | Plano | Plano | $179,900 | SFH | as-is | 6 | 6 | 10 | 2 | Active | [Zillow](https://www.zillow.com/homes/313+E+North+St+Plano+IL+60545_rb/) | [Google](https://www.google.com/search?q=313+E+North+St+Plano+IL+60545+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/313-E-North-St_Plano_IL_60545_M82716-48935) |
+| 22 | 10210 Corneils Rd | Plano | Plano | $750,000 | SFH | as-is | 6 | 44 | 19 | 2 | Active | [Zillow](https://www.zillow.com/homes/10210+Corneils+Rd+Plano+IL+60545_rb/) | [Google](https://www.google.com/search?q=10210+Corneils+Rd+Plano+IL+60545+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/10210-Corneils-Rd_Plano_IL_60545_M74789-75741) |

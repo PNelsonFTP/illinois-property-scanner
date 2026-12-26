@@ -1,8 +1,8 @@
 # Distressed Properties — Yorkville, IL
 
-**Scan Date:** December 26, 2026 at 6:00 AM CST<br>
+**Scan Date:** December 26, 2026 at 7:40 AM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
-**Properties:** 10
+**Properties:** 9
 
 *Links prefer Zillow/Google — Realtor.com deep-links often block after scanning.*
 
@@ -17,4 +17,3 @@
 | 7 | 181 Willoughby Ct Unit B | Yorkville | Yorkville | $256,000 | Townhome | high-dom, price-reduced | 128 | 128 | 139 | 2 | Active | [Zillow](https://www.zillow.com/homes/181+Willoughby+Ct+Unit+B+Yorkville+IL+60560_rb/) | [Google](https://www.google.com/search?q=181+Willoughby+Ct+Unit+B+Yorkville+IL+60560+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/181-Willoughby-Ct-Unit-B_Yorkville_IL_60560_M87844-26010) |
 | 8 | 1957 Switchgrass Ln | Yorkville | Yorkville | $579,900 | SFH | high-dom, price-reduced | 98 | 99 | 106 | 2 | Active | [Zillow](https://www.zillow.com/homes/1957+Switchgrass+Ln+Yorkville+IL+60560_rb/) | [Google](https://www.google.com/search?q=1957+Switchgrass+Ln+Yorkville+IL+60560+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/1957-Switchgrass-Ln_Yorkville_IL_60560_M80515-34909) |
 | 9 | 826 Alexandra Ln | Yorkville | Yorkville | $315,000 | SFH | as-is | 10 | 10 | 22 | 2 | Active | [Zillow](https://www.zillow.com/homes/826+Alexandra+Ln+Yorkville+IL+60560_rb/) | [Google](https://www.google.com/search?q=826+Alexandra+Ln+Yorkville+IL+60560+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/826-Alexandra-Ln_Yorkville_IL_60560_M99656-08521) |
-| 10 | 1178 Heartland Dr | Yorkville | Yorkville | $530,000 | SFH | vacant | 6 | 6 | 9 | 2 | Active | [Zillow](https://www.zillow.com/homes/1178+Heartland+Dr+Yorkville+IL+60560_rb/) | [Google](https://www.google.com/search?q=1178+Heartland+Dr+Yorkville+IL+60560+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/1178-Heartland-Dr_Yorkville_IL_60560_M80411-68863) |

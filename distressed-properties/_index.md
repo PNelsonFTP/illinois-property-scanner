@@ -1,10 +1,10 @@
 # Distressed Properties Index — Illinois
 
-**Scan Date:** December 26, 2026 at 6:00 AM CST<br>
+**Scan Date:** December 26, 2026 at 7:40 AM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
-**Total Properties:** 49<br>
-**Live-Verified:** 49/49<br>
-**Re-verified:** 49/49<br>
+**Total Properties:** 48<br>
+**Live-Verified:** 48/48<br>
+**Re-verified:** 48/48<br>
 **Stale:** 0
 
 ## Summary Statistics
@@ -13,11 +13,11 @@
 
 | Town | Count |
 |------|-------|
-| Oswego | 16 |
-| Yorkville | 10 |
+| Oswego | 15 |
+| Yorkville | 9 |
 | Plano | 6 |
+| Wheaton | 4 |
 | Sandwich | 4 |
-| Wheaton | 3 |
 | Leland | 3 |
 | Lake Holiday | 3 |
 | Earlville | 1 |
@@ -42,14 +42,14 @@
 
 ## Quick Links
 
-- [by-area/wheaton.md](by-area/wheaton.md) — Wheaton (3 properties)
-- [by-area/oswego.md](by-area/oswego.md) — Oswego (16 properties)
+- [by-area/wheaton.md](by-area/wheaton.md) — Wheaton (4 properties)
+- [by-area/oswego.md](by-area/oswego.md) — Oswego (15 properties)
 - [by-area/sandwich.md](by-area/sandwich.md) — Sandwich (4 properties)
 - [by-area/somonauk.md](by-area/somonauk.md) — Somonauk (1 properties)
 - [by-area/lake-holiday.md](by-area/lake-holiday.md) — Lake Holiday (3 properties)
 - [by-area/leland.md](by-area/leland.md) — Leland (3 properties)
 - [by-area/earlville.md](by-area/earlville.md) — Earlville (1 properties)
 - [by-area/waterman.md](by-area/waterman.md) — Waterman (1 properties)
-- [by-area/yorkville.md](by-area/yorkville.md) — Yorkville (10 properties)
+- [by-area/yorkville.md](by-area/yorkville.md) — Yorkville (9 properties)
 - [by-area/plano.md](by-area/plano.md) — Plano (6 properties)
 - [by-area/hinckley.md](by-area/hinckley.md) — Hinckley (1 properties)
