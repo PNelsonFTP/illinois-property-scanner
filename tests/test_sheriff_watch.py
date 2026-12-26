@@ -199,21 +199,67 @@ def test_malformed_kane_never_changes_other_counties(monkeypatch, modified):
     assert all(r["county"] == "DeKalb" for r in report["county_records"])
 
 
-def test_dekalb_rollover_and_no_retry_on_restrictions(monkeypatch):
+@pytest.mark.parametrize("day,expected", [
+    ("2026-12-01", ["2026/12/2026", "2026/12/2027", "2026/11/2026"]),
+    ("2026-12-18", ["2026/12/2026", "2026/12/2027"]),
+    ("2027-01-01", ["2027/01/2027", "2026/12/2027", "2026/12/2026"]),
+    ("2027-01-14", ["2027/01/2027", "2026/12/2027"]),
+    ("2027-02-03", ["2027/02/2027", "2027/01/2027"]),
+])
+def test_dekalb_rollover_only_on_missing_file(monkeypatch, day, expected):
     county = watch.county
     urls = []
 
     def fetch(client, url):
         urls.append(url)
-        if len(urls) < 2:
+        if len(urls) < len(expected):
             response = httpx.Response(404, request=httpx.Request("GET", url))
             response.raise_for_status()
-        return ["prior-month"]
+        return ["schedule"]
 
     monkeypatch.setattr(county, "_pdf", fetch)
-    now = NOW.replace(year=2027, month=1, day=1)
-    assert county._dekalb_pages(None, now) == (county.DEKALB.format(NOW), ["prior-month"])
-    assert len(urls) == 2
+    now = datetime.fromisoformat(day).replace(tzinfo=watch.CENTRAL)
+    paths = [f"https://dekalbcountyilsheriff.org/wp-content/uploads/{s[:7]}/SHERIFF-SALE-SCHEDULE-{s[8:]}.pdf"
+             for s in expected]
+    assert county._dekalb_pages(None, now) == (paths[-1], ["schedule"])
+    assert urls == paths
+
+
+@pytest.mark.parametrize("day,code,count", [(1, 403, 2), (1, 429, 2), (1, 404, 3), (15, 404, 1)])
+def test_dekalb_january_bounds(monkeypatch, day, code, count):
+    county = watch.county
+    urls = []
+
+    def missing(client, url):
+        urls.append(url)
+        httpx.Response(404 if len(urls) == 1 else code, request=httpx.Request("GET", url)).raise_for_status()
+
+    monkeypatch.setattr(county, "_pdf", missing)
+    now = NOW.replace(year=2027, month=1, day=day)
+    with pytest.raises(httpx.HTTPStatusError) as exc:
+        county._dekalb_pages(None, now)
+    assert exc.value.response.status_code == code
+    assert len(urls) == count
+
+
+def test_dekalb_rollover_keeps_actual_url_and_posting_age(monkeypatch):
+    county = watch.county
+    now = NOW.replace(day=31)
+    source = "https://dekalbcountyilsheriff.org/wp-content/uploads/2026/12/SHERIFF-SALE-SCHEDULE-2027.pdf"
+
+    def schedule(client, url):
+        if url != source:
+            httpx.Response(404, request=httpx.Request("GET", url)).raise_for_status()
+        return [DEKALB_LIST.replace("Updated December 10", "Updated December 17")]
+
+    monkeypatch.setattr(county, "_pdf", schedule)
+    rows, coverage = county.dekalb(None, load_config(), now)
+    assert coverage["complete"] and coverage["posted"] == "2026-12-17"
+    assert coverage["source_url"] == source
+    assert len(rows) == 1 and rows[0]["source_url"] == source
+    # Looking back into December cannot reset the age of the posting.
+    with pytest.raises(county.SourceError, match="Stale posting"):
+        county.dekalb(None, load_config(), now.replace(year=2027, month=1, day=1))
 
 
 @pytest.mark.parametrize("response", [

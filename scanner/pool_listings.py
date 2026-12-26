@@ -21,6 +21,7 @@ from scanner.fetch import fetch_all_towns
 from scanner.geo import classify_town, within_town_radius
 from scanner.links import attach_alt_links
 from scanner.normalize import normalize_realtor_record
+from scanner.parcels import _county, confirm_alternate_county
 from scanner.status import is_verified_active
 from scanner.verify import build_negative_index, check_against_negatives
 
@@ -152,6 +153,7 @@ def compile_pool_listings(
     raw_records: list[dict[str, Any]],
     *,
     config: dict,
+    check_counties: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Compile active, in-area residential listings with MLS pool evidence."""
     stats: Counter = Counter()
@@ -239,6 +241,18 @@ def compile_pool_listings(
             "lat": rec.get("lat"),
             "lon": rec.get("lon"),
         }
+        location_county = rec.get("location_county") or ""
+        if location_county and entry["county"] and _county(location_county) != _county(entry["county"]):
+            details = [line for block in raw.get("details") or [] for line in block.get("text") or []]
+            if check_counties and confirm_alternate_county(
+                entry["county"], location_county, details, entry["lat"], entry["lon"]
+            ):
+                entry["county"] = location_county
+                entry["county_check"] = "point_and_pin"
+                stats["county_corrected"] += 1
+            else:
+                entry.update(county_check="conflict", needs_review=True)
+                stats["county_conflict"] += 1
         attach_alt_links(entry)
         if entry["list_price"] and entry["sqft"] and entry["sqft"] > 0:
             entry["price_per_sqft"] = round(entry["list_price"] / entry["sqft"], 2)

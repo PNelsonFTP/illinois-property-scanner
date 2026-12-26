@@ -12,7 +12,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
 
-from scanner.listing_age import listing_metrics
+from scanner.listing_age import CHICAGO, listing_metrics
 from scanner.config import PROJECT_ROOT
 from scanner.dedup import deduplicate
 from scanner.fetch import fetch_all_towns
@@ -85,6 +85,7 @@ def compile_new_listings(
     if days < 1:
         raise ValueError("New listing window must be positive")
     as_of = datetime.now(timezone.utc)
+    local_today = as_of.astimezone(CHICAGO).date()
     cutoff = as_of - timedelta(days=days)
     accepted: list[dict[str, Any]] = []
     now = as_of.isoformat()
@@ -150,6 +151,12 @@ def compile_new_listings(
         if county and not rec.get("county"):
             rec["county"] = county
 
+        # Keep the rolling time cutoff above. Actual list ages use Chicago
+        # calendar days, including civil MLS dates without a time of day.
+        metrics = listing_metrics(rec, today=local_today)
+        if metrics["elapsed_listing_days"] is not None:
+            age_days = metrics["elapsed_listing_days"]
+
         entry = {
             "address": rec.get("address", ""),
             "city": rec.get("city", ""),
@@ -164,7 +171,7 @@ def compile_new_listings(
             "total_reduced": rec.get("total_reduced"),
             "price_per_sqft": None,
             "dom": rec.get("dom"),
-            **listing_metrics(rec),
+            **metrics,
             "beds": rec.get("beds"),
             "baths": rec.get("baths"),
             "sqft": rec.get("sqft"),

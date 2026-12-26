@@ -163,7 +163,7 @@ def _area_acres(rings: list) -> float:
     return acres
 
 
-def _query(county: str, pins: list[str]) -> dict[str, tuple[float, list]]:
+def _query(county: str, pins: list[str], *, strict: bool = False) -> dict[str, tuple[float, list]]:
     """Fetch just PIN and geometry. Reject truncated and ambiguous results."""
     layer = LAYERS[county]
     if not pins or len(pins) > 50 or any(_pin(county, p) != p for p in pins):
@@ -194,13 +194,44 @@ def _query(county: str, pins: list[str]) -> dict[str, tuple[float, list]]:
     for feature in data["features"]:
         pin = _pin(county, str(feature["attributes"][layer.field]))
         if pin not in pins:
+            if strict:
+                raise ValueError("Unexpected PIN in county response")
             continue
         if pin in matches:
             duplicates.add(pin)
             continue
         rings = feature["geometry"]["rings"]
         matches[pin] = (_area_acres(rings), rings)
+    if strict and duplicates:
+        raise ValueError("Ambiguous PIN in county response")
     return {k: v for k, v in matches.items() if k not in duplicates}
+
+
+def confirm_alternate_county(original: str, alternate: str, details: list[str], lat, lon) -> bool:
+    """Confirm a conflict only when the alternate county alone maps the PIN to the listing point."""
+    counties = [_county(original), _county(alternate)]
+    if (counties[0] == counties[1] or not all(c in LAYERS for c in counties)
+            or lat is None or lon is None or not (40 < lat < 43 and -92 < lon < -87)):
+        return False
+    primary = [line.partition(":")[2] for line in details
+               if line.partition(":")[0].strip().lower() == "parcel number"]
+    if len(primary) != 1:
+        return False
+    pin = _pin(counties[0], primary[0])
+    if not pin or pin != _pin(counties[1], primary[0]):
+        return False
+
+    def contains(county):
+        parcel = _query(county, [pin], strict=True).get(pin)
+        return parcel is not None and any(left <= lon <= right for left, right in _intervals(parcel[1], lat))
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            original_match, alternate_match = workers.map(contains, counties)
+        return alternate_match and not original_match
+    except (httpx.HTTPError, ValueError, TypeError, AttributeError, KeyError, IndexError, OverflowError) as exc:
+        log.warning("County conflict check unavailable (%s)", type(exc).__name__)
+        return False
 
 
 def _lookup(job: tuple[str, list[str]]) -> tuple[str, dict | None]:
@@ -253,7 +284,8 @@ def _check(row: dict, county: str, found: dict | None, config: dict) -> str:
         if not inside:
             evidence.append("MLS point outside mapped parcel boundaries")
             row["needs_review"] = True
-    elif row["coords_source"] == "city_center" and not discrepancy and not layer.version:
+    elif (row["coords_source"] == "city_center" and not discrepancy and not layer.version
+          and not row.get("county_conflict")):
         # Marker only, never an address or survey. Do not move a marker onto
         # a distant tract or promote a city estimate across the search boundary.
         radius = float((config.get("large_land") or {}).get("radius_miles", 40))

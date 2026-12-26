@@ -148,7 +148,8 @@ def normalize_realtor_record(record: dict[str, Any]) -> dict[str, Any]:
     county = (record.get("location") or {}).get("county")
     if isinstance(county, dict):
         county = county.get("name")
-    county = extract_county(record.get("details")) or county or record.get("county") or ""
+    location_county = county.strip() if isinstance(county, str) else ""
+    county = extract_county(record.get("details")) or location_county or record.get("county") or ""
 
     baths = desc.get("baths") or desc.get("baths_consolidated")
     if baths is None:
@@ -176,6 +177,7 @@ def normalize_realtor_record(record: dict[str, Any]) -> dict[str, Any]:
         "state": addr["state"],
         "zip": addr["zip"],
         "county": county,
+        "location_county": location_county,
         "property_type": _property_type(record),
         "list_price": list_price,
         "original_list_price": orig,

@@ -14,6 +14,7 @@ from contextvars import ContextVar
 from datetime import datetime, timezone
 from inspect import unwrap
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
 import requests
@@ -435,6 +436,14 @@ def fetch_all_towns(
                         exclude_pending=exclude_pending, pass_name=f"zip-{zip_code}",
                     ),
                 )
+            if include_foreclosure:
+                for code in dict.fromkeys(map(str, town_cfg.get("foreclosure_zips", []))):
+                    if code not in map(str, town_cfg.get("zips", [])):
+                        raise ValueError(f"Foreclosure ZIP outside configured coverage for {town_name}")
+                    _merge_unique(all_records, seen, fetch_town_listings(
+                        town_name, code, radius=radius, foreclosure=True,
+                        exclude_pending=exclude_pending, pass_name=f"foreclosure-zip-{code}",
+                    ))
 
         # Pass 4: distress property-type passes
         if include_distress:
@@ -501,16 +510,40 @@ def fetch_all_towns(
     return all_records
 
 
+CAVES_CANDIDATES = "caves-candidates"
+_CAVE_SOURCES = {"realtor-hub", "realtor-hub-land", "realtor-county", "realtor-county-land"}
+_MAX_CAVE_CANDIDATES = 500
+_MAX_CAVE_BYTES = 8 * 1024 * 1024
+
+
+def _cave_candidates(records: list[dict]) -> list[dict] | None:
+    """Keep positive discovery evidence only, before distance and MLS checks."""
+    # The regional collector itself imports the fetch client.
+    from scanner.caves import detect_cave_bunker_evidence
+
+    result = []
+    remaining = _MAX_CAVE_BYTES
+    for row in records:
+        if (row.get("_negative_check") or row.get("_listing_type_query") != "for_sale"
+                or row.get("_caves_source") not in _CAVE_SOURCES
+                or not detect_cave_bunker_evidence(row)[0]):
+            continue
+        remaining -= len(json.dumps(row, separators=(",", ":"), default=str))
+        if len(result) >= _MAX_CAVE_CANDIDATES or remaining < 0:
+            log.warning("Skipping oversized cave candidate archive, no partial snapshot saved")
+            return None
+        result.append(row)
+    return result
+
+
 def save_raw(records: list[dict], label: str = "realtor-live") -> Path | None:
-    # Caves hub + sold/pending pulls are ~90k records / ~1.5 GB pretty-printed.
-    # The published caves set is ~8 listings in data/caves_listings.json; do not
-    # persist the unfiltered dump (nothing reads it back).
-    if label.startswith("caves"):
-        log.info(
-            "Skipping raw dump for %s (%d records) — caves fetches are not archived",
-            label,
-            len(records),
-        )
+    # The unfiltered regional inventory and checks can exceed a gigabyte.
+    if label == CAVES_CANDIDATES:
+        records = _cave_candidates(records)
+        if records is None:
+            return None
+    elif label.startswith("caves"):
+        log.info("Skipping unfiltered regional archive for %s", label)
         return None
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -520,7 +553,15 @@ def save_raw(records: list[dict], label: str = "realtor-live") -> Path | None:
         "count": len(records),
         "records": records,
     }
-    with gzip.open(path, "wt", compresslevel=2, encoding="utf-8") as f:
-        f.write(json.dumps(payload, separators=(",", ":"), default=str))
+    if label == CAVES_CANDIDATES:
+        payload["archive_kind"] = label
+    # Private from creation, including manual runs outside the morning job.
+    tmp = NamedTemporaryFile(dir=RAW_DIR, delete=False)
+    try:
+        with tmp, gzip.GzipFile(filename="", fileobj=tmp, mode="wb", compresslevel=2) as f:
+            f.write(json.dumps(payload, separators=(",", ":"), default=str).encode())
+        Path(tmp.name).replace(path)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
     log.info("Saved raw data to %s", path)
     return path

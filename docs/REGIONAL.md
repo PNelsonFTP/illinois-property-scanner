@@ -26,12 +26,15 @@ County selection targets karst, terrain where soluble rock can create caves and 
 
 ## Interpreting the audit
 
+Private `data/raw/caves-candidates-<UTC>.json.gz` files preserve the positive feature matches before final screening. They omit unfiltered regional inventory and negative queries. The collector stops if these candidates exceed 500 rows or 8 MiB of serialized row data. These archives cannot serve as residential replay inputs.
+
 Each successful staged run with `coverage_audit` enabled produces a private `data/audit/caves-coverage-<UTC>.json`. The file contains counts and area names. The scanner counts identifiers once, in configured order, with cities before counties. It prefers a property ID, falls back to a listing ID or link, and omits unidentified rows from overlap counts.
 
 | Field | Meaning |
 |---|---|
 | `additional_county_ids` | Distinct inventory identifiers found beyond the city searches, before feature screening |
 | `additional_county_candidates` | Additional text matches before active-status, distance and verification checks |
+| `candidate_rows` | Feature matches in the area before deduplication, including matches shared with other searches |
 | `overlap_ids` | Identifiers already found in earlier areas |
 | `extra_land_ids` | Distinct identifiers from the supplemental land pass beyond the same area's all-type query |
 | `empty_areas` | Named areas that returned zero rows for the all-type query |

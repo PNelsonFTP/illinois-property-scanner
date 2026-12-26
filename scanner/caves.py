@@ -421,6 +421,7 @@ def fetch_caves_listings(config: dict) -> list[dict[str, Any]]:
         time.sleep(0.2)
         # The positive query may have been resumed. Always obtain fresh negative
         # evidence for a matching partition, followed by the independent MLS recheck.
+        metrics["candidate_rows"] = len(candidates)
         if candidates and check_negatives:
             for status, days in (("sold", 90), ("pending", 30)):
                 for row in fetch_town_listings(

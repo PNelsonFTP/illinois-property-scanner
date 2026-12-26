@@ -31,7 +31,7 @@ from scanner.geo import (
 from scanner.links import attach_land_alt_links
 from scanner.listing_age import listing_metrics
 from scanner.normalize import normalize_realtor_record
-from scanner.parcels import enrich_land_parcels, extract_parcels
+from scanner.parcels import _county, enrich_land_parcels, extract_parcels
 from scanner.status import is_verified_active
 
 log = logging.getLogger(__name__)
@@ -301,9 +301,9 @@ def fetch_large_land(config: dict) -> list[dict[str, Any]]:
     hubs = list(dict.fromkeys(land_cfg["hubs"]))
     jobs = [(location, "for_sale") for location in counties + hubs]
     if scan_cfg.get("include_sold_pending_checks", True):
-        # Use all configured counties and repeat checks for
-        # the central hubs where city/ZIP and county search results differ.
-        for location in dict.fromkeys(counties + hubs[:4]):
+        # Radius searches can cross county lines. Check the same footprint
+        # for sold and pending inventory as for active listings.
+        for location in dict.fromkeys(counties + hubs):
             jobs.extend(((location, "sold"), (location, "pending")))
 
     def fetch_location(job: tuple[str, str]) -> list[dict]:
@@ -446,8 +446,15 @@ def compile_large_land(
             evidence.append(str(rec["lot_size"]))
         source_tag = raw.get("_land_source") or "realtor"
         evidence.append(f"source: {source_tag}")
+        alternate = rec.get("location_county", "")
+        conflict = bool(alternate and rec.get("county") and _county(alternate) != _county(rec["county"]))
+        if conflict:
+            # A marketed tract can span two counties. Never move or combine PINs on that basis.
+            evidence.insert(0, f"Check county boundaries. MLS gives {rec['county']}, location gives {alternate}")
+            needs_review = True
 
         entry = {
+            **({"county_conflict": True} if conflict else {}),
             "address": rec.get("address") or f"{area_label} acreage",
             "city": city,
             "state": rec.get("state", "IL"),

@@ -50,6 +50,7 @@ from scanner.audit import (
 from scanner.compile import compile_records, print_summary, save_compiled
 from scanner.config import PROJECT_ROOT, ensure_dirs, load_config
 from scanner.fetch import (
+    CAVES_CANDIDATES,
     fetch_all_towns,
     get_fetch_health,
     save_raw,
@@ -184,7 +185,7 @@ def _run_pool_listings(
         )
         save_raw(raw_records, label="pool-listings")
 
-    records, stats = compile_pool_listings(raw_records, config=config)
+    records, stats = compile_pool_listings(raw_records, config=config, check_counties=True)
     kept, rejected = reverify_properties(
         records,
         raw_records=raw_records,
@@ -248,6 +249,8 @@ def _run_caves_listings(
     if raw_records is None:
         log.info("Fetching caves/bunker inventory (hubs near ZIP 60189)...")
         raw_records = fetch_caves_listings(config)
+        if save_raw(raw_records, label=CAVES_CANDIDATES) is None:
+            raise RuntimeError("Regional candidate evidence could not be archived")
 
     records, stats = compile_caves_listings(raw_records, config=config)
     kept, rejected = reverify_properties(
@@ -596,7 +599,11 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
             raw_path = candidates[0]
         log.info("Loading raw data from %s", raw_path)
-        payload = _read_raw(raw_path)
+        try:
+            payload = _read_raw(raw_path)
+        except ValueError as exc:
+            log.error("Cannot replay %s: %s", raw_path, exc)
+            return 1
         live_records = payload if isinstance(payload, list) else payload["records"]
     else:
         towns = enabled_towns(config, include_optional=include_optional)
@@ -776,9 +783,14 @@ def _raw_candidates() -> list[Path]:
 
 
 def _read_raw(path: Path):
+    if path.name.startswith("caves-"):
+        raise ValueError("Cave candidates cannot be replayed as distressed inventory")
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as f:
-        return json.load(f)
+        payload = json.load(f)
+    if isinstance(payload, dict) and payload.get("archive_kind") == CAVES_CANDIDATES:
+        raise ValueError("Cave candidates lack the inventory and checks for a distressed replay")
+    return payload
 
 
 def _load_latest_raw() -> list:

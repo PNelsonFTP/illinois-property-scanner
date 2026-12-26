@@ -29,11 +29,22 @@ _NEGATED = re.compile(
     r"(?:(?:a|an|in|being|sold|offered)\s+)*"
     r"(?:(?:foreclosure|short sale|reo)\s+(?:or|nor|and)\s+(?:a\s+)?)?$"
 )
+# A completed rehab, a rehab loan or demolition of an outbuilding says little
+# about the home's condition. Require a direct statement about the whole building.
+_REQUIRED_WORK = re.compile(
+    r"(?:^|[.!?;])\s*(?:(?:the|this)\s+)?(?:(?:existing|entire|main|current)\s+)?"
+    r"(?:building|home|house|dwelling|structure|property)\s+(?:requires|needs)\s+"
+    r"(?:a\s+)?(?:(?:complete|extensive|full|major|gut)\s+)?"
+    r"(?:rehab(?:ilitation)?(?:\s+or\s+demolition)?|demolition)\s*(?=$|[.,;:!])"
+)
 
 
 def _keyword_tags(text: str) -> set[str]:
     tags: set[str] = set()
-    for hit in _KEYWORD_PATTERN.finditer(text.lower()):
+    text = text.lower()
+    if _REQUIRED_WORK.search(text):
+        tags.add("needs-work")
+    for hit in _KEYWORD_PATTERN.finditer(text):
         tag = re.sub(r"[\s/\-–—]+", "-", hit[0])
         before = hit.string[max(0, hit.start() - 60):hit.start()]
         after = hit.string[hit.end():hit.end() + 50]
@@ -58,6 +69,7 @@ STRONG_TAGS = {
     "handyman", "probate", "estate", "estate-sale", "vacant", "abandoned",
     "public-record", "tax-sale", "sheriff-sale", "sheriff sale", "tax sale",
 }
+_FLIP_OVERRIDES = STRONG_TAGS - {"vacant"}
 
 AS_IS_TAGS = {
     "as-is", "as is", "fixer", "fixer-upper", "needs work", "handyman",
@@ -329,13 +341,17 @@ def detect_distress_signals(record: dict[str, Any], config: dict | None = None) 
         tags.add("below-market")
         reasons.append(f"mobile under ${mobile_max:,} with DOM")
 
-    # Strong keyword / legal-status override for flip exclusion
-    has_strong = bool(tags & STRONG_TAGS)
-    is_flip = is_not_distressed_flip(text, config)
-
-    # Renovated / turnkey / flip language: do not publish without a strong
-    # legal distress signal (blocks high-dom + tiny-cut on flip copy).
-    if is_flip and not has_strong:
+    # An empty home can be ready for a quick close. Vacancy still counts on
+    # its own, but cannot override the turnkey exclusion like foreclosure can.
+    flip_text = text
+    if "vacant" in tags:
+        flip_text = re.sub(r"\bmove[\s–—-]+in[\s–—-]+ready\b", "move-in ready", text)
+        flip_text = re.sub(
+            r"\b(?:not|isn['’]t|never)\s+(?:a\s+)?"
+            r"(?:move-in ready|turnkey|(?:fully|newly) renovated)\b",
+            "", flip_text,
+        )
+    if not (tags & _FLIP_OVERRIDES) and is_not_distressed_flip(flip_text, config):
         return {
             "tags": [],
             "reasons": [],

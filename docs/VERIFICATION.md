@@ -24,7 +24,9 @@ The primary feed is Realtor.com through HomeHarvest. Repeating a lookup checks f
 
 ## Release checks
 
-The staged worker rejects partial discovery errors, empty configured residential geography, missing negative inventory and unverified records. The release check reconciles counts, freshness of mode files, duplicate IDs, statuses, acreage, pre-market separation, dashboard row identity and Markdown coverage. Each daily delta compares the same mode with its previous dataset. Changed matching rules can generate additions or removals without any market event.
+The full worker compares each recorded search with the configured town, location, pass and listing type. Missing, repeated and failed searches stop promotion. Zero-row results remain valid where expected. Oswego includes an additional foreclosure search for ZIP 60538. Land checks cover sold and pending inventory in every configured county and hub. Regional areas with candidates require both checks even when every candidate overlaps another area.
+
+The release check reconciles counts, per-row verification times, duplicate IDs, statuses, acreage, pre-market separation, all displayed dashboard fields, the change digest and Markdown area counts. Staging recomputes each category's additions, removals and fixed-price cuts against its previous dataset. Advertised rent range changes use the same property and listing IDs, with at least one comparable endpoint. Changed matching rules can generate additions or removals without a market event.
 
 ## Listing age and transitions
 

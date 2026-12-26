@@ -22,12 +22,13 @@ from scanner.audit import (
 )
 from scanner.compile import compile_records, save_compiled
 from scanner.config import ensure_dirs, load_config
+from scanner.coverage import validate_searches
 from scanner.fetch import (
     _merge_unique, discovery_session, fetch_all_towns, fetch_report, save_raw,
 )
 from scanner.geo import enabled_towns
 from scanner.io_records import load_records_envelope
-from scanner.pipeline import MODES, run_staged, validate_discovery
+from scanner.pipeline import MODES, check_timestamp, run_staged, validate_discovery
 from scanner.verify import reverify_properties
 from scanner.resume import validate_resumed
 
@@ -149,6 +150,17 @@ def run_worker(argv):
 
     if report["health"]["failed"]:
         raise RuntimeError(f"Failed discovery calls: {report['health']['failed']}. See private fetch audit.")
+    if args.enable_counties and not any(arg.startswith("--skip-") for arg in argv):
+        # Staging starts with an empty audit directory. Never accept a prior
+        # run's coverage report or silently skip regional reconciliation.
+        paths = list((ROOT / "data/audit").glob("caves-coverage-*.json"))
+        if len(paths) != 1:
+            raise RuntimeError("Expected one regional coverage report for the full refresh")
+        regional = json.loads(paths[0].read_bytes())
+        check_timestamp(regional.get("generated_at"), {
+            "started_at": started.isoformat(), "finished_at": datetime.now(timezone.utc).isoformat(),
+        }, "regional coverage")
+        log.info("Verified %d planned searches", validate_searches(config, report, regional))
     resumed = validate_resumed(report["queries"])
     meta = {
         "scan_date": scan_date, "scan_time": scan_time,

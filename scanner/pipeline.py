@@ -15,6 +15,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
+from scanner.audit import _slim_change_item, detect_changes, rent_range_changes
 from scanner.config import load_config
 from scanner.privacy import check_public_files
 from scanner.release_state import PENDING, hashes, save_state
@@ -38,6 +39,32 @@ DATASETS = ("v2_compiled.json", *(v[0] for v in MODES.values()),
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def load_inventory(root, mode):
+    if mode == "distressed":
+        return read(root / "v2_compiled.json")
+    return read(root / MODES[mode][0])["records"]
+
+
+def validate_changes(mode, current, previous, digest, *, legacy=False):
+    """Reconcile the public change list against the prior saved inventory."""
+    expected = detect_changes(current, previous)
+    for key in ("newly_active", "removed", "price_cuts"):
+        source = "removed_or_inactive" if key == "removed" else key
+        if digest.get(key) != [_slim_change_item(row) for row in expected[source]]:
+            raise ValueError(f"Change report mismatch for {mode} {key}")
+    if mode == "apartments_rent" and not legacy:
+        if digest.get("rent_range_changes") != rent_range_changes(current, previous):
+            raise ValueError("Change report mismatch for rental ranges")
+
+
+def check_timestamp(value, meta, label):
+    start = datetime.fromisoformat(meta["started_at"])
+    end = datetime.fromisoformat(meta["finished_at"])
+    stamp = datetime.fromisoformat(value) if value else None
+    if not stamp or not stamp.tzinfo or not start <= stamp <= end:
+        raise ValueError(f"Timestamp outside collection window for {label}")
 
 
 def validate_discovery(records, report, config):
@@ -66,9 +93,11 @@ def validate_release(root, *, render=True, full=False, previous=None):
     records = {"distressed": read(root / "v2_compiled.json")}
     if meta["total_properties"] != len(records["distressed"]) or stats["final_count"] != len(records["distressed"]):
         raise ValueError("Distress count mismatch")
-    if full and (not meta.get("counties") or meta["fetch_health"]["failed"]):
+    if full and (not meta.get("counties") or meta["fetch_health"]["failed"] or meta.get("source_caps")):
         raise ValueError("Incomplete full refresh")
     changes = read(root / "data/changes_latest.json")
+    if full:
+        check_timestamp(changes.get("generated_at"), meta, "changes")
     for mode, (path, _, key) in MODES.items():
         if key not in stats and not full:
             continue
@@ -76,13 +105,18 @@ def validate_release(root, *, render=True, full=False, previous=None):
         rows = records[mode] = payload["records"]
         if payload["count"] != len(rows) or stats[key] != len(rows):
             raise ValueError(f"Count mismatch for {mode}")
-        if datetime.fromisoformat(payload["generated_at"]) < datetime.fromisoformat(meta["started_at"]):
+        if full:
+            check_timestamp(payload.get("generated_at"), meta, mode)
+        elif datetime.fromisoformat(payload["generated_at"]) < datetime.fromisoformat(meta["started_at"]):
             raise ValueError(f"Stale envelope for {mode}")
         if mode not in changes:
             raise ValueError(f"Missing change report for {mode}")
 
     active_ids = set()
     for mode, rows in records.items():
+        if full and previous:
+            old_rows = load_inventory(previous, mode)
+            validate_changes(mode, rows, old_rows, changes if mode == "distressed" else changes[mode])
         ids = [str(r["property_id"]) for r in rows if r.get("property_id")]
         if len(ids) != len(set(ids)):
             raise ValueError(f"Repeated property ID in {mode}")
@@ -99,6 +133,8 @@ def validate_release(root, *, render=True, full=False, previous=None):
                     if old_count >= 20 and len(rows) * 3 < old_count:
                         raise ValueError(f"Review sharp inventory decline in {mode}: {old_count} to {len(rows)}")
         for row in rows:
+            if full:
+                check_timestamp(row.get("verified_at"), meta, mode)
             if not row.get("address") or row.get("_negative_check") or row.get("is_stale"):
                 raise ValueError(f"Invalid or stale record in {mode}")
             if mode == "coming_soon":
@@ -113,18 +149,21 @@ def validate_release(root, *, render=True, full=False, previous=None):
                 if row["acres"] < cfg["min_acres"] or row["miles_from_lake_holiday"] > cfg["radius_miles"]:
                     raise ValueError("Invalid acreage or distance")
     if render:
+        from build_dashboard import truncate_notes_for_embed
+
         reports = [p.relative_to(root) for p in (root / "distressed-properties").rglob("*.md")
                    if p.name == "_index.md" or p.read_text().startswith("# Distressed Properties")]
         check_public_files(root, [*DATASETS, DASHBOARD, *reports])
         html = (root / DASHBOARD).read_text()
+        embedded_changes, _ = json.JSONDecoder().raw_decode(html.split("const CHANGES=", 1)[1])
+        if embedded_changes != changes:
+            raise ValueError("Dashboard changes mismatch")
         for mode, code in zip(("distressed", *MODES), "DNPLCWSR", strict=True):
             if mode not in records:
                 continue
             marker = f"const P{code}="
             embedded, _ = json.JSONDecoder().raw_decode(html.split(marker, 1)[1])
-            def identity(rows):
-                return [(r.get("property_id"), r.get("address")) for r in rows]
-            if identity(embedded) != identity(records[mode]):
+            if embedded != truncate_notes_for_embed(records[mode]):
                 raise ValueError(f"Dashboard mismatch for {mode}")
         areas = (root / "distressed-properties/by-area").glob("*.md")
         area_rows = sum(len(re.findall(r"^\| \d+ \|", f.read_text(), re.M)) for f in areas)

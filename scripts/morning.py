@@ -37,6 +37,10 @@ REMOTES = {
 }
 
 
+class PreflightDNSUnavailable(RuntimeError):
+    """Git could not resolve the approved host before starting a collection."""
+
+
 def probe():
     """Exercise background access to the project, credentials and existing evidence."""
     print("Checking local scanner access", flush=True)
@@ -55,9 +59,14 @@ def probe():
 
 
 def git(*args):
+    # Only the read-only remote check needs a stable, inspectable diagnostic.
+    lookup = args[0] == "ls-remote"
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    if lookup:
+        env["LC_ALL"] = "C"
     return subprocess.check_output(
         ["git", *args], cwd=ROOT, timeout=120, text=True,
-        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        env=env, stderr=subprocess.PIPE if lookup else None,
     ).strip()
 
 
@@ -72,7 +81,16 @@ def preflight():
         raise RuntimeError("Publishing requires a clean main checkout. Local edits left intact.")
     head = git("rev-parse", "HEAD")
     for remote in REMOTES:
-        if remote_head(remote) != head:
+        try:
+            tip = remote_head(remote)
+        except subprocess.CalledProcessError as exc:
+            url = REMOTES[remote]
+            if (exc.returncode == 128 and exc.cmd == ["git", "ls-remote", url, "refs/heads/main"]
+                    and re.fullmatch(rf"fatal: unable to access '{re.escape(url)}/?': Could not resolve host: github\.com",
+                                     (exc.stderr or "").strip())):
+                raise PreflightDNSUnavailable(f"GitHub DNS unavailable checking {remote}/main") from None
+            raise
+        if tip != head:
             raise RuntimeError(f"Review {remote}/main before publishing. No reset or force push.")
     return head
 
@@ -264,10 +282,21 @@ def catch_up(now):
             save_state(ROOT, COMPLETE, complete)
         save_state(ROOT, ATTEMPT, {**run, "result": "verified", "commit": complete["commit"]})
     except Exception as exc:
-        delay = retry_after(failures + 1)
-        save_state(ROOT, ATTEMPT, {**run, "result": "failed", "error": type(exc).__name__,
-                                   "failures": failures + 1, "retry_at": time.time() + delay * 60})
-        print(f"Next check eligible in {delay} minutes", flush=True)
+        # Early wakes can precede DNS. Do not spend the full scan retry budget
+        # when we never reached the tests, county watch or listing sources.
+        deferred = run["action"] == "scan" and isinstance(exc, PreflightDNSUnavailable)
+        if not deferred:
+            failures += 1
+        delay = 1 if deferred else retry_after(failures)
+        ended = time.time()
+        retry_at = ended + delay * 60
+        status = "deferred" if deferred else "failed"
+        error = type(exc).__name__
+        stamp = datetime.fromtimestamp(ended, CENTRAL).isoformat(timespec="seconds")
+        eligible = datetime.fromtimestamp(retry_at, CENTRAL).isoformat(timespec="seconds")
+        save_state(ROOT, ATTEMPT, {**run, "result": status, "error": error,
+                                   "failures": failures, "retry_at": retry_at})
+        print(f"{stamp} {run['action']} {status} ({error}). Next check eligible at {eligible}", flush=True)
         raise
 
 

@@ -15,7 +15,8 @@ from scanner.geo import classify_town, enabled_towns, town_zip_set
 
 KANE = "https://applications.kanecountyil.gov/foreclosures/foreclosures.pdf"
 KANE_STATUS = "https://www.kanesheriff.com/Documents/Foreclosures/Weekly%20sales%20opening%20bid%20list.pdf"
-DEKALB = "https://dekalbcountyilsheriff.org/wp-content/uploads/{0:%Y/%m}/SHERIFF-SALE-SCHEDULE-{0:%Y}.pdf"
+DEKALB_FILES = "https://dekalbcountyilsheriff.org/wp-content/uploads/{0:%Y/%m}/SHERIFF-SALE-SCHEDULE-"
+DEKALB = DEKALB_FILES + "{0:%Y}.pdf"
 TAX = {
     "DuPage": ("https://www.dupagecounty.gov/elected_officials/treasurer/tax_sale_information.php",
                r"annual real estate tax sale will begin on "),
@@ -167,16 +168,22 @@ def kane(client, config, now):
 
 
 def _dekalb_pages(client, now):
-    # The published Current Sales file uses a calendar folder. A missing new
-    # month's file may briefly leave last month's posting current. No 403 retries.
-    url = DEKALB.format(now)
-    try:
-        return url, _pdf(client, url)
-    except httpx.HTTPStatusError as exc:
-        if exc.response.status_code != 404 or now.day > 14:
-            raise
-        url = DEKALB.format(now.replace(day=1) - timedelta(days=1))
-        return url, _pdf(client, url)
+    # The last December posting may already use next year's schedule name.
+    # In early January prefer that name when looking back into December.
+    urls = [DEKALB.format(now)]
+    if now.month == 12:
+        urls.append(DEKALB_FILES.format(now) + f"{now.year + 1}.pdf")
+    if now.day <= 14:
+        previous = now.replace(day=1) - timedelta(days=1)
+        if previous.month == 12:
+            urls.append(DEKALB_FILES.format(previous) + f"{now.year}.pdf")
+        urls.append(DEKALB.format(previous))
+    for url in urls:
+        try:
+            return url, _pdf(client, url)
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code != 404 or url == urls[-1]:
+                raise
 
 
 def dekalb(client, config, now):

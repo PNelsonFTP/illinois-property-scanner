@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -68,6 +69,10 @@ def load_previous_compiled(path: Path | None = None) -> list[dict[str, Any]]:
         return []
 
 
+def _known_price(value: Any) -> bool:
+    return type(value) in (int, float) and value > 0 and math.isfinite(value)
+
+
 def detect_changes(
     current: list[dict[str, Any]],
     previous: list[dict[str, Any]],
@@ -89,7 +94,8 @@ def detect_changes(
             still_active.append(_summary(p))
             old_price = prev_map[key].get("list_price")
             new_price = p.get("list_price")
-            if old_price and new_price and new_price < old_price and not changed_listing(prev_map[key], p):
+            if (_known_price(old_price) and _known_price(new_price)
+                    and new_price < old_price and not changed_listing(prev_map[key], p)):
                 price_cuts.append({
                     **_summary(p),
                     "old_price": old_price,
@@ -149,6 +155,49 @@ def _load_changes_latest(path: Path) -> dict[str, Any]:
         return {}
 
 
+def rent_range_changes(current: list[dict], previous: list[dict]) -> list[dict]:
+    """Compare advertised building ranges separately from single-unit price cuts."""
+    def unique(rows):
+        index = {}
+        for row in rows:
+            key = str(row.get("property_id") or "").strip()
+            if key:
+                index[key] = row if key not in index else None
+        return index
+
+    def bounds(row):
+        if row.get("list_price") is not None:
+            return None
+        low, high = row.get("list_price_min"), row.get("list_price_max")
+        for n in (low, high):
+            if n is not None and not _known_price(n):
+                return None
+        if low is not None and high is not None and low > high:
+            return None
+        return low, high
+
+    prior = unique(previous)
+    result = []
+    for key, row in unique(current).items():
+        old = prior.get(key)
+        if not row or not old:
+            continue
+        listing = str(row.get("listing_id") or "").strip()
+        if not listing or listing != str(old.get("listing_id") or "").strip():
+            continue
+        before, after = bounds(old), bounds(row)
+        # A missing or newly supplied endpoint alone proves no price change.
+        if not before or not after or not any(
+            a is not None and b is not None and a != b for a, b in zip(before, after)
+        ):
+            continue
+        result.append({
+            **{name: row.get(name) for name in ("property_id", "address", "city", "nearest_target")},
+            "old_min": before[0], "old_max": before[1], "new_min": after[0], "new_max": after[1],
+        })
+    return result
+
+
 def attach_mode_changes(
     mode: str,
     current: list[dict[str, Any]],
@@ -171,6 +220,11 @@ def attach_mode_changes(
             _slim_change_item(p) for p in (changes.get("price_cuts") or [])
         ],
     }
+    if mode == "apartments_rent":
+        ranges = rent_range_changes(current, previous)
+        changes["rent_range_changes"] = ranges
+        existing[mode]["rent_range_changes"] = ranges
+        log.info("Advertised rent ranges changed for %d listings", len(ranges))
     existing["generated_at"] = changes.get("compared_at") or existing.get(
         "generated_at"
     ) or datetime.now(timezone.utc).isoformat()

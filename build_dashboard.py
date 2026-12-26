@@ -582,6 +582,16 @@ const TOWNS={towns_json};
 const NEW_DAYS={new_days};
 const MIN_ACRES={min_acres:g}, MAX_MILES={max_miles:g}, MAX_HOURS={max_hours:g};
 const CHANGES={changes_json};
+// A partial refresh can replace rental rows before the change digest is regenerated.
+const rentalRows=new Map(PR.map(row=>[changeKey(row),row]));
+const rentRangeChanges=new Map();
+for(const change of CHANGES.apartments_rent?.rent_range_changes||[]){{
+  const key=changeKey(change);
+  const row=rentalRows.get(key);
+  if(row&&row.list_price==null&&change.new_min===(row.list_price_min??null)&&change.new_max===(row.list_price_max??null)){{
+    rentRangeChanges.set(key,change);
+  }}
+}}
 const LOC_KEY='dps-enabled-towns';
 const TC={{'foreclosure':'t-fc','as-is':'t-ai','as is':'t-ai','fixer':'t-ai','price-reduced':'t-pr','high-dom':'t-hd','below-market':'t-d','investor':'t-ai','estate':'t-d'}};
 let mode='distress';
@@ -681,6 +691,12 @@ function fmtPrice(p){{
   if(lo!=null&&hi!=null)return (lo===hi?fmt(lo):fmt(lo)+'–'+fmt(hi))+'/mo';
   if(lo!=null)return 'From '+fmt(lo)+'/mo';
   return hi!=null?'Up to '+fmt(hi)+'/mo':'TBD';
+}}
+function priorRentRange(p){{
+  if(mode!=='rent')return '';
+  const change=rentRangeChanges.get(changeKey(p));
+  if(!change)return '';
+  return 'Previous advertised range '+fmtPrice({{list_price_min:change.old_min,list_price_max:change.old_max}});
 }}
 function priceBlock(p){{
   const cut=priceCutAmount(p);
@@ -948,12 +964,14 @@ function renderChanges(){{
   const changes=currentChanges();
   const neu=changes.newly_active||[], cuts=changes.price_cuts||[];
   const rem=changes.removed||changes.removed_or_inactive||[];
-  if(!neu.length&&!rem.length&&!cuts.length){{box.style.display='none';return;}}
+  const ranges=mode==='rent'?[...rentRangeChanges.values()]:[];
+  if(!neu.length&&!rem.length&&!cuts.length&&!ranges.length){{box.style.display='none';return;}}
   const chip=(kind,label,count)=>`<button type="button" class="chg-chip${{changeFilter===kind?' active':''}}" aria-pressed="${{changeFilter===kind}}" onclick="applyChangeFilter('${{kind}}')">${{label}} (${{count}})</button>`;
-  const samples=[...neu,...cuts].slice(0,5).map(p=>e(p.address)).join(', ');
+  const samples=[...neu,...cuts,...ranges].slice(0,5).map(p=>e(p.address)).join(', ');
   box.style.display='block';
   box.innerHTML='<strong>Since previous scan of this view</strong> · '+
     chip('new','Added',neu.length)+` · ${{rem.length}} left this view · `+chip('cuts','Price cuts',cuts.length)+
+    (ranges.length?' · '+chip('ranges','Rent ranges changed',ranges.length):'')+
     (samples?` <span class="chg-samples">· ${{samples}}</span>`:'');
 }}
 function writeHash(){{
@@ -1047,7 +1065,9 @@ function setMode(m, fromHash, requestedChange){{
   }});
   const sort=$('fO');
   $('tpBox').classList.remove('new-mode','pool-mode','land-mode','caves-mode','wheaton-mode','soon-mode','rent-mode');
-  changeFilter=['new','cuts'].includes(requestedChange)?requestedChange:null;
+  const validChange=['new','cuts'].includes(requestedChange)||
+    (mode==='rent'&&requestedChange==='ranges'&&rentRangeChanges.size);
+  changeFilter=validChange?requestedChange:null;
   $('scanStamp').textContent='Scan: '+MODE_STAMPS[mode];
   const staleCount=currentData().filter(stale).length;
   $('staleBadge').hidden=staleCount===0;
@@ -1165,7 +1185,8 @@ function go(){{
   }}
   if(changeFilter){{
     const changes=currentChanges();
-    const matches=changeFilter==='new'?changes.newly_active:changes.price_cuts;
+    const matches=changeFilter==='new'?changes.newly_active:
+      changeFilter==='ranges'?[...rentRangeChanges.values()]:changes.price_cuts;
     const ids=new Set((matches||[]).map(changeKey));
     f=f.filter(p=>ids.has(changeKey(p)));
   }}
@@ -1266,10 +1287,11 @@ function go(){{
     $('grd').innerHTML=f.map((p,i)=>{{
       const z=safeHttpUrl(zillowUrl(p));
       const beds=p.beds!=null?p.beds+' bd':'';
+      const previous=priorRentRange(p);
       return`<div class="cd" data-card-idx="${{i}}"><div class="cd-b">
         <div class="cd-addr">${{e(p.address)}}</div>
         <div class="cd-city">${{e(p.city||p.nearest_target||'')}}</div>
-        <div class="list-meta">${{reviewBadges(p)}} ${{fmtPrice(p)}}${{beds?' · '+e(beds):''}}${{mode==='new'?' · '+e(dateLabel(p)):''}}${{marketTime(p)?' · '+e(marketTime(p)):''}}</div>
+        <div class="list-meta">${{reviewBadges(p)}} ${{fmtPrice(p)}}${{previous?' · '+e(previous):''}}${{beds?' · '+e(beds):''}}${{mode==='new'?' · '+e(dateLabel(p)):''}}${{marketTime(p)?' · '+e(marketTime(p)):''}}</div>
         ${{z?`<a class="list-z vb vb-sm" href="${{e(z)}}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Zillow</a>`:''}}
       </div></div>`;
     }}).join('');
@@ -1407,6 +1429,7 @@ function go(){{
     if(mode==='rent'){{
       const age=ageDays(p);
       const det=[];if(p.beds!=null)det.push(p.beds+' bd');if(p.baths!=null)det.push(p.baths+' ba');
+      const previous=priorRentRange(p);if(previous)det.push(previous);
       if(listDate(p))det.push(dateLabel(p));
       const psf=ppsqft(p);if(psf!=null)det.push('$'+Math.round(psf)+'/sqft');
       const img=photoHtml(p,'🏢');

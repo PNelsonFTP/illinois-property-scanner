@@ -21,6 +21,14 @@ The daily target is 06:00 America/Chicago, including when the Mac changes time z
 
 The check exits before 06:00, during another run or when today's release and county watch are complete. Successful checks use local hashes without network calls. If today's files predate the completion record, the first check validates their audit, both remote heads, the backup and the deployed HTML before recording success. A failed run becomes eligible again after 15, 30, 60, 120 and then 240 minutes from failure, on the next quarter-hour check. A new Chicago day resets the delay. County-only failures retry separately. Use `--publish` for an intentional immediate fresh run or to finish a pending publication without the time gate.
 
+A failure resolving github.com during the initial read-only branch check becomes eligible after one minute, normally at the next quarter hour. This preserves the existing failure count while DNS recovers after sleep. Both remote checks still have to pass.
+
+### Weekly reconciliation
+
+Run `.venv/bin/python scripts/weekly_audit.py` after the morning publication. It checks the last seven Chicago dates offline, including every same-day release. Use `--through YYYY-MM-DD` to select another end date. The private result is `data/audit/weekly-audit-YYYYMMDD.json`. Review missing dates, coverage, mode changes, unmatched historical evidence and private review availability. A missing publication is a calendar gap even when multiple releases occurred on another day.
+
+The audit uses the current validation code on recent full releases and their immediate parents. It needs full Git history and the collecting Mac's saved inputs. It stops on inconsistent counts, search plans, prices, statuses, generated views or change reports. Older regional releases have only coverage summaries. Review sheriff events and tax dates separately from listing inventory.
+
 ### On a replacement Mac
 
 Run these as the logged-in user with a clean, synchronized main checkout. The probe tests the actual background launch context without publishing. The install command starts the first check immediately.

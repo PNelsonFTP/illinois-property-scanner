@@ -207,6 +207,7 @@ towns:
     county: Kendall
     cities: [oswego, montgomery, boulder hill]
     zips: ["60543", "60538"]
+    foreclosure_zips: ["60538"]  # Montgomery and Boulder Hill use different mailing cities.
     radius_miles: 3
   Sandwich:
     search_location: "Sandwich, IL"
