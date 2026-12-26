@@ -1,6 +1,6 @@
 # Distressed Properties — Somonauk, IL
 
-**Scan Date:** December 25, 2026 at 6:03 AM CST<br>
+**Scan Date:** December 26, 2026 at 6:00 AM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
 **Properties:** 1
 
@@ -8,4 +8,4 @@
 
 | # | Address | City | Area | Price | Type | Distress Tags | MLS DOM | Cumulative DOM | Days since listed | Score | Status | Zillow | Google | Realtor |
 |---|---------|------|------|-------|------|---------------|-----|-----|-----|-------|--------|--------|--------|---------|
-| 1 | 100 Burlington St | Somonauk | Somonauk | $225,000 | SFH | high-dom, price-reduced | 134 | 134 | 134 | 2 | Active | [Zillow](https://www.zillow.com/homes/100+Burlington+St+Somonauk+IL+60552_rb/) | [Google](https://www.google.com/search?q=100+Burlington+St+Somonauk+IL+60552+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/100-Burlington-St_Somonauk_IL_60552_M82930-92932) |
+| 1 | 100 Burlington St | Somonauk | Somonauk | $225,000 | SFH | high-dom, price-reduced | 134 | 134 | 135 | 2 | Active | [Zillow](https://www.zillow.com/homes/100+Burlington+St+Somonauk+IL+60552_rb/) | [Google](https://www.google.com/search?q=100+Burlington+St+Somonauk+IL+60552+for+sale) | [Realtor](https://www.realtor.com/realestateandhomes-detail/100-Burlington-St_Somonauk_IL_60552_M82930-92932) |
