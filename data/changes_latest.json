@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-26T13:43:34.193543+00:00",
-  "newly_active": [
-    {
-      "address": "416 Crescent St",
-      "city": "Wheaton",
-      "nearest_target": "Wheaton",
-      "list_price": 275000,
-      "distress_score": 2,
-      "property_id": "9298020261"
-    }
-  ],
-  "removed": [
-    {
-      "address": "191 Lakeshore Dr",
-      "city": "Oswego",
-      "nearest_target": "Oswego",
-      "list_price": 365900,
-      "distress_score": 3,
-      "property_id": "9771202769"
-    },
-    {
-      "address": "1178 Heartland Dr",
-      "city": "Yorkville",
-      "nearest_target": "Yorkville",
-      "list_price": 530000,
-      "distress_score": 2,
-      "property_id": "8041168863"
-    }
-  ],
+  "generated_at": "2026-12-27T12:03:44.424277+00:00",
+  "newly_active": [],
+  "removed": [],
   "price_cuts": [],
   "new_listings": {
     "newly_active": [],
-    "removed": [],
+    "removed": [
+      {
+        "address": "420 Dover Ct",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 425000,
+        "distress_score": null,
+        "property_id": "8398501623"
+      },
+      {
+        "address": "404 Cascade Ln Unit 404",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 294000,
+        "distress_score": null,
+        "property_id": "8496093482"
+      }
+    ],
     "price_cuts": []
   },
   "pool_listings": {
     "newly_active": [],
-    "removed": [],
+    "removed": [
+      {
+        "address": "2172 Bluebird Ln",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 330000,
+        "distress_score": null,
+        "property_id": "9772165946"
+      }
+    ],
     "price_cuts": []
   },
   "large_land": {
@@ -50,16 +50,7 @@
     "price_cuts": []
   },
   "wheaton_listings": {
-    "newly_active": [
-      {
-        "address": "1937 Nottingham Ln",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 609000,
-        "distress_score": null,
-        "property_id": "8479733214"
-      }
-    ],
+    "newly_active": [],
     "removed": [],
     "price_cuts": []
   },
@@ -72,6 +63,17 @@
     "newly_active": [],
     "removed": [],
     "price_cuts": [],
-    "rent_range_changes": []
+    "rent_range_changes": [
+      {
+        "property_id": "7582357243",
+        "address": "1 Wheaton Ctr",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 1830.0,
+        "old_max": 2650.0,
+        "new_min": 1815.0,
+        "new_max": 2650.0
+      }
+    ]
   }
 }
