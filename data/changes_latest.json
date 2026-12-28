@@ -1,26 +1,35 @@
 {
-  "generated_at": "2026-12-27T12:03:44.424277+00:00",
+  "generated_at": "2026-12-28T12:03:34.063513+00:00",
   "newly_active": [],
-  "removed": [],
+  "removed": [
+    {
+      "address": "504 Stilson St",
+      "city": "Earlville",
+      "nearest_target": "Earlville",
+      "list_price": 250000,
+      "distress_score": 3,
+      "property_id": "7296891654"
+    },
+    {
+      "address": "181 Willoughby Ct Unit B",
+      "city": "Yorkville",
+      "nearest_target": "Yorkville",
+      "list_price": 256000,
+      "distress_score": 2,
+      "property_id": "8784426010"
+    }
+  ],
   "price_cuts": [],
   "new_listings": {
     "newly_active": [],
     "removed": [
       {
-        "address": "420 Dover Ct",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 425000,
+        "address": "3662 E 2631st Rd",
+        "city": "Sheridan",
+        "nearest_target": "Sheridan",
+        "list_price": 249000,
         "distress_score": null,
-        "property_id": "8398501623"
-      },
-      {
-        "address": "404 Cascade Ln Unit 404",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 294000,
-        "distress_score": null,
-        "property_id": "8496093482"
+        "property_id": "7124730581"
       }
     ],
     "price_cuts": []
@@ -29,12 +38,12 @@
     "newly_active": [],
     "removed": [
       {
-        "address": "2172 Bluebird Ln",
+        "address": "181 Willoughby Ct Unit B",
         "city": "Yorkville",
         "nearest_target": "Yorkville",
-        "list_price": 330000,
+        "list_price": 256000,
         "distress_score": null,
-        "property_id": "9772165946"
+        "property_id": "8784426010"
       }
     ],
     "price_cuts": []
@@ -69,9 +78,9 @@
         "address": "1 Wheaton Ctr",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 1830.0,
+        "old_min": 1815.0,
         "old_max": 2650.0,
-        "new_min": 1815.0,
+        "new_min": 1820.0,
         "new_max": 2650.0
       }
     ]
