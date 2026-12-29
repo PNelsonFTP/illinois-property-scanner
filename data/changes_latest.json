@@ -1,56 +1,229 @@
 {
-  "generated_at": "2026-12-28T12:03:34.063513+00:00",
-  "newly_active": [],
-  "removed": [
+  "generated_at": "2026-12-29T12:03:32.731467+00:00",
+  "newly_active": [
     {
-      "address": "504 Stilson St",
-      "city": "Earlville",
-      "nearest_target": "Earlville",
-      "list_price": 250000,
-      "distress_score": 3,
-      "property_id": "7296891654"
-    },
-    {
-      "address": "181 Willoughby Ct Unit B",
-      "city": "Yorkville",
-      "nearest_target": "Yorkville",
-      "list_price": 256000,
+      "address": "404 Heatherwood Dr",
+      "city": "Oswego",
+      "nearest_target": "Oswego",
+      "list_price": 644900,
       "distress_score": 2,
-      "property_id": "8784426010"
+      "property_id": "8476117347"
     }
   ],
-  "price_cuts": [],
+  "removed": [
+    {
+      "address": "3217 Hoffman St",
+      "city": "Plano",
+      "nearest_target": "Plano",
+      "list_price": 270000,
+      "distress_score": 2,
+      "property_id": "8727214351"
+    }
+  ],
+  "price_cuts": [
+    {
+      "address": "1084 Redwood Dr",
+      "city": "Yorkville",
+      "nearest_target": "Yorkville",
+      "list_price": 465000,
+      "distress_score": 4,
+      "property_id": "8116934896",
+      "old_price": 475000,
+      "new_price": 465000,
+      "reduced_by": 10000
+    },
+    {
+      "address": "459 Meadowlark Cir",
+      "city": "Sandwich",
+      "nearest_target": "Lake Holiday",
+      "list_price": 75000,
+      "distress_score": 2,
+      "property_id": "9473515237",
+      "old_price": 77000,
+      "new_price": 75000,
+      "reduced_by": 2000
+    }
+  ],
   "new_listings": {
-    "newly_active": [],
-    "removed": [
+    "newly_active": [
       {
-        "address": "3662 E 2631st Rd",
-        "city": "Sheridan",
-        "nearest_target": "Sheridan",
-        "list_price": 249000,
+        "address": "179 Franklin St",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 399900,
         "distress_score": null,
-        "property_id": "7124730581"
-      }
-    ],
-    "price_cuts": []
-  },
-  "pool_listings": {
-    "newly_active": [],
-    "removed": [
+        "property_id": "8779277379"
+      },
       {
-        "address": "181 Willoughby Ct Unit B",
+        "address": "682 Yellowstone Ln",
         "city": "Yorkville",
         "nearest_target": "Yorkville",
-        "list_price": 256000,
+        "list_price": 379000,
         "distress_score": null,
-        "property_id": "8784426010"
+        "property_id": "8450794879"
+      },
+      {
+        "address": "1482 Pebblestone Cv",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 739000,
+        "distress_score": null,
+        "property_id": "7174120918"
+      },
+      {
+        "address": "1711 Marilyn Dr",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 429900,
+        "distress_score": null,
+        "property_id": "8150556999"
+      },
+      {
+        "address": "304 Buchanan Dr",
+        "city": "Waterman",
+        "nearest_target": "Waterman",
+        "list_price": 351490,
+        "distress_score": null,
+        "property_id": "7056238562"
+      },
+      {
+        "address": "478 Treasure Dr",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 649900,
+        "distress_score": null,
+        "property_id": "8643629348"
+      }
+    ],
+    "removed": [
+      {
+        "address": "2475 Barbera Dr",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 400240,
+        "distress_score": null,
+        "property_id": "9725496104"
+      },
+      {
+        "address": "2479 Barbera Dr",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 428990,
+        "distress_score": null,
+        "property_id": "9260620800"
+      },
+      {
+        "address": "2322 Hirsch Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 544990,
+        "distress_score": null,
+        "property_id": "9150174973"
+      },
+      {
+        "address": "218 S River St",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 540000,
+        "distress_score": null,
+        "property_id": "7590986495"
+      },
+      {
+        "address": "Schaefer Rd",
+        "city": "Plano",
+        "nearest_target": "Plano",
+        "list_price": 697000,
+        "distress_score": null,
+        "property_id": "9948909018"
+      }
+    ],
+    "price_cuts": [
+      {
+        "address": "415 Tanya Ln",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 529990,
+        "distress_score": null,
+        "property_id": "9386292292",
+        "old_price": 549990,
+        "new_price": 529990,
+        "reduced_by": 20000
+      },
+      {
+        "address": "325 Monica Ln",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 499990,
+        "distress_score": null,
+        "property_id": "9873071324",
+        "old_price": 529990,
+        "new_price": 499990,
+        "reduced_by": 30000
+      },
+      {
+        "address": "323 Monica Ln",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 499990,
+        "distress_score": null,
+        "property_id": "9980589475",
+        "old_price": 529990,
+        "new_price": 499990,
+        "reduced_by": 30000
+      }
+    ]
+  },
+  "pool_listings": {
+    "newly_active": [
+      {
+        "address": "503 Alyssa St",
+        "city": "Plano",
+        "nearest_target": "Plano",
+        "list_price": 385000,
+        "distress_score": null,
+        "property_id": "8302492693"
+      }
+    ],
+    "removed": [
+      {
+        "address": "3217 Hoffman St",
+        "city": "Plano",
+        "nearest_target": "Plano",
+        "list_price": 270000,
+        "distress_score": null,
+        "property_id": "8727214351"
+      },
+      {
+        "address": "130 Tealwood Rd",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 315000,
+        "distress_score": null,
+        "property_id": "8792657779"
+      },
+      {
+        "address": "1002 N President St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 350000,
+        "distress_score": null,
+        "property_id": "7066973110"
       }
     ],
     "price_cuts": []
   },
   "large_land": {
     "newly_active": [],
-    "removed": [],
+    "removed": [
+      {
+        "address": "60.8 Main St W",
+        "city": "Huntley",
+        "nearest_target": "Huntley",
+        "list_price": 3648000,
+        "distress_score": null,
+        "property_id": "9258250107"
+      }
+    ],
     "price_cuts": []
   },
   "caves_listings": {
@@ -60,8 +233,29 @@
   },
   "wheaton_listings": {
     "newly_active": [],
-    "removed": [],
-    "price_cuts": []
+    "removed": [
+      {
+        "address": "1002 N President St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 350000,
+        "distress_score": null,
+        "property_id": "7066973110"
+      }
+    ],
+    "price_cuts": [
+      {
+        "address": "829 E Evergreen St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 628000,
+        "distress_score": null,
+        "property_id": "8788890770",
+        "old_price": 629813,
+        "new_price": 628000,
+        "reduced_by": 1813
+      }
+    ]
   },
   "coming_soon": {
     "newly_active": [],
@@ -74,14 +268,34 @@
     "price_cuts": [],
     "rent_range_changes": [
       {
+        "property_id": "9341693854",
+        "address": "1030-1034 College Ave",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 2019.0,
+        "old_max": 2019.0,
+        "new_min": 2245.0,
+        "new_max": 2245.0
+      },
+      {
         "property_id": "7582357243",
         "address": "1 Wheaton Ctr",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 1815.0,
+        "old_min": 1820.0,
         "old_max": 2650.0,
-        "new_min": 1820.0,
+        "new_min": 1815.0,
         "new_max": 2650.0
+      },
+      {
+        "property_id": "7397736902",
+        "address": "22 Vivaldi Ct",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 2060.0,
+        "old_max": 4091.0,
+        "new_min": 2060.0,
+        "new_max": 4250.0
       }
     ]
   }
