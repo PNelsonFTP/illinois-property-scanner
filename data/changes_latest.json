@@ -1,229 +1,276 @@
 {
-  "generated_at": "2026-12-29T12:03:32.731467+00:00",
+  "generated_at": "2026-12-30T12:46:17.637392+00:00",
   "newly_active": [
     {
-      "address": "404 Heatherwood Dr",
-      "city": "Oswego",
-      "nearest_target": "Oswego",
-      "list_price": 644900,
+      "address": "213 S Summit St",
+      "city": "Wheaton",
+      "nearest_target": "Wheaton",
+      "list_price": 380000,
       "distress_score": 2,
-      "property_id": "8476117347"
+      "property_id": "8142534519"
+    },
+    {
+      "address": "15555 McGirr Rd",
+      "city": "Hinckley",
+      "nearest_target": "Hinckley",
+      "list_price": 749500,
+      "distress_score": 2,
+      "property_id": "9072079710"
     }
   ],
   "removed": [
     {
-      "address": "3217 Hoffman St",
-      "city": "Plano",
-      "nearest_target": "Plano",
-      "list_price": 270000,
-      "distress_score": 2,
-      "property_id": "8727214351"
-    }
-  ],
-  "price_cuts": [
-    {
-      "address": "1084 Redwood Dr",
-      "city": "Yorkville",
-      "nearest_target": "Yorkville",
-      "list_price": 465000,
+      "address": "1332 Douglas Ave Trlr 84",
+      "city": "Montgomery",
+      "nearest_target": "Oswego",
+      "list_price": 62000,
       "distress_score": 4,
-      "property_id": "8116934896",
-      "old_price": 475000,
-      "new_price": 465000,
-      "reduced_by": 10000
+      "property_id": "9899008468"
     },
     {
-      "address": "459 Meadowlark Cir",
-      "city": "Sandwich",
-      "nearest_target": "Lake Holiday",
-      "list_price": 75000,
+      "address": "10210 Corneils Rd",
+      "city": "Plano",
+      "nearest_target": "Plano",
+      "list_price": 750000,
       "distress_score": 2,
-      "property_id": "9473515237",
-      "old_price": 77000,
-      "new_price": 75000,
-      "reduced_by": 2000
+      "property_id": "7478975741"
     }
   ],
+  "price_cuts": [],
   "new_listings": {
     "newly_active": [
       {
-        "address": "179 Franklin St",
+        "address": "718 Fairfield Dr",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 399900,
+        "list_price": 617055,
         "distress_score": null,
-        "property_id": "8779277379"
+        "property_id": "9685127099"
       },
       {
-        "address": "682 Yellowstone Ln",
+        "address": "3405 Richardson Cir",
         "city": "Yorkville",
         "nearest_target": "Yorkville",
-        "list_price": 379000,
+        "list_price": 319990,
         "distress_score": null,
-        "property_id": "8450794879"
+        "property_id": "9199463334"
       },
       {
-        "address": "1482 Pebblestone Cv",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 739000,
+        "address": "3407 Richardson Cir",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 328990,
         "distress_score": null,
-        "property_id": "7174120918"
+        "property_id": "9919548354"
       },
       {
-        "address": "1711 Marilyn Dr",
-        "city": "Montgomery",
-        "nearest_target": "Oswego",
-        "list_price": 429900,
+        "address": "3409 Richardson Cir",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 353990,
         "distress_score": null,
-        "property_id": "8150556999"
+        "property_id": "9863169489"
       },
       {
-        "address": "304 Buchanan Dr",
-        "city": "Waterman",
-        "nearest_target": "Waterman",
-        "list_price": 351490,
+        "address": "3403 Richardson Cir",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 358990,
         "distress_score": null,
-        "property_id": "7056238562"
+        "property_id": "9774427887"
       },
       {
-        "address": "478 Treasure Dr",
+        "address": "753 Bellevue Cir",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 649900,
+        "list_price": 319900,
         "distress_score": null,
-        "property_id": "8643629348"
+        "property_id": "8858911702"
+      },
+      {
+        "address": "213 S Summit St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 380000,
+        "distress_score": null,
+        "property_id": "8142534519"
+      },
+      {
+        "address": "15555 McGirr Rd",
+        "city": "Hinckley",
+        "nearest_target": "Hinckley",
+        "list_price": 749500,
+        "distress_score": null,
+        "property_id": "9072079710"
+      },
+      {
+        "address": "206 S Woodlawn St E",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 825000,
+        "distress_score": null,
+        "property_id": "8972276473"
+      },
+      {
+        "address": "351 Meadowlark Cir",
+        "city": "Sandwich",
+        "nearest_target": "Lake Holiday",
+        "list_price": 80000,
+        "distress_score": null,
+        "property_id": "9529169746"
+      },
+      {
+        "address": "982 Holiday Dr",
+        "city": "Lake Holiday",
+        "nearest_target": "Lake Holiday",
+        "list_price": 295000,
+        "distress_score": null,
+        "property_id": "7000895854"
+      },
+      {
+        "address": "2767 Elden Dr",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 505875,
+        "distress_score": null,
+        "property_id": "9289607954"
       }
     ],
     "removed": [
       {
-        "address": "2475 Barbera Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 400240,
+        "address": "1214 Winninger Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 349900,
         "distress_score": null,
-        "property_id": "9725496104"
+        "property_id": "9509306922"
       },
       {
-        "address": "2479 Barbera Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 428990,
+        "address": "1212 Winninger Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 354900,
         "distress_score": null,
-        "property_id": "9260620800"
+        "property_id": "9463739341"
       },
       {
-        "address": "2322 Hirsch Rd",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 544990,
+        "address": "1208 Winninger Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 357900,
         "distress_score": null,
-        "property_id": "9150174973"
+        "property_id": "9709854965"
       },
       {
-        "address": "218 S River St",
+        "address": "2261 Hagaman Ln",
         "city": "Montgomery",
         "nearest_target": "Oswego",
-        "list_price": 540000,
+        "list_price": 495000,
         "distress_score": null,
-        "property_id": "7590986495"
+        "property_id": "8037449789"
       },
       {
-        "address": "Schaefer Rd",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 697000,
+        "address": "204 Hillcrest Ave Apt B",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 249000,
         "distress_score": null,
-        "property_id": "9948909018"
+        "property_id": "8708219450"
       }
     ],
     "price_cuts": [
       {
-        "address": "415 Tanya Ln",
+        "address": "304 Danforth Dr",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 529990,
+        "list_price": 539790,
         "distress_score": null,
-        "property_id": "9386292292",
-        "old_price": 549990,
-        "new_price": 529990,
-        "reduced_by": 20000
+        "property_id": "9219804680",
+        "old_price": 541790,
+        "new_price": 539790,
+        "reduced_by": 2000
       },
       {
-        "address": "325 Monica Ln",
+        "address": "516 Fridley Ave",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 499990,
+        "list_price": 609990,
         "distress_score": null,
-        "property_id": "9873071324",
-        "old_price": 529990,
-        "new_price": 499990,
-        "reduced_by": 30000
+        "property_id": "9651704816",
+        "old_price": 611990,
+        "new_price": 609990,
+        "reduced_by": 2000
       },
       {
-        "address": "323 Monica Ln",
+        "address": "302 Danforth Dr",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 499990,
+        "list_price": 519910,
         "distress_score": null,
-        "property_id": "9980589475",
-        "old_price": 529990,
-        "new_price": 499990,
-        "reduced_by": 30000
+        "property_id": "9688898220",
+        "old_price": 521910,
+        "new_price": 519910,
+        "reduced_by": 2000
+      },
+      {
+        "address": "2777 McMurtrie Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 459695,
+        "distress_score": null,
+        "property_id": "7270368668",
+        "old_price": 464695,
+        "new_price": 459695,
+        "reduced_by": 5000
       }
     ]
   },
   "pool_listings": {
     "newly_active": [
       {
-        "address": "503 Alyssa St",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 385000,
+        "address": "753 Bellevue Cir",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 319900,
         "distress_score": null,
-        "property_id": "8302492693"
+        "property_id": "8858911702"
+      },
+      {
+        "address": "2767 Elden Dr",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 505875,
+        "distress_score": null,
+        "property_id": "9289607954"
       }
     ],
     "removed": [
       {
-        "address": "3217 Hoffman St",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 270000,
+        "address": "202 W Main St",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 325000,
         "distress_score": null,
-        "property_id": "8727214351"
-      },
-      {
-        "address": "130 Tealwood Rd",
-        "city": "Montgomery",
-        "nearest_target": "Oswego",
-        "list_price": 315000,
-        "distress_score": null,
-        "property_id": "8792657779"
-      },
-      {
-        "address": "1002 N President St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 350000,
-        "distress_score": null,
-        "property_id": "7066973110"
+        "property_id": "8853146701"
       }
     ],
-    "price_cuts": []
+    "price_cuts": [
+      {
+        "address": "2777 McMurtrie Way",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 459695,
+        "distress_score": null,
+        "property_id": "7270368668",
+        "old_price": 464695,
+        "new_price": 459695,
+        "reduced_by": 5000
+      }
+    ]
   },
   "large_land": {
     "newly_active": [],
-    "removed": [
-      {
-        "address": "60.8 Main St W",
-        "city": "Huntley",
-        "nearest_target": "Huntley",
-        "list_price": 3648000,
-        "distress_score": null,
-        "property_id": "9258250107"
-      }
-    ],
+    "removed": [],
     "price_cuts": []
   },
   "caves_listings": {
@@ -232,30 +279,26 @@
     "price_cuts": []
   },
   "wheaton_listings": {
-    "newly_active": [],
-    "removed": [
+    "newly_active": [
       {
-        "address": "1002 N President St",
+        "address": "213 S Summit St",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 350000,
+        "list_price": 380000,
         "distress_score": null,
-        "property_id": "7066973110"
+        "property_id": "8142534519"
+      },
+      {
+        "address": "206 S Woodlawn St E",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 825000,
+        "distress_score": null,
+        "property_id": "8972276473"
       }
     ],
-    "price_cuts": [
-      {
-        "address": "829 E Evergreen St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 628000,
-        "distress_score": null,
-        "property_id": "8788890770",
-        "old_price": 629813,
-        "new_price": 628000,
-        "reduced_by": 1813
-      }
-    ]
+    "removed": [],
+    "price_cuts": []
   },
   "coming_soon": {
     "newly_active": [],
@@ -263,29 +306,156 @@
     "price_cuts": []
   },
   "apartments_rent": {
-    "newly_active": [],
-    "removed": [],
-    "price_cuts": [],
-    "rent_range_changes": [
+    "newly_active": [
       {
-        "property_id": "9341693854",
-        "address": "1030-1034 College Ave",
+        "address": "390 Mozart Ct Unit 390",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 2019.0,
-        "old_max": 2019.0,
-        "new_min": 2245.0,
-        "new_max": 2245.0
+        "list_price": 3198,
+        "distress_score": null,
+        "property_id": "9857204003"
       },
+      {
+        "address": "106 Gershwin Ct Unit 106",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3198,
+        "distress_score": null,
+        "property_id": "9099174972"
+      }
+    ],
+    "removed": [],
+    "price_cuts": [
+      {
+        "address": "370 Haydn Ct Unit 370",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3629,
+        "distress_score": null,
+        "property_id": "9820207773",
+        "old_price": 3659,
+        "new_price": 3629,
+        "reduced_by": 30
+      },
+      {
+        "address": "446 Handel Ct Unit 446",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2759,
+        "distress_score": null,
+        "property_id": "9212409763",
+        "old_price": 2859,
+        "new_price": 2759,
+        "reduced_by": 100
+      },
+      {
+        "address": "444 Handel Ct Unit 444",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2759,
+        "distress_score": null,
+        "property_id": "9428261716",
+        "old_price": 2859,
+        "new_price": 2759,
+        "reduced_by": 100
+      },
+      {
+        "address": "384 Haydn Ct Unit 384",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2759,
+        "distress_score": null,
+        "property_id": "9052546919",
+        "old_price": 2799,
+        "new_price": 2759,
+        "reduced_by": 40
+      },
+      {
+        "address": "126 Brahms Cir Unit 126",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2529,
+        "distress_score": null,
+        "property_id": "9459040539",
+        "old_price": 2609,
+        "new_price": 2529,
+        "reduced_by": 80
+      },
+      {
+        "address": "46 Rossini Ct Unit 46",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2529,
+        "distress_score": null,
+        "property_id": "9748371207",
+        "old_price": 2609,
+        "new_price": 2529,
+        "reduced_by": 80
+      },
+      {
+        "address": "405 Mendelssohn Ct Unit 405",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2509,
+        "distress_score": null,
+        "property_id": "9074960522",
+        "old_price": 2559,
+        "new_price": 2509,
+        "reduced_by": 50
+      },
+      {
+        "address": "368 Haydn Ct Unit 368",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2759,
+        "distress_score": null,
+        "property_id": "9867981829",
+        "old_price": 2859,
+        "new_price": 2759,
+        "reduced_by": 100
+      },
+      {
+        "address": "312 Sibelius Ct Unit 312",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2529,
+        "distress_score": null,
+        "property_id": "9787918388",
+        "old_price": 2599,
+        "new_price": 2529,
+        "reduced_by": 70
+      }
+    ],
+    "rent_range_changes": [
       {
         "property_id": "7582357243",
         "address": "1 Wheaton Ctr",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 1820.0,
+        "old_min": 1815.0,
         "old_max": 2650.0,
         "new_min": 1815.0,
-        "new_max": 2650.0
+        "new_max": 2640.0
+      },
+      {
+        "property_id": "7366318165",
+        "address": "1147 Briarbrook Dr",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 1644.0,
+        "old_max": 2173.0,
+        "new_min": 1644.0,
+        "new_max": 2159.0
+      },
+      {
+        "property_id": "9109221434",
+        "address": "121 N Cross St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 2151.0,
+        "old_max": 2542.0,
+        "new_min": 2923.0,
+        "new_max": 2923.0
       },
       {
         "property_id": "7397736902",
@@ -293,9 +463,9 @@
         "city": "Wheaton",
         "nearest_target": "Wheaton",
         "old_min": 2060.0,
-        "old_max": 4091.0,
-        "new_min": 2060.0,
-        "new_max": 4250.0
+        "old_max": 4250.0,
+        "new_min": 2270.0,
+        "new_max": 4091.0
       }
     ]
   }

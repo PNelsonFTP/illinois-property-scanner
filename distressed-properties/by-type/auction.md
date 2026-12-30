@@ -1,6 +1,6 @@
 # Distressed Properties — Auction Listings
 
-**Scan Date:** December 29, 2026 at 6:00 AM CST<br>
+**Scan Date:** December 30, 2026 at 6:10 AM CST<br>
 **Scope:** Distressed listings in configured towns. See the dashboard for other modes. City is the MLS city and Area is the scanner target (Wildwood streets → Lake Holiday).<br>
 **Properties:** 0
 
