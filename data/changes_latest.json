@@ -1,270 +1,124 @@
 {
-  "generated_at": "2026-12-30T12:46:17.637392+00:00",
+  "generated_at": "2026-12-31T13:30:52.077469+00:00",
   "newly_active": [
-    {
-      "address": "213 S Summit St",
-      "city": "Wheaton",
-      "nearest_target": "Wheaton",
-      "list_price": 380000,
-      "distress_score": 2,
-      "property_id": "8142534519"
-    },
-    {
-      "address": "15555 McGirr Rd",
-      "city": "Hinckley",
-      "nearest_target": "Hinckley",
-      "list_price": 749500,
-      "distress_score": 2,
-      "property_id": "9072079710"
-    }
-  ],
-  "removed": [
     {
       "address": "1332 Douglas Ave Trlr 84",
       "city": "Montgomery",
       "nearest_target": "Oswego",
       "list_price": 62000,
-      "distress_score": 4,
-      "property_id": "9899008468"
-    },
-    {
-      "address": "10210 Corneils Rd",
-      "city": "Plano",
-      "nearest_target": "Plano",
-      "list_price": 750000,
       "distress_score": 2,
-      "property_id": "7478975741"
+      "property_id": "9899008468"
     }
   ],
-  "price_cuts": [],
+  "removed": [],
+  "price_cuts": [
+    {
+      "address": "61 Amesbury Rd",
+      "city": "Montgomery",
+      "nearest_target": "Oswego",
+      "list_price": 269900,
+      "distress_score": 3,
+      "property_id": "8636210277",
+      "old_price": 275000,
+      "new_price": 269900,
+      "reduced_by": 5100
+    }
+  ],
   "new_listings": {
     "newly_active": [
       {
-        "address": "718 Fairfield Dr",
+        "address": "810 Vicki Ln",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 617055,
+        "list_price": 550170,
         "distress_score": null,
-        "property_id": "9685127099"
+        "property_id": "9496828174"
       },
       {
-        "address": "3405 Richardson Cir",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 319990,
+        "address": "51 Hubbard Way",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 323500,
         "distress_score": null,
-        "property_id": "9199463334"
+        "property_id": "8281225579"
       },
       {
-        "address": "3407 Richardson Cir",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 328990,
+        "address": "1332 Douglas Ave Trlr 84",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 62000,
         "distress_score": null,
-        "property_id": "9919548354"
+        "property_id": "9899008468"
       },
       {
-        "address": "3409 Richardson Cir",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 353990,
-        "distress_score": null,
-        "property_id": "9863169489"
-      },
-      {
-        "address": "3403 Richardson Cir",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 358990,
-        "distress_score": null,
-        "property_id": "9774427887"
-      },
-      {
-        "address": "753 Bellevue Cir",
+        "address": "418 Windsor Dr",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 319900,
+        "list_price": 450000,
         "distress_score": null,
-        "property_id": "8858911702"
-      },
-      {
-        "address": "213 S Summit St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 380000,
-        "distress_score": null,
-        "property_id": "8142534519"
-      },
-      {
-        "address": "15555 McGirr Rd",
-        "city": "Hinckley",
-        "nearest_target": "Hinckley",
-        "list_price": 749500,
-        "distress_score": null,
-        "property_id": "9072079710"
-      },
-      {
-        "address": "206 S Woodlawn St E",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 825000,
-        "distress_score": null,
-        "property_id": "8972276473"
-      },
-      {
-        "address": "351 Meadowlark Cir",
-        "city": "Sandwich",
-        "nearest_target": "Lake Holiday",
-        "list_price": 80000,
-        "distress_score": null,
-        "property_id": "9529169746"
-      },
-      {
-        "address": "982 Holiday Dr",
-        "city": "Lake Holiday",
-        "nearest_target": "Lake Holiday",
-        "list_price": 295000,
-        "distress_score": null,
-        "property_id": "7000895854"
-      },
-      {
-        "address": "2767 Elden Dr",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 505875,
-        "distress_score": null,
-        "property_id": "9289607954"
+        "property_id": "8012830666"
       }
     ],
     "removed": [
       {
-        "address": "1214 Winninger Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 349900,
+        "address": "384 Bloomfield Cir E",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 580000,
         "distress_score": null,
-        "property_id": "9509306922"
+        "property_id": "7853143107"
       },
       {
-        "address": "1212 Winninger Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 354900,
-        "distress_score": null,
-        "property_id": "9463739341"
-      },
-      {
-        "address": "1208 Winninger Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 357900,
-        "distress_score": null,
-        "property_id": "9709854965"
-      },
-      {
-        "address": "2261 Hagaman Ln",
+        "address": "219 S River St",
         "city": "Montgomery",
         "nearest_target": "Oswego",
         "list_price": 495000,
         "distress_score": null,
-        "property_id": "8037449789"
-      },
-      {
-        "address": "204 Hillcrest Ave Apt B",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 249000,
-        "distress_score": null,
-        "property_id": "8708219450"
+        "property_id": "8511570221"
       }
     ],
-    "price_cuts": [
-      {
-        "address": "304 Danforth Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 539790,
-        "distress_score": null,
-        "property_id": "9219804680",
-        "old_price": 541790,
-        "new_price": 539790,
-        "reduced_by": 2000
-      },
-      {
-        "address": "516 Fridley Ave",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 609990,
-        "distress_score": null,
-        "property_id": "9651704816",
-        "old_price": 611990,
-        "new_price": 609990,
-        "reduced_by": 2000
-      },
-      {
-        "address": "302 Danforth Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 519910,
-        "distress_score": null,
-        "property_id": "9688898220",
-        "old_price": 521910,
-        "new_price": 519910,
-        "reduced_by": 2000
-      },
-      {
-        "address": "2777 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 459695,
-        "distress_score": null,
-        "property_id": "7270368668",
-        "old_price": 464695,
-        "new_price": 459695,
-        "reduced_by": 5000
-      }
-    ]
+    "price_cuts": []
   },
   "pool_listings": {
     "newly_active": [
       {
-        "address": "753 Bellevue Cir",
+        "address": "7520 US Highway 34",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 319900,
+        "list_price": 1075000,
         "distress_score": null,
-        "property_id": "8858911702"
-      },
-      {
-        "address": "2767 Elden Dr",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 505875,
-        "distress_score": null,
-        "property_id": "9289607954"
+        "property_id": "7507612584"
       }
     ],
     "removed": [
       {
-        "address": "202 W Main St",
+        "address": "867 Greenfield Turn",
         "city": "Yorkville",
         "nearest_target": "Yorkville",
-        "list_price": 325000,
+        "list_price": 545000,
         "distress_score": null,
-        "property_id": "8853146701"
+        "property_id": "7980388417"
+      },
+      {
+        "address": "176 Willoughby Ct Unit F",
+        "city": "Yorkville",
+        "nearest_target": "Yorkville",
+        "list_price": 259800,
+        "distress_score": null,
+        "property_id": "8430827671"
       }
     ],
     "price_cuts": [
       {
-        "address": "2777 McMurtrie Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 459695,
+        "address": "530 Litchfield Way",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 636900,
         "distress_score": null,
-        "property_id": "7270368668",
-        "old_price": 464695,
-        "new_price": 459695,
-        "reduced_by": 5000
+        "property_id": "8599542668",
+        "old_price": 639900,
+        "new_price": 636900,
+        "reduced_by": 3000
       }
     ]
   },
@@ -279,24 +133,7 @@
     "price_cuts": []
   },
   "wheaton_listings": {
-    "newly_active": [
-      {
-        "address": "213 S Summit St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 380000,
-        "distress_score": null,
-        "property_id": "8142534519"
-      },
-      {
-        "address": "206 S Woodlawn St E",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 825000,
-        "distress_score": null,
-        "property_id": "8972276473"
-      }
-    ],
+    "newly_active": [],
     "removed": [],
     "price_cuts": []
   },
@@ -308,164 +145,601 @@
   "apartments_rent": {
     "newly_active": [
       {
-        "address": "390 Mozart Ct Unit 390",
+        "address": "150 Beethoven Ct Unit 150",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 3198,
+        "list_price": 2299,
         "distress_score": null,
-        "property_id": "9857204003"
+        "property_id": "9743397773"
       },
       {
-        "address": "106 Gershwin Ct Unit 106",
+        "address": "363 Mendelssohn Ct Unit 363",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 3198,
+        "list_price": 2993,
         "distress_score": null,
-        "property_id": "9099174972"
+        "property_id": "9302610372"
+      },
+      {
+        "address": "467 Chopin Ct Unit 467",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3053,
+        "distress_score": null,
+        "property_id": "9294261782"
+      },
+      {
+        "address": "440 Handel Ct Unit 440",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 4055,
+        "distress_score": null,
+        "property_id": "9922788462"
+      },
+      {
+        "address": "268 Verdi Ct # 268",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2772,
+        "distress_score": null,
+        "property_id": "9794307701"
+      },
+      {
+        "address": "278 Sibelius Ct # 278",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2822,
+        "distress_score": null,
+        "property_id": "9597164494"
+      },
+      {
+        "address": "385 Mendelssohn Ct Unit 385",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2452,
+        "distress_score": null,
+        "property_id": "9899158968"
       }
     ],
-    "removed": [],
-    "price_cuts": [
+    "removed": [
       {
-        "address": "370 Haydn Ct Unit 370",
+        "address": "272 Verdi Ct # 272",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 3629,
+        "list_price": 2299,
         "distress_score": null,
-        "property_id": "9820207773",
-        "old_price": 3659,
-        "new_price": 3629,
-        "reduced_by": 30
+        "property_id": "9368665686"
       },
       {
-        "address": "446 Handel Ct Unit 446",
+        "address": "26 Sterling Cir Apt 306",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2759,
+        "list_price": 2176,
         "distress_score": null,
-        "property_id": "9212409763",
-        "old_price": 2859,
-        "new_price": 2759,
-        "reduced_by": 100
+        "property_id": "9210988935"
       },
       {
-        "address": "444 Handel Ct Unit 444",
+        "address": "23 Kensington Cir Apt 110",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2759,
+        "list_price": 1899,
         "distress_score": null,
-        "property_id": "9428261716",
-        "old_price": 2859,
-        "new_price": 2759,
-        "reduced_by": 100
+        "property_id": "9865463911"
       },
       {
-        "address": "384 Haydn Ct Unit 384",
+        "address": "22 Sterling Cir Apt 208",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2759,
+        "list_price": 1899,
         "distress_score": null,
-        "property_id": "9052546919",
-        "old_price": 2799,
-        "new_price": 2759,
-        "reduced_by": 40
+        "property_id": "9066173601"
       },
       {
-        "address": "126 Brahms Cir Unit 126",
+        "address": "61 Kensington Cir Apt 105",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2529,
+        "list_price": 2014,
         "distress_score": null,
-        "property_id": "9459040539",
-        "old_price": 2609,
-        "new_price": 2529,
-        "reduced_by": 80
+        "property_id": "9464747314"
       },
       {
-        "address": "46 Rossini Ct Unit 46",
+        "address": "84 Sterling Cir Apt 301",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2529,
+        "list_price": 2576,
         "distress_score": null,
-        "property_id": "9748371207",
-        "old_price": 2609,
-        "new_price": 2529,
-        "reduced_by": 80
+        "property_id": "9239665220"
       },
       {
-        "address": "405 Mendelssohn Ct Unit 405",
+        "address": "63 Kensington Cir Apt 309",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2509,
+        "list_price": 1629,
         "distress_score": null,
-        "property_id": "9074960522",
-        "old_price": 2559,
-        "new_price": 2509,
-        "reduced_by": 50
+        "property_id": "9204396573"
       },
       {
-        "address": "368 Haydn Ct Unit 368",
+        "address": "6 Sterling Cir Apt 108",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2759,
+        "list_price": 2044,
         "distress_score": null,
-        "property_id": "9867981829",
-        "old_price": 2859,
-        "new_price": 2759,
-        "reduced_by": 100
+        "property_id": "9706834511"
       },
       {
-        "address": "312 Sibelius Ct Unit 312",
+        "address": "51 Kensington Cir Apt 310",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "list_price": 2529,
+        "list_price": 2024,
         "distress_score": null,
-        "property_id": "9787918388",
-        "old_price": 2599,
-        "new_price": 2529,
-        "reduced_by": 70
+        "property_id": "9712429370"
+      },
+      {
+        "address": "26 Sterling Cir Apt 105",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2151,
+        "distress_score": null,
+        "property_id": "9389262070"
+      },
+      {
+        "address": "25 Kensington Cir Apt 211",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2026,
+        "distress_score": null,
+        "property_id": "9860562272"
+      },
+      {
+        "address": "59 Kensington Cir Apt 102",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2151,
+        "distress_score": null,
+        "property_id": "9947603591"
+      },
+      {
+        "address": "53 Kensington Cir Apt 305",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1994,
+        "distress_score": null,
+        "property_id": "9332249632"
+      },
+      {
+        "address": "66 Sterling Cir Apt 202",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3128,
+        "distress_score": null,
+        "property_id": "9717073403"
+      },
+      {
+        "address": "33 Kensington Cir Apt 201",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9419910053"
+      },
+      {
+        "address": "85 Kensington Cir Apt 207",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9011455546"
+      },
+      {
+        "address": "78 Sterling Cir Apt 203",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1699,
+        "distress_score": null,
+        "property_id": "9061698166"
+      },
+      {
+        "address": "1616 Dundee Dr",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2800,
+        "distress_score": null,
+        "property_id": "7720755433"
+      },
+      {
+        "address": "114 Brahms Cir # 114",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3699,
+        "distress_score": null,
+        "property_id": "9240291824"
+      },
+      {
+        "address": "134 Brahms Cir # 134",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3599,
+        "distress_score": null,
+        "property_id": "9024447083"
+      },
+      {
+        "address": "461 Chopin Ct # 461",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2559,
+        "distress_score": null,
+        "property_id": "9334540461"
+      },
+      {
+        "address": "439 Chopin Ct # 439",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2099,
+        "distress_score": null,
+        "property_id": "9266839610"
+      },
+      {
+        "address": "224 Bach Ct # 224",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2399,
+        "distress_score": null,
+        "property_id": "9998674148"
+      },
+      {
+        "address": "284 Sibelius Ct # 284",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2299,
+        "distress_score": null,
+        "property_id": "9530004511"
+      },
+      {
+        "address": "426 Handel Ct # 426",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2299,
+        "distress_score": null,
+        "property_id": "9382542127"
+      },
+      {
+        "address": "10 Sterling Cir Apt 102",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1699,
+        "distress_score": null,
+        "property_id": "9901459158"
+      },
+      {
+        "address": "77 Kensington Cir Apt 103",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2146,
+        "distress_score": null,
+        "property_id": "9793929231"
+      },
+      {
+        "address": "30 Sterling Cir Apt 204",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2176,
+        "distress_score": null,
+        "property_id": "9413328528"
+      },
+      {
+        "address": "11 Kensington Cir Apt 106",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2400,
+        "distress_score": null,
+        "property_id": "9107900640"
+      },
+      {
+        "address": "111 Kensington Cir Apt 205",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2370,
+        "distress_score": null,
+        "property_id": "9137344188"
+      },
+      {
+        "address": "77 Kensington Cir Apt 102",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2546,
+        "distress_score": null,
+        "property_id": "9801008609"
+      },
+      {
+        "address": "78 Sterling Cir Apt 306",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2014,
+        "distress_score": null,
+        "property_id": "9173167924"
+      },
+      {
+        "address": "63 Kensington Cir Apt 310",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1994,
+        "distress_score": null,
+        "property_id": "9884538176"
+      },
+      {
+        "address": "38 Sterling Cir Apt 108",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3128,
+        "distress_score": null,
+        "property_id": "9929740525"
+      },
+      {
+        "address": "72 Sterling Cir Apt 201",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9613005758"
+      },
+      {
+        "address": "48 Sterling Cir Apt 208",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3068,
+        "distress_score": null,
+        "property_id": "9059977176"
+      },
+      {
+        "address": "15 Kensington Cir Apt 202",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3068,
+        "distress_score": null,
+        "property_id": "9350582339"
+      },
+      {
+        "address": "91 Kensington Cir Apt 201",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9370520850"
+      },
+      {
+        "address": "73 Kensington Cir Apt 108",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3068,
+        "distress_score": null,
+        "property_id": "9695869545"
+      },
+      {
+        "address": "46 Sterling Cir Apt 105",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9597178382"
+      },
+      {
+        "address": "53 Kensington Cir Apt 203",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1699,
+        "distress_score": null,
+        "property_id": "9175909367"
+      },
+      {
+        "address": "89 Kensington Cir Apt 202",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2546,
+        "distress_score": null,
+        "property_id": "9027984894"
+      },
+      {
+        "address": "64 Sterling Cir Apt 204",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9102806722"
+      },
+      {
+        "address": "58 Sterling Cir Apt 204",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2546,
+        "distress_score": null,
+        "property_id": "9254330236"
+      },
+      {
+        "address": "51 Kensington Cir Apt 309",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1994,
+        "distress_score": null,
+        "property_id": "9791516605"
+      },
+      {
+        "address": "7 Kensington Cir Apt 208",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9024459303"
+      },
+      {
+        "address": "95 Kensington Cir Apt 208",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3068,
+        "distress_score": null,
+        "property_id": "9307721481"
+      },
+      {
+        "address": "30 Sterling Cir Apt 304",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 1799,
+        "distress_score": null,
+        "property_id": "9387602447"
+      },
+      {
+        "address": "33 Kensington Cir Apt 101",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9612146033"
+      },
+      {
+        "address": "66 Sterling Cir Apt 201",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9797102169"
+      },
+      {
+        "address": "68 Sterling Cir Apt 108",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3068,
+        "distress_score": null,
+        "property_id": "9228091051"
+      },
+      {
+        "address": "28 Sterling Cir Apt 302",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9651425096"
+      },
+      {
+        "address": "95 Kensington Cir Apt 107",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9819775115"
+      },
+      {
+        "address": "30 Sterling Cir Apt 101",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9862477976"
+      },
+      {
+        "address": "32 Sterling Cir Apt 307",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9871436282"
+      },
+      {
+        "address": "26 Sterling Cir Apt 307",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9468046907"
+      },
+      {
+        "address": "12 Sterling Cir Apt 201",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2973,
+        "distress_score": null,
+        "property_id": "9073126343"
+      },
+      {
+        "address": "89 Kensington Cir Apt 201",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9322507865"
+      },
+      {
+        "address": "7 Kensington Cir Apt 107",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 3098,
+        "distress_score": null,
+        "property_id": "9482521140"
+      },
+      {
+        "address": "58 Sterling Cir Apt 106",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2546,
+        "distress_score": null,
+        "property_id": "9992699547"
+      },
+      {
+        "address": "70 Sterling Cir Apt 105",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2576,
+        "distress_score": null,
+        "property_id": "9184449752"
+      },
+      {
+        "address": "105 Kensington Cir Apt 308",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "list_price": 2149,
+        "distress_score": null,
+        "property_id": "9840373451"
       }
     ],
+    "price_cuts": [],
     "rent_range_changes": [
+      {
+        "property_id": "8814383576",
+        "address": "881 S Lorraine Rd",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 1435.0,
+        "old_max": 1910.0,
+        "new_min": 1505.0,
+        "new_max": 1985.0
+      },
       {
         "property_id": "7582357243",
         "address": "1 Wheaton Ctr",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
         "old_min": 1815.0,
-        "old_max": 2650.0,
-        "new_min": 1815.0,
-        "new_max": 2640.0
+        "old_max": 2640.0,
+        "new_min": 1810.0,
+        "new_max": 2645.0
       },
       {
-        "property_id": "7366318165",
-        "address": "1147 Briarbrook Dr",
+        "property_id": "7424859998",
+        "address": "1750 22nd St",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 1644.0,
-        "old_max": 2173.0,
-        "new_min": 1644.0,
-        "new_max": 2159.0
+        "old_min": 1578.0,
+        "old_max": 1866.0,
+        "new_min": 1633.0,
+        "new_max": 1836.0
       },
       {
         "property_id": "9109221434",
         "address": "121 N Cross St",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 2151.0,
-        "old_max": 2542.0,
-        "new_min": 2923.0,
-        "new_max": 2923.0
-      },
-      {
-        "property_id": "7397736902",
-        "address": "22 Vivaldi Ct",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "old_min": 2060.0,
-        "old_max": 4250.0,
-        "new_min": 2270.0,
-        "new_max": 4091.0
+        "old_min": 2923.0,
+        "old_max": 2923.0,
+        "new_min": 2227.0,
+        "new_max": 3115.0
       }
     ]
   }
