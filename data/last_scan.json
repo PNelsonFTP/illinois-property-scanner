@@ -1,50 +1,47 @@
 {
-  "scan_date": "December 31, 2026",
-  "scan_time": "6:03 AM CST",
-  "started_at": "2026-12-31T12:03:44.809160+00:00",
-  "finished_at": "2026-12-31T13:30:52.084564+00:00",
+  "scan_date": "January 01, 2027",
+  "scan_time": "6:00 AM CST",
+  "started_at": "2027-01-01T12:00:11.846933+00:00",
+  "finished_at": "2027-01-01T12:03:43.583194+00:00",
   "total_properties": 47,
   "stats": {
-    "live_normalized": 1797,
-    "negative_check_inventory": 973,
-    "rejected_no_distress": 248,
-    "rejected_renovated_flip": 63,
+    "live_normalized": 1734,
+    "negative_check_inventory": 961,
+    "rejected_no_distress": 247,
+    "rejected_renovated_flip": 61,
     "accepted_pre_dedup": 47,
-    "rejected_weak_composite": 69,
-    "rejected_missing_address": 9,
-    "rejected_small_vacant_lot": 67,
-    "rejected_out_of_zone": 1294,
+    "rejected_weak_composite": 68,
+    "rejected_missing_address": 6,
+    "rejected_small_vacant_lot": 55,
+    "rejected_out_of_zone": 1250,
     "duplicates_merged": 0,
     "final_count": 47,
     "reverify_kept": 47,
     "reverify_rejected": 0,
-    "pool_listings": 78,
+    "pool_listings": 77,
     "parcel_shared": 2,
-    "parcel_matched": 44,
-    "parcel_partial": 6,
-    "parcel_unavailable": 20,
-    "parcel_no_pin": 1,
-    "parcel_unmatched": 3,
-    "parcel_located": 5,
-    "large_land": 74,
+    "parcel_matched": 59,
+    "parcel_partial": 8,
+    "parcel_unmatched": 5,
+    "parcel_located": 8,
+    "large_land": 72,
     "caves_listings": 24,
-    "wheaton_listings": 54,
+    "wheaton_listings": 50,
     "coming_soon": 0,
-    "apartments_rent": 155,
-    "new_listings_7d": 94
+    "apartments_rent": 154,
+    "new_listings_7d": 103
   },
-  "live_fetched": 2770,
+  "live_fetched": 2695,
   "workers": 3,
   "counties": true,
   "resumed_queries": 0,
   "realtor_http": {
-    "requests": 1251,
+    "requests": 1224,
     "status": {
-      "200": 1243,
-      "exception": 8
+      "200": 1224
     },
-    "p95_seconds": 2.04,
-    "max_seconds": 30.3
+    "p95_seconds": 1.02,
+    "max_seconds": 1.74
   },
   "fetch_health": {
     "calls": 386,
@@ -52,23 +49,23 @@
     "empty": 60,
     "ok": 326,
     "reused": 15,
-    "retries": 8
+    "retries": 0
   },
   "source_caps": [],
   "seconds": {
-    "discovery": 82.58,
-    "distressed": 5.61,
-    "pool_listings": 0.52,
-    "large_land": 50.93,
-    "caves_listings": 148.67,
-    "wheaton_listings": 1.86,
-    "coming_soon": 4.14,
-    "apartments_rent": 6.15,
+    "discovery": 34.52,
+    "distressed": 3.21,
+    "pool_listings": 0.63,
+    "large_land": 50.08,
+    "caves_listings": 108.96,
+    "wheaton_listings": 2.07,
+    "coming_soon": 4.73,
+    "apartments_rent": 7.39,
     "new_listings": 0.14
   },
   "changes": {
-    "newly_active": 1,
-    "removed": 0,
-    "price_cuts": 1
+    "newly_active": 2,
+    "removed": 2,
+    "price_cuts": 0
   }
 }
