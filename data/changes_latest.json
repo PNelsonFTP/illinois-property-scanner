@@ -1,354 +1,136 @@
 {
-  "generated_at": "2027-01-01T12:03:43.576319+00:00",
-  "newly_active": [
-    {
-      "address": "34 Chatham Pl",
-      "city": "Montgomery",
-      "nearest_target": "Oswego",
-      "list_price": 325000,
-      "distress_score": 2,
-      "property_id": "8295833828"
-    },
-    {
-      "address": "2677 Pecos Cir",
-      "city": "Montgomery",
-      "nearest_target": "Oswego",
-      "list_price": 410000,
-      "distress_score": 2,
-      "property_id": "7197690817"
-    }
-  ],
-  "removed": [
-    {
-      "address": "421 E Church St",
-      "city": "Sandwich",
-      "nearest_target": "Sandwich",
-      "list_price": 365000,
-      "distress_score": 2,
-      "property_id": "9514058140"
-    },
-    {
-      "address": "127 Cardinal Ln",
-      "city": "Sandwich",
-      "nearest_target": "Lake Holiday",
-      "list_price": 79000,
-      "distress_score": 2,
-      "property_id": "7663947859"
-    }
-  ],
+  "generated_at": "2027-01-02T12:03:32.954851+00:00",
+  "newly_active": [],
+  "removed": [],
   "price_cuts": [],
   "new_listings": {
     "newly_active": [
       {
-        "address": "353 Ogden Falls Blvd Unit 353",
+        "address": "2129 Bodega Rd",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 230000,
-        "distress_score": null,
-        "property_id": "7922607894"
-      },
-      {
-        "address": "1315 Willow Way",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 393000,
-        "distress_score": null,
-        "property_id": "8072401575"
-      },
-      {
-        "address": "18 W South St",
-        "city": "Plano",
-        "nearest_target": "Plano",
-        "list_price": 129900,
-        "distress_score": null,
-        "property_id": "7532984025"
-      },
-      {
-        "address": "2677 Pecos Cir",
-        "city": "Montgomery",
-        "nearest_target": "Oswego",
-        "list_price": 410000,
-        "distress_score": null,
-        "property_id": "7197690817"
-      },
-      {
-        "address": "216 Buchanan Dr",
-        "city": "Waterman",
-        "nearest_target": "Waterman",
         "list_price": 349990,
         "distress_score": null,
-        "property_id": "7025158766"
+        "property_id": "9241788097"
       },
       {
-        "address": "609 W 3rd St",
-        "city": "Sandwich",
-        "nearest_target": "Sandwich",
-        "list_price": 245000,
-        "distress_score": null,
-        "property_id": "8638324622"
-      },
-      {
-        "address": "34 Chatham Pl",
-        "city": "Montgomery",
-        "nearest_target": "Oswego",
-        "list_price": 325000,
-        "distress_score": null,
-        "property_id": "8295833828"
-      },
-      {
-        "address": "2222 Iroquois Ln",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 355000,
-        "distress_score": null,
-        "property_id": "8548617275"
-      },
-      {
-        "address": "2350 State Route 31",
+        "address": "2127 Bodega Rd",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 1595000,
+        "list_price": 349990,
         "distress_score": null,
-        "property_id": "9180460242"
+        "property_id": "9396448713"
+      },
+      {
+        "address": "2123 Bodega Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 349990,
+        "distress_score": null,
+        "property_id": "9191937142"
+      },
+      {
+        "address": "2125 Bodega Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 349990,
+        "distress_score": null,
+        "property_id": "9976092538"
+      },
+      {
+        "address": "2121 Bodega Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 369990,
+        "distress_score": null,
+        "property_id": "9240266178"
+      },
+      {
+        "address": "2131 Bodega Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 369990,
+        "distress_score": null,
+        "property_id": "9474558035"
+      },
+      {
+        "address": "2336 Hirsch Rd",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 484990,
+        "distress_score": null,
+        "property_id": "9376000073"
+      },
+      {
+        "address": "2319 LA Cote Dr",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 592990,
+        "distress_score": null,
+        "property_id": "9001094808"
+      },
+      {
+        "address": "2307 LA Cote Dr",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 594990,
+        "distress_score": null,
+        "property_id": "9082522703"
+      },
+      {
+        "address": "2331 LA Cote Dr",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 604990,
+        "distress_score": null,
+        "property_id": "9339502362"
+      },
+      {
+        "address": "500 N Avon Ct",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 595000,
+        "distress_score": null,
+        "property_id": "7363092294"
       }
     ],
-    "removed": [],
-    "price_cuts": [
+    "removed": [
       {
-        "address": "3320 Perkins Dr",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 325990,
+        "address": "51 Hubbard Way",
+        "city": "Montgomery",
+        "nearest_target": "Oswego",
+        "list_price": 323500,
         "distress_score": null,
-        "property_id": "9493004144",
-        "old_price": 329990,
-        "new_price": 325990,
-        "reduced_by": 4000
+        "property_id": "8281225579"
       },
       {
-        "address": "3311 Farren St",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 315990,
-        "distress_score": null,
-        "property_id": "9806401389",
-        "old_price": 319990,
-        "new_price": 315990,
-        "reduced_by": 4000
-      },
-      {
-        "address": "1490 Vintage Dr",
+        "address": "508 Fridley Ave",
         "city": "Oswego",
         "nearest_target": "Oswego",
-        "list_price": 459990,
+        "list_price": 549296,
         "distress_score": null,
-        "property_id": "9326406706",
-        "old_price": 464990,
-        "new_price": 459990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "2277 Barbera Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 344990,
-        "distress_score": null,
-        "property_id": "9915940376",
-        "old_price": 349990,
-        "new_price": 344990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "3409 Richardson Cir",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 349990,
-        "distress_score": null,
-        "property_id": "9863169489",
-        "old_price": 353990,
-        "new_price": 349990,
-        "reduced_by": 4000
-      },
-      {
-        "address": "2301 LA Cote Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 583990,
-        "distress_score": null,
-        "property_id": "9399229434",
-        "old_price": 589990,
-        "new_price": 583990,
-        "reduced_by": 6000
-      },
-      {
-        "address": "1486 Vintage Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 593990,
-        "distress_score": null,
-        "property_id": "9207354180",
-        "old_price": 599990,
-        "new_price": 593990,
-        "reduced_by": 6000
-      },
-      {
-        "address": "3316 Perkins Dr",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 315990,
-        "distress_score": null,
-        "property_id": "9549314687",
-        "old_price": 319990,
-        "new_price": 315990,
-        "reduced_by": 4000
-      },
-      {
-        "address": "2278 Bodega Rd",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 344990,
-        "distress_score": null,
-        "property_id": "9405634213",
-        "old_price": 349990,
-        "new_price": 344990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "2421 Sonoma Trails Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 349990,
-        "distress_score": null,
-        "property_id": "9939830117",
-        "old_price": 354990,
-        "new_price": 349990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "2433 Sonoma Trails Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 349990,
-        "distress_score": null,
-        "property_id": "9551760811",
-        "old_price": 354990,
-        "new_price": 349990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "2250 Bodega Rd",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 349990,
-        "distress_score": null,
-        "property_id": "9387124322",
-        "old_price": 350240,
-        "new_price": 349990,
-        "reduced_by": 250
-      },
-      {
-        "address": "2310 Hirsch Rd",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 519990,
-        "distress_score": null,
-        "property_id": "9165283136",
-        "old_price": 524990,
-        "new_price": 519990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "3429 Richardson Cir",
-        "city": "Yorkville",
-        "nearest_target": "Yorkville",
-        "list_price": 325990,
-        "distress_score": null,
-        "property_id": "9098794943",
-        "old_price": 329990,
-        "new_price": 325990,
-        "reduced_by": 4000
+        "property_id": "9591194095"
       }
-    ]
+    ],
+    "price_cuts": []
   },
   "pool_listings": {
     "newly_active": [],
     "removed": [
       {
-        "address": "2230 Barger Ct",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 875000,
+        "address": "384 Bloomfield Cir E",
+        "city": "Oswego",
+        "nearest_target": "Oswego",
+        "list_price": 580000,
         "distress_score": null,
-        "property_id": "8923092429"
+        "property_id": "7853143107"
       }
     ],
-    "price_cuts": [
-      {
-        "address": "2278 Bodega Rd",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 344990,
-        "distress_score": null,
-        "property_id": "9405634213",
-        "old_price": 349990,
-        "new_price": 344990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "2433 Sonoma Trails Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 349990,
-        "distress_score": null,
-        "property_id": "9551760811",
-        "old_price": 354990,
-        "new_price": 349990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "2421 Sonoma Trails Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 349990,
-        "distress_score": null,
-        "property_id": "9939830117",
-        "old_price": 354990,
-        "new_price": 349990,
-        "reduced_by": 5000
-      },
-      {
-        "address": "2301 LA Cote Dr",
-        "city": "Oswego",
-        "nearest_target": "Oswego",
-        "list_price": 583990,
-        "distress_score": null,
-        "property_id": "9399229434",
-        "old_price": 589990,
-        "new_price": 583990,
-        "reduced_by": 6000
-      }
-    ]
+    "price_cuts": []
   },
   "large_land": {
     "newly_active": [],
-    "removed": [
-      {
-        "address": "4141 E 2603rd Rd",
-        "city": "Sheridan",
-        "nearest_target": "Sheridan",
-        "list_price": 1408950,
-        "distress_score": null,
-        "property_id": "7203124886"
-      },
-      {
-        "address": "25710 S Parkside Dr",
-        "city": "Channahon",
-        "nearest_target": "Channahon",
-        "list_price": 2200000,
-        "distress_score": null,
-        "property_id": "8464491654"
-      }
-    ],
+    "removed": [],
     "price_cuts": []
   },
   "caves_listings": {
@@ -358,40 +140,7 @@
   },
   "wheaton_listings": {
     "newly_active": [],
-    "removed": [
-      {
-        "address": "1712 Lakecliffe Dr Apt D",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 239000,
-        "distress_score": null,
-        "property_id": "8416983665"
-      },
-      {
-        "address": "331 E Indiana St",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 774900,
-        "distress_score": null,
-        "property_id": "8477145416"
-      },
-      {
-        "address": "2230 Barger Ct",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 875000,
-        "distress_score": null,
-        "property_id": "8923092429"
-      },
-      {
-        "address": "1717 Lakecliffe Dr Apt C",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 235000,
-        "distress_score": null,
-        "property_id": "8575221123"
-      }
-    ],
+    "removed": [],
     "price_cuts": []
   },
   "coming_soon": {
@@ -401,47 +150,58 @@
   },
   "apartments_rent": {
     "newly_active": [],
-    "removed": [
-      {
-        "address": "130 N President St Apt 173",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "list_price": 1300,
-        "distress_score": null,
-        "property_id": "8124848847"
-      }
-    ],
+    "removed": [],
     "price_cuts": [],
     "rent_range_changes": [
+      {
+        "property_id": "9891807669",
+        "address": "220 W Liberty Dr",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 2175.0,
+        "old_max": 6365.0,
+        "new_min": 2181.0,
+        "new_max": 6371.0
+      },
+      {
+        "property_id": "8814383576",
+        "address": "881 S Lorraine Rd",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 1505.0,
+        "old_max": 1985.0,
+        "new_min": 1505.0,
+        "new_max": 1505.0
+      },
       {
         "property_id": "7582357243",
         "address": "1 Wheaton Ctr",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 1810.0,
-        "old_max": 2645.0,
-        "new_min": 1815.0,
+        "old_min": 1815.0,
+        "old_max": 2650.0,
+        "new_min": 1810.0,
         "new_max": 2650.0
+      },
+      {
+        "property_id": "7424859998",
+        "address": "1750 22nd St",
+        "city": "Wheaton",
+        "nearest_target": "Wheaton",
+        "old_min": 1633.0,
+        "old_max": 1836.0,
+        "new_min": 1633.0,
+        "new_max": 1658.0
       },
       {
         "property_id": "9109221434",
         "address": "121 N Cross St",
         "city": "Wheaton",
         "nearest_target": "Wheaton",
-        "old_min": 2227.0,
-        "old_max": 3115.0,
+        "old_min": 2228.0,
+        "old_max": 3128.0,
         "new_min": 2228.0,
-        "new_max": 3128.0
-      },
-      {
-        "property_id": "9916193851",
-        "address": "2 Sterling Cir",
-        "city": "Wheaton",
-        "nearest_target": "Wheaton",
-        "old_min": 1647.0,
-        "old_max": 3146.0,
-        "new_min": 1817.0,
-        "new_max": 3146.0
+        "new_max": 3136.0
       }
     ]
   }
